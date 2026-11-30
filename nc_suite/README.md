@@ -10,7 +10,7 @@ python -m pip install tigramite
 # 使用实际的 Python 3.10 解释器创建 Covasim 环境
 py -3.10 -m venv .covasim-venv
 .\.covasim-venv\Scripts\python.exe -m pip install -r requirements-covasim-compat-lock.txt
-python -m nc_suite.run_all --mode smoke
+python -m nc_suite.run_all --mode smoke --noise-scale 1.0
 ```
 
 Smoke 模式运行真实的短程 Fish 和 Covasim 仿真，并使用离线的确定性语义候选图。它生成三套实验表格，供核对接口和产物。Smoke 的轨迹长度、训练轮次和重采样预算经过缩减。现有校准模块要求至少 99 次重采样，因此 smoke 使用 99 次。统计结果仅用于工程验证。
@@ -19,7 +19,7 @@ Smoke 模式运行真实的短程 Fish 和 Covasim 仿真，并使用离线的�
 
 ```powershell
 Copy-Item nc_suite/configs/llm_api.example.yaml nc_suite/configs/llm_api.yaml
-python -m nc_suite.run_all --mode full --llm-config nc_suite/configs/llm_api.yaml
+python -m nc_suite.run_all --mode full --llm-config nc_suite/configs/llm_api.yaml --noise-scale 1.0
 ```
 
 调整 `nc_suite/configs/experiment_config.yaml` 可以更改发现种子、留出种子、仿真步数、目标、基线和统计预算。Covasim 正式配置默认每次运行 240 天，M1 按独立运行累计 256 个有效观测，并检查训练、验证、确认和测试窗数。正式结果仍取决于各指标在每个种子下的数据质量。
@@ -46,13 +46,31 @@ python -m nc_suite.run_all --mode smoke --models fish --stages 4,5,6,7 --skip-ex
 
 三个总表位于 `nc_suite/results/<mode>/`。每个模型的图、审计和中间数据保存在该目录的模型子目录。总控的 `--skip-existing` 适用于配置相同并已通过总控完成的阶段。
 
+## 正式运行与输出
+
+正式模式先为 Fish 和 Covasim 各生成三组 DeepSeek 候选图和对应的 Camp B 基线，随后停在 Stage 1 审阅点。用浏览器打开 `nc_suite/results/full/stage1_viewer.html`，切换模型和重复编号，可查看节点代码校验、观测契约、跨尺度候选边和生成状态。页面可离线打开。默认保留全部重复。需要选取子集时，在同目录的 `stage1_gate.json` 中设置 `selected_variants`。
+
+```powershell
+python -m nc_suite.run_all --mode full --llm-config nc_suite/configs/llm_api.yaml --approve-stage1
+```
+
+批准后的命令复用已冻结的图，继续运行仿真和后续分析。输入场景、日志模式、提示词或生成配置改变时会重新计算图的缓存指纹。调整实验噪声、预测视野和 M4/M5 参数时沿用原图。断点文件保留已成功完成的生成步骤和 Camp B 响应。
+
+`--noise-scale` 设置全局噪声倍数。配置文件中的 `noise.exp1_scale`、`exp2_scale` 和 `exp3_scale` 优先于全局值。模拟器参数扰动和测量扰动分别配置。测量噪声幅度以发现集统计量标定，默认以干净的固定目标真值评测。
+
+| 实验 | 执行和输出 |
+| --- | --- |
+| Exp 1 | 四个真值体制各使用五组独立种子池。`exp1_calibration_metrics` 同时保存重复结果及均值和标准差。另有 `exp1_length_scaling`、`exp1_seed_scaling`、`exp1_noise_sweep` 和 `exp1_spurious_edge_stress`。伪边比例以可添加的非真值候选边数为分母。 |
+| Exp 2 | 以正式模式的八个独立测试种子评估 1、2、4、8 步直接 Ridge 预测。`exp2_multi_horizon_forecast` 同时报告全程与预设窗口。`exp2_paired_seed_errors` 保存各方法与主方法的种子级配对误差及双侧 Wilcoxon 检验。`exp2_noise_sweep` 使用同一发现集和已冻结的图，改变测试观测噪声。`exp2_heldout_curves.parquet` 包含观测值、预测值、预测起点、目标时点和窗口标记。 |
+| Exp 3 | `exp3_fish_regime_contrast` 和 `exp3_covasim_policy_contrast` 采用匹配的种子，给出各工况与共同可检验候选集的统计。`exp3_sensitivity` 复算 PID 分箱和 BY 阈值。`exp3_all_candidate_evidence` 保存每条候选边和已评估的父节点配对。`exp3_covasim_intervention_shift.json` 继续报告第 20 天前后的预测比较。 |
+
 ## Experimental protocol
 
 The offline graph is a deterministic fixture computed from native simulation outputs. A fixed macro outcome is constructed directly from each trajectory. Camp A uses raw summaries with no intermediate topology. Camp C limits discovery to the executable semantic edges. Stage 2 uses explicit column projections, a restricted numerical AST, a per-indicator subprocess timeout, and a failure audit. Generated sources can use the listed pandas and NumPy operations. Unsupported functions contribute an execution failure record.
 
 The forecasting stage learns graph structure and fits a single standardized Ridge specification on discovery seeds. All methods use the same observed target history and held-out target clock. It uses positive-lag external parents and bilinear features for joint evidence. Missing covariates use discovery-only fit statistics. NRMSE uses the discovery target standard deviation. Predictive gain is the fractional reduction in MSE relative to AR. Jaccard compares normalized parent identifiers. Cross-seed estimates use leave-one-discovery-seed-out graphs. Cross-profile estimates require at least two profiles. Missing statistics appear as empty CSV cells and JSON nulls.
 
-The Covasim contrast compares held-out forecasts across the configured intervention day using layer-level degree in the network after excluding quarantined endpoints. The drop-column MSE differences summarize predictive contributions at that boundary. The method reports observational evidence from an uncalibrated public-health demonstration. Fish contrast compares the same semantic candidate set across predation and free schooling.
+The Covasim policy contrast compares matched runs with the default test, trace and quarantine program and without public-health interventions. Both use the same seeded transmission-rate noise. The additional day-20 analysis estimates the change in predictive contributions across the predefined boundary. Fish contrast compares the same semantic candidate set across predation and free schooling.
 
 ### Method implementations
 

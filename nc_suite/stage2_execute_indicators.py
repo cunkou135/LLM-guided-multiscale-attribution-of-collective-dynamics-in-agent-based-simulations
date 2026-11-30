@@ -15,6 +15,7 @@ from stage1_graph_generation.graph import schema_tables
 from .common import ROOT, edge_record, graph_entries, read_json, read_yaml, root_path, save_json, stage_cli, variant_dir
 from .indicator_policy import prepare
 from .indicators import LAYERS, measure, specification
+from .noise import noise_scale
 from .stage1_semantic_graph import LAYER_STATE
 
 
@@ -62,7 +63,7 @@ def execute_node(node, records, schema, output, options):
     return iid, {"code_valid": True, "runs": reports}
 
 
-def executable_graph(graph, reports, records):
+def executable_graph(graph, reports, records, noise):
     runs = [item["run_id"] for item in records]
     nodes = []
     for raw in graph["nodes"]:
@@ -81,6 +82,7 @@ def executable_graph(graph, reports, records):
             edges.append({**edge_record(a, b, scales), **raw,
                           "scale_direction": edge_record(a, b, scales)["scale_direction"]})
     return {"schema_version": "2.0", "run_ids": runs, "nodes": nodes, "edges": edges,
+            "observation_noise": {"multiplier": noise, "seeds": {r["run_id"]: r["seed"] for r in records}},
             "evidence_status": "executable_semantic_candidates"}
 
 
@@ -123,6 +125,7 @@ def shared_series(model, records, targets):
             if model == "covasim":
                 raw["simulation_day"] = state.set_index("step").simulation_day
             raw.insert(0, "seed", record["seed"])
+            raw.insert(0, "Noise_Scale", record.get("Noise_Scale", 1.0))
             raw.insert(0, "split", split)
             raw.insert(0, "run_id", record["run_id"])
             results.append(raw.reset_index())
@@ -134,12 +137,13 @@ def run(experiment):
         model_dir = experiment.directory(model)
         item = experiment.config[model]
         records = read_json(model_dir / "stage0_manifest.json")
-        all_runs = [record for members in records.values() for record in members]
+        all_runs = list({record["run_id"]: record for members in records.values() for record in members}.values())
         save_path = model_dir / "stage2_shared_series.parquet"
         shared = shared_series(model, records, item["macro_targets"])
         shared.to_parquet(save_path, index=False)
         schema = read_json(root_path(item["schema_path"]))
         options = experiment.config["stage2_execution"]
+        ratio = experiment.config.get("noise", {}).get("observational_noise_ratio", 0)
         for entry in graph_entries(experiment, model):
             output = variant_dir(experiment, model, entry["index"])
             graph = read_json(output / "stage1_semantic_graph.json")
@@ -148,10 +152,15 @@ def run(experiment):
                                         graph["nodes"]))
             funnel = {"nodes": reports, "splits": {key: [r["run_id"] for r in split] for key, split in records.items()}}
             save_json(output / "execution_funnel.json", funnel)
-            save_json(output / "executable_graph.json", executable_graph(graph, reports, records["discovery_runs"]))
-            if records["contrast_runs"]:
-                save_json(output / "contrast_executable_graph.json",
-                          executable_graph(graph, reports, records["contrast_runs"]))
+            save_json(output / "executable_graph.json", executable_graph(
+                graph, reports, records["discovery_runs"], ratio * noise_scale(experiment.config, 2)))
+            for name, bucket in (("contrast", "contrast_runs"), ("exp3_baseline", "exp3_baseline_runs")):
+                destination = output / f"{name}_executable_graph.json"
+                if records.get(bucket):
+                    save_json(destination, executable_graph(
+                        graph, reports, records[bucket], ratio * noise_scale(experiment.config, 3)))
+                else:
+                    destination.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

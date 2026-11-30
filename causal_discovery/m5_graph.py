@@ -8,7 +8,7 @@ from typing import Mapping
 import numpy as np
 from jsonschema import Draft202012Validator
 
-from ._common import emit, read_json, save_json, serializable, settings
+from ._common import emit, read_json, save_json, serializable, settings, supported_parent_lags
 
 
 def adjust_pvalues(records: Mapping[str, Mapping], *, method: str = 'by', alpha: float = .05) -> dict:
@@ -66,7 +66,8 @@ def validate_final_graph(graph: Mapping) -> None:
 
 
 def integrate_graph(graph: Mapping, data: Mapping, lag_results: list[Mapping], granger_results: list[Mapping],
-                    pid_results: list[Mapping], config: Mapping | str | Path | None = None) -> dict:
+                    pid_results: list[Mapping], config: Mapping | str | Path | None = None, *,
+                    pairwise_granger: bool = False) -> dict:
     """Retain valid isolated nodes, accepted original external edges and confirmed temporal self edges."""
     cfg = settings(config); valid = set(data['valid_nodes'])
     original_nodes = {n.get('node_id', n.get('indicator_id')): n for n in graph['nodes']}
@@ -77,6 +78,8 @@ def integrate_graph(graph: Mapping, data: Mapping, lag_results: list[Mapping], g
         if a in valid and b in valid and a != b:
             candidates.setdefault((a, b), []).append(edge); parents[b].add(a)
     lags = {r['target']: r for r in lag_results}
+    supported = {target: supported_parent_lags(lags.get(target, {}), sources)
+                 for target, sources in parents.items()}
     tests = {}
     for r in granger_results: tests[f'g:{r["source"]}:{r["target"]}'] = r.get('calibration', {})
     for r in lag_results:
@@ -92,14 +95,7 @@ def integrate_graph(graph: Mapping, data: Mapping, lag_results: list[Mapping], g
     def at_least(value, minimum):
         return isinstance(value, (int, float)) and not isinstance(value, bool) and np.isfinite(value) and value >= minimum
     def lag_values(source, target):
-        record = lags.get(target, {})
-        values = lag_list(record.get('parent_lags', {}).get(source, []))
-        primary = record.get('primary_lags', {}).get(source)
-        if (record.get('parent_status', {}).get(source, record.get('status')) != 'estimated' or primary not in values or
-                len(values) != len(set(values)) or
-                any(type(v) is not int or v <= 0 for v in values)):
-            return None
-        return list(values), primary
+        return supported.get(target, {}).get(source)
     def add(source, target, method, evidence):
         values = lag_values(source, target)
         if values is None or (source, target) not in candidates: return False
@@ -114,7 +110,7 @@ def integrate_graph(graph: Mapping, data: Mapping, lag_results: list[Mapping], g
     for r in granger_results:
         a, b = r['source'], r['target']; key = f'g:{a}:{b}'
         values = lag_values(a, b)
-        okay = (b in valid and len(parents.get(b, [])) == 1 and a in parents[b] and values is not None and
+        okay = (values is not None and (pairwise_granger or list(supported[b]) == [a]) and
                 r.get('primary_lag') == values[1] and set(r.get('lags', [])) == set(values[0]) and
                 passed(key, r) and at_least(r.get('prediction_gain'), cfg['granger']['min_prediction_gain']))
         if okay:
@@ -127,7 +123,7 @@ def integrate_graph(graph: Mapping, data: Mapping, lag_results: list[Mapping], g
                           'unsupported/inconclusive/calibration/lag/route condition; nonacceptance does not establish absence'})
     for index, r in enumerate(pid_results):
         sources, target = r['sources'], r['target']
-        if len(sources) != 2 or target not in valid or len(parents.get(target, [])) < 2:
+        if len(sources) != 2 or sources[0] == sources[1] or not set(sources) <= set(supported.get(target, {})):
             decisions.append({'method': 'lagged_mmi_pid', 'target': target, 'accepted': False, 'reason': 'invalid pair, removed node or route mismatch'}); continue
         for number, source in enumerate(sources, 1):
             key = f'p:{index}:marginal_{number}'; record = r.get('tests', {}).get(f'marginal_{number}', {})
@@ -208,7 +204,9 @@ def integrate_graph(graph: Mapping, data: Mapping, lag_results: list[Mapping], g
                   'no complete calibrated evidence passed the predeclared route/lag/gain/correction rules; not absence'} for e in graph['edges']]
     audit = serializable({'removed_nodes': removed, 'candidate_edge_decisions': candidate_decisions,
         'removed_incident_edges': [deepcopy(e) for e in graph['edges'] if e['source'] not in valid or e['target'] not in valid],
-        'external_parent_counts': {k: len(v) for k, v in parents.items()}, 'decisions': decisions, 'correction': correction,
+        'external_parent_counts': {k: len(v) for k, v in parents.items()},
+        'm2_supported_parents': {k: list(v) for k, v in supported.items()}, 'pairwise_granger': pairwise_granger,
+        'decisions': decisions, 'correction': correction,
         'valid_isolated_nodes': [n for n in valid if not any(e['source'] == n or e['target'] == n for e in final['edges'])],
         'higher_order_pid_evaluated': False, 'nonacceptance_is_not_absence': True})
     return {'graph': final, 'audit': audit}

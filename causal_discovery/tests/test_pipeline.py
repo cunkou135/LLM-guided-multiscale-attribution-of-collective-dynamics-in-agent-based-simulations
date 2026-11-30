@@ -22,8 +22,12 @@ def test_disjoint_target_coordinates_are_inconclusive_not_a_pipeline_crash(tmp_p
     result = run_pipeline(graph, tmp_path / 'final.json')
     assert len(result['graph']['nodes']) == 2 and result['graph']['edges'] == []
     audit = Path(result['report']['audit_directory'])
-    records = read_json(audit / 'm3_granger_results.json')
-    assert len(records) == 2 and all(r['status'] == 'inconclusive' and 'no common' in r['reason'] for r in records)
+    assert read_json(audit / 'm3_granger_results.json') == []
+    assert read_json(audit / 'm4_pid_results.json') == []
+    records = read_json(audit / 'm2_lag_results.json')
+    assert len(records) == 2 and all(r['status'] == 'invalid_data' and 'no common' in r['reason'] for r in records)
+    routes = read_json(audit / 'routing.json')
+    assert all(r['method'] == 'self_history_only' and r['supported_parent_count'] == 0 for r in routes)
 
 
 @pytest.fixture(scope='module')

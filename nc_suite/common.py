@@ -3,6 +3,7 @@ import argparse
 from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
+import math
 
 import yaml
 
@@ -50,10 +51,21 @@ class Experiment:
         return self.output / model
 
 
-def load_experiment(path, llm_path, mode, models=None):
+def load_experiment(path, llm_path, mode, models=None, noise_scale=None):
     config = read_yaml(path)
     if mode == "smoke":
         config = overlay(config, config["smoke_overrides"])
+    noise = config.setdefault("noise", {})
+    if noise_scale is not None:
+        noise["overall_scale"] = noise_scale
+    for key in ("overall_scale", "exp1_scale", "exp2_scale", "exp3_scale",
+                "observational_noise_ratio", "covasim_daily_beta_sd"):
+        value = noise.get(key)
+        if value is not None and (type(value) not in (int, float) or not math.isfinite(value) or value < 0):
+            raise ValueError(f"noise.{key} must be a finite nonnegative number")
+    if any(type(value) not in (int, float) or not math.isfinite(value) or value < 0
+           for value in noise.get("sweep_scales", [])):
+        raise ValueError("noise.sweep_scales must contain finite nonnegative numbers")
     models = tuple(models or config["models"])
     if not models or set(models) - {"fish", "covasim"} or len(set(models)) != len(models):
         raise ValueError("Select fish and/or covasim once each")
@@ -71,6 +83,7 @@ def cli_parser(description, *, orchestrator=False):
     parser.add_argument("--llm-config", type=Path, default=DEFAULT_LLM_CONFIG)
     parser.add_argument("--mode", choices=("smoke", "full"), default="full")
     parser.add_argument("--models", help="Comma-separated subset of models configured in YAML")
+    parser.add_argument("--noise-scale", type=float, help="Set noise.overall_scale; per-experiment overrides still apply")
     if orchestrator:
         parser.add_argument("--skip-existing", action="store_true")
     return parser
@@ -78,7 +91,7 @@ def cli_parser(description, *, orchestrator=False):
 
 def from_args(args):
     models = [part.strip() for part in args.models.split(",")] if args.models else None
-    return load_experiment(args.config, args.llm_config, args.mode, models)
+    return load_experiment(args.config, args.llm_config, args.mode, models, args.noise_scale)
 
 
 def stage_cli(run, description):
@@ -105,7 +118,14 @@ def write_table(output, name, rows):
 
 
 def graph_entries(experiment, model):
-    return read_json(experiment.directory(model) / "stage1_index.json")["graphs"]
+    entries = read_json(experiment.directory(model) / "stage1_index.json")["graphs"]
+    gate_file = experiment.output / "stage1_gate.json"
+    if experiment.config.get("require_stage1_approval") and gate_file.is_file():
+        gate = read_json(gate_file)
+        if gate.get("approved"):
+            chosen = gate["selected_variants"].get(model, [entry["index"] for entry in entries])
+            return [entry for entry in entries if entry["index"] in chosen]
+    return entries
 
 
 def variant_dir(experiment, model, index):

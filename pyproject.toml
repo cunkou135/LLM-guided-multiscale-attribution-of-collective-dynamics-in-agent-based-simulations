@@ -29,7 +29,7 @@ visualization = ["*.vue", "*.css"]
 causal_graph = ["configs/*.yaml", "docs/*.md", "sandbox/Dockerfile", "requirements-lock.txt", "README.md"]
 causal_discovery = ["config.yaml", "final_graph.schema.json", "README.md"]
 full_pipeline = ["config.yaml", "config_research.yaml", "README.md"]
-nc_suite = ["configs/experiment_config.yaml", "configs/llm_api.example.yaml", "configs/covasim_log_headers.json", "README.md"]
+nc_suite = ["configs/experiment_config.yaml", "configs/llm_api.example.yaml", "configs/covasim_log_headers.json", "README.md", "stage1_viewer_template.html"]
 stage1_graph_generation = ["config.example.yaml", "README.md", "inputs/*.json", "inputs/*.md"]
 
 [tool.pytest.ini_options]

@@ -7,6 +7,9 @@ import pandas as pd
 
 from .common import graph_entries, read_json, save_json, stage_cli, variant_dir, write_table
 from .indicators import LAYERS
+from .mechanism_audit import full_evidence, read_audit, sensitivity
+from .mechanism_contrast import compare
+from .noise import noise_scale
 from .stage5_exp1_calibration import joint_groups
 from .stage6_exp2_forecast_eval import build_target_clock, predictor
 
@@ -26,7 +29,7 @@ def audit_edges(semantic, funnel, m1, m2, m3, m4, m5, final):
         correction = hypotheses.get(f"g:{pair[0]}:{pair[1]}", {})
         evidence[pair].append({
             "method": "rnn_granger", "status": test["status"], "reason": test.get("reason"),
-            "p": correction.get("p_value"), "p_by": correction.get("adjusted_p_value"),
+            "p": test.get("calibration", {}).get("p_value"), "p_by": correction.get("adjusted_p_value"),
             "delta_mse": test.get("prediction_gain"),
             "calibration_reason": test.get("calibration", {}).get("reason"),
         })
@@ -38,7 +41,7 @@ def audit_edges(semantic, funnel, m1, m2, m3, m4, m5, final):
             evidence[source, target].append({
                 "method": "lagged_mmi_pid", "other_parent": test["sources"][2 - member],
                 "status": marginal.get("status", "inconclusive"), "reason": test.get("reason"),
-                "p": correction.get("p_value"), "p_by": correction.get("adjusted_p_value"),
+                "p": marginal.get("calibration", {}).get("p_value"), "p_by": correction.get("adjusted_p_value"),
                 "p_by_joint": hypotheses.get(f"p:{index}:joint", {}).get("adjusted_p_value"),
                 "p_by_synergy": hypotheses.get(f"p:{index}:synergy", {}).get("adjusted_p_value"),
                 "delta_bits": marginal.get("gain_bits"), "synergy_bits": test.get("synergy"),
@@ -137,21 +140,52 @@ def covasim_regime_shift(shared, targets, config, intervention_day):
 
 
 def run(experiment):
-    all_funnels, rejected, contrasts = [], [], []
+    all_funnels, rejected, sensitivity_rows, evidence_rows = [], [], [], []
     for model in experiment.models:
         model_dir = experiment.directory(model)
-        model_rows = []
+        model_rows, contrasts, contrast_rows = [], [], []
+        shared = pd.read_parquet(model_dir / "stage2_shared_series.parquet")
         for entry in graph_entries(experiment, model):
             output = variant_dir(experiment, model, entry["index"])
-            audit = output / "final_causal_graph_audit"
             semantic = read_json(output / "stage1_semantic_graph.json")
             funnel = read_json(output / "execution_funnel.json")
             final = read_json(output / "final_causal_graph.json")
             executable = read_json(output / "executable_graph.json")
-            m1, m2, m3, m4, m5 = [read_json(audit / f"{filename}.json") for filename in (
-                "m1_data", "m2_lag_results", "m3_granger_results", "m4_pid_results", "m5_decision_report")]
+            m1, m2, m3, m4, m5, routes, settings = read_audit(output)
+            metadata = {"model": model, "profile": entry["profile"], "repeat": entry["repeat_idx"]}
+            contrast_meta = {**metadata, "Noise_Scale": noise_scale(experiment.config, 3)}
+            metadata["Noise_Scale"] = noise_scale(experiment.config, 2)
             audited = audit_edges(semantic, funnel, m1, m2, m3, m4, m5, final)
             save_json(output / "exp3_candidate_dispositions.json", audited)
+            evidence_rows.extend(full_evidence(audited, m2, m3, m4, m5, routes, final,
+                                               {**metadata, "regime": "discovery"}))
+            for graph_name, regime in (
+                ("final_causal_graph", "discovery"),
+                ("exp3_baseline_final_causal_graph", "matched_baseline"),
+                ("contrast_final_causal_graph", "matched_contrast"),
+            ):
+                if regime == "discovery":
+                    suite = (m1, m2, m3, m4, m5, routes, settings)
+                    graph_result, graph_input = final, executable
+                else:
+                    graph_path = output / graph_name.replace("final_causal_graph", "executable_graph")
+                    if not graph_path.is_file():
+                        continue
+                    suite = read_audit(output, graph_name)
+                    graph_result = read_json(output / f"{graph_name}.json")
+                    graph_input = read_json(graph_path)
+                data, lags, granger, pid, decision, routing, options = suite
+                labels = {**(metadata if regime == "discovery" else contrast_meta), "regime": regime}
+                if regime != "discovery":
+                    split = "exp3_baseline_runs" if regime == "matched_baseline" else "contrast_runs"
+                    regime_funnel = {**funnel, "splits": {**funnel["splits"],
+                                     "discovery_runs": funnel["splits"][split]}}
+                    dispositions = audit_edges(
+                        semantic, regime_funnel, data, lags, granger, pid, decision, graph_result)
+                    evidence_rows.extend(full_evidence(
+                        dispositions, lags, granger, pid, decision, routing, graph_result, labels))
+                sensitivity_rows.extend(sensitivity(
+                    graph_input, data, lags, granger, pid, options, experiment.config.get("sensitivity", {}), labels))
             statuses = Counter(item["status"] for item in audited)
             directions = Counter(item["direction"] for item in audited)
             scales = Counter(node["scale"] for node in semantic["nodes"])
@@ -164,7 +198,7 @@ def run(experiment):
                     reason = failures[0].get("error_type") if failures else "not_executable"
                     removed[reason] += 1
             row = {
-                "model": model, "profile": entry["profile"], "repeat": entry["repeat_idx"],
+                **metadata,
                 "phenomena": len(semantic["phenomena"]),
                 **{f"nodes_{scale}": scales[scale] for scale in ("micro", "meso", "macro")},
                 "code_valid": sum(node["code_valid"] for node in funnel["nodes"].values()),
@@ -175,35 +209,38 @@ def run(experiment):
                 "accepted_individual": sum(edge["relation_type"] == "individual_predictive" for edge in final["edges"]),
                 "accepted_joint_synergy": len(joint_groups(final)), "accepted_external_edges": statuses["accepted"],
                 "inconclusive": statuses["inconclusive"], "rejected": statuses["rejected"],
+                "macro_target_candidate_indegree": json.dumps({
+                    metric: sum(edge["target"] == node for edge in semantic["edges"])
+                    for metric, node in semantic["macro_node_map"].items()
+                }, sort_keys=True),
             }
             model_rows.append(row)
             ruled_out = sorted((item for item in audited if item["status"] == "rejected"),
                                key=lambda item: (item["semantic_confidence"] is None,
                                                  -(item["semantic_confidence"] or 0), item["edge_id"]))[:10]
             rejected.extend({"model": model, **entry, **item} for item in ruled_out)
-            contrast_path = output / "contrast_final_causal_graph.json"
-            if model == "fish" and contrast_path.is_file():
-                predation, pairs = graph_summary(final)
-                schooling, contrast_pairs = graph_summary(read_json(contrast_path))
-                union = pairs | contrast_pairs
-                contrasts.append({**entry, "predation": predation, "free_schooling": schooling,
-                                  "pair_jaccard": len(pairs & contrast_pairs) / len(union) if union else None,
-                                  "predation_only": sorted(pairs - contrast_pairs),
-                                  "free_schooling_only": sorted(contrast_pairs - pairs)})
+            details, rows = compare(model, output, semantic, m1, final, shared, contrast_meta,
+                                    graph_summary, experiment.config[model])
+            if details is not None:
+                contrasts.append(details)
+                contrast_rows.extend(rows)
         all_funnels.extend(model_rows)
         write_table(model_dir, "exp3_evidence_funnel", model_rows)
         save_json(model_dir / "exp3_falsified_hypotheses.json", [item for item in rejected if item["model"] == model])
+        slug = "fish_regime" if model == "fish" else "covasim_policy"
+        for directory in (experiment.output, model_dir):
+            write_table(directory, f"exp3_{slug}_contrast", contrast_rows)
+            save_json(directory / f"exp3_{slug}_contrast.json", contrasts)
         if model == "covasim":
-            shared = pd.read_parquet(model_dir / "stage2_shared_series.parquet")
             shift = covasim_regime_shift(shared, experiment.config[model]["macro_targets"],
                                          experiment.config["forecast"], experiment.config[model]["intervention_day"])
+            shift["Noise_Scale"] = noise_scale(experiment.config, 2)
             for directory in (experiment.output, model_dir):
                 save_json(directory / "exp3_covasim_intervention_shift.json", shift)
-    if "fish" in experiment.models:
-        for directory in (experiment.output, experiment.directory("fish")):
-            save_json(directory / "exp3_fish_regime_contrast.json", contrasts)
     save_json(experiment.output / "exp3_falsified_hypotheses.json", rejected)
     write_table(experiment.output, "exp3_evidence_funnel", all_funnels)
+    write_table(experiment.output, "exp3_sensitivity", sensitivity_rows)
+    write_table(experiment.output, "exp3_all_candidate_evidence", evidence_rows)
 
 
 if __name__ == "__main__":

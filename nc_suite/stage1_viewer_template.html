@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨尺度候选因果图</title>
+<style>
+:root { color-scheme: light; --ink:#172d36; --muted:#4c6572; --paper:#f5f8f9; --line:#d6e2e7; --up:#286ba5; --down:#a8482c; --intra:#26715a; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.48 system-ui,sans-serif; }
+header, main { max-width:1550px; margin:auto; padding:22px 28px 0; }
+header h1 { margin:0 0 14px; font-size:clamp(25px,4vw,36px); letter-spacing:-.035em; }
+.controls { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; }
+select, button { color:inherit; background:#fff; border:1px solid #b9ccd5; padding:6px 9px; border-radius:6px; font:inherit; }
+label { display:inline-flex; align-items:center; gap:5px; }
+#stats { display:flex; flex-wrap:wrap; gap:6px 18px; padding:13px 0 2px; color:var(--muted); font-size:14px; }
+main { display:grid; grid-template-columns:minmax(0,1fr) 334px; gap:16px; align-items:start; padding-bottom:24px; }
+.graph, aside { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.graph { overflow:auto; }
+svg { display:block; min-width:710px; width:100%; }
+aside { padding:17px; max-height:80vh; overflow:auto; }
+aside h2 { margin:0 0 8px; font-size:19px; overflow-wrap:anywhere; }
+aside p, aside dt { color:var(--muted); }
+dl { margin:0; }
+dt { margin-top:13px; font-weight:650; }
+dd { margin:3px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+pre { margin:6px 0; padding:8px; background:#eef4f6; overflow:auto; font-size:12px; }
+details { margin-top:14px; }
+.node { cursor:pointer; }
+.node rect { fill:#fff; stroke:#88a5af; stroke-width:1.2; }
+.node text { fill:var(--ink); font-size:12px; pointer-events:none; }
+.node.selected rect, .node:focus rect { stroke:#0b4054; stroke-width:2.6; }
+.edge-hit { fill:none; stroke:transparent; stroke-width:12; cursor:pointer; }
+.edge-hit:focus { stroke:#365e75; stroke-opacity:.25; outline:none; }
+.edge { fill:none; stroke-width:1.2; opacity:.48; pointer-events:none; }
+.edge.active { opacity:1; stroke-width:2.2; }
+.node.dim, .edge.dim { opacity:.18; }
+.band-title { font-size:13px; font-weight:700; fill:#344f5b; }
+@media(max-width:930px){main{grid-template-columns:1fr;}aside{max-height:none;}header,main{padding-left:13px;padding-right:13px;}}
+</style>
+</head>
+<body>
+<header>
+<h1>跨尺度候选因果图</h1>
+<div class="controls">
+<label>系统 <select id="model"></select></label>
+<label>候选图 <select id="variant"></select></label>
+<label style="color:var(--up)"><input type="checkbox" value="up" checked>向上</label>
+<label style="color:var(--down)"><input type="checkbox" value="down" checked>向下</label>
+<label style="color:var(--intra)"><input type="checkbox" value="intra" checked>同层</label>
+<button id="clear" type="button">清除高亮</button>
+</div>
+<div id="stats" aria-live="polite"></div>
+</header>
+<main>
+<div class="graph"><svg id="graph" role="group" aria-label="分层候选因果图"></svg></div>
+<aside id="inspector" aria-live="polite"><h2>图元素详情</h2><p>选中节点或连边查看定义和依据。</p></aside>
+</main>
+<script id="data" type="application/json"><!-- GRAPH_DATA --></script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent);
+const model=document.getElementById("model"), variant=document.getElementById("variant");
+const svg=document.getElementById("graph"), inspector=document.getElementById("inspector");
+const stats=document.getElementById("stats"), filters=[...document.querySelectorAll("input[type=checkbox]")];
+const colors={up:"#286ba5",down:"#a8482c",intra:"#26715a"};
+const scales=[["macro","宏观"],["meso","介观"],["micro","微观"]];
+const direction=e=>["upward","bottom_up"].includes(e.scale_direction)?"up":
+    ["downward","top_down"].includes(e.scale_direction)?"down":"intra";
+const current=()=>data[model.value][Number(variant.value)];
+let focused=null, chosenEdge=null;
+function element(tag,attrs={},text=null) {
+  const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+  if(text!==null) el.textContent=text;
+  return el;
+}
+function html(tag,text) {
+  const el=document.createElement(tag);
+  if(text!==undefined) el.textContent=text;
+  return el;
+}
+function options(select,items) {
+  select.replaceChildren(...items.map(([id,label])=>{const option=html("option",label);option.value=id;return option;}));
+}
+function setInspector(title, fields, code) {
+  const dl=html("dl");
+  for (const [label,value] of fields) {
+    if(value===undefined||value===null) continue;
+    dl.append(html("dt",label),html("dd",typeof value==="string"?value:JSON.stringify(value,null,2)));
+  }
+  inspector.replaceChildren(html("h2",title),dl);
+  if(code){
+    const details=html("details"); details.append(html("summary","Python 代码"),html("pre",code));inspector.append(details);
+  }
+}
+function showNode(n) {
+  setInspector(n.name || n.node_id,[["节点 ID",n.node_id],["尺度",n.scale],["观测单位",n.observation_unit],
+    ["数学定义",n.mathematical_definition],["依赖字段",n.required_data],["观测契约",n.analysis_contract],
+    ["代码静态检查",n.code_valid?"通过":"未通过"],["实现状态",n.implementation_status],
+    ["候选覆盖",n.candidate_coverage],["失败说明",n.failure_reason]],n.python_code);
+}
+function showEdge(e) {
+  setInspector(e.source+" → "+e.target,[["方向",e.scale_direction],["语义置信度",e.semantic_confidence],
+    ["依据",e.semantic_rationale]]);
+}
+function bind(el,fn) {
+  el.addEventListener("click",fn);
+  el.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();fn();}});
+}
+function reset() {focused=null;chosenEdge=null;inspector.replaceChildren(html("h2","图元素详情"),html("p","选中节点或连边查看定义和依据。"));}
+function render() {
+  const g=current(), visible=new Set(filters.filter(x=>x.checked).map(x=>x.value));
+  const byScale=Object.fromEntries(scales.map(([k])=>[k,g.nodes.filter(n=>n.scale===k)]));
+  const counts=Object.fromEntries(Object.keys(colors).map(k=>[k,g.edges.filter(e=>direction(e)===k).length]));
+  const parts=[["现象",g.phenomena.length],...scales.map(([k,name])=>[name,byScale[k].length]),
+    ["向上",counts.up],["向下",counts.down],["同层",counts.intra],
+    ["代码通过",g.nodes.filter(n=>n.code_valid).length],["代码可用",g.nodes.filter(n=>n.implementation_status==="available").length]];
+  stats.replaceChildren(...parts.map(([key,value])=>html("span",key+" "+value)));
+  svg.replaceChildren();
+  const defs=element("defs");
+  Object.entries(colors).forEach(([k,fill])=>{
+    const arrow=element("marker",{id:"arrow-"+k,markerWidth:8,markerHeight:8,refX:7,refY:3,orient:"auto"});
+    arrow.append(element("path",{d:"M0,0 L7,3 L0,6 Z",fill})); defs.append(arrow);
+  });
+  const bands=element("g"), edges=element("g"), nodes=element("g"), spots=new Map();
+  const width=1110, columns=7, boxW=131, boxH=29;
+  let offset=9;
+  scales.forEach(([scale,label],level)=>{
+    const list=byScale[scale], rows=Math.max(1,Math.ceil(list.length/columns)), height=60+rows*48;
+    bands.append(element("rect",{x:9,y:offset,width:width-18,height,rx:9,fill:level%2?"#f4f9fa":"#f6f8fb"}));
+    bands.append(element("text",{x:25,y:offset+27,class:"band-title"},label+" "+list.length));
+    list.forEach((n,i)=>{
+      const row=Math.floor(i/columns), inRow=Math.min(columns,list.length-row*columns), j=i%columns;
+      const cx=width/2+(j-(inRow-1)/2)*150, cy=offset+55+row*48;
+      spots.set(n.node_id,[cx,cy]);
+    });
+    offset+=height+21;
+  });
+  svg.setAttribute("viewBox","0 0 "+width+" "+offset);
+  svg.append(defs,bands,edges,nodes);
+  const linked=new Set(focused?[focused]:[]);
+  g.edges.forEach((edge,i)=>{
+    const k=direction(edge), a=spots.get(edge.source), b=spots.get(edge.target);
+    if(!visible.has(k)||!a||!b) return;
+    const active=chosenEdge===i||(focused&&(edge.source===focused||edge.target===focused));
+    if(active){linked.add(edge.source);linked.add(edge.target);}
+    const sign=Math.sign(b[1]-a[1])||1;
+    const y1=a[1]+sign*boxH/2, y2=b[1]-sign*(boxH/2+3);
+    const bow=k==="intra"?28+Math.min(50,Math.abs(a[0]-b[0])*.05):0;
+    const mid=(y1+y2)/2-(bow||0);
+    const d="M "+a[0]+" "+y1+" C "+(a[0]+8)+" "+mid+" "+(b[0]-8)+" "+mid+" "+b[0]+" "+y2;
+    const line=element("path",{d,stroke:colors[k],class:"edge"+(active?" active":focused||chosenEdge!==null?" dim":""),
+      "marker-end":"url(#arrow-"+k+")"});
+    const hit=element("path",{d,class:"edge-hit",tabindex:0,role:"button","aria-label":edge.source+" → "+edge.target});
+    hit.append(element("title",{},edge.source+" → "+edge.target));
+    bind(hit,()=>{focused=null;chosenEdge=i;showEdge(edge);render();});
+    edges.append(line,hit);
+  });
+  g.nodes.forEach(n=>{
+    const a=spots.get(n.node_id); if(!a)return;
+    const group=element("g",{class:"node"+(focused===n.node_id?" selected":(focused||chosenEdge!==null)&&!linked.has(n.node_id)?" dim":""),
+      tabindex:0,role:"button","aria-label":n.name||n.node_id});
+    const name=n.name||n.node_id;
+    group.append(element("rect",{x:a[0]-boxW/2,y:a[1]-boxH/2,width:boxW,height:boxH,rx:6}),
+      element("text",{x:a[0],y:a[1]+4,"text-anchor":"middle"},name.length>18?name.slice(0,17)+"…":name),
+      element("title",{},name));
+    bind(group,()=>{focused=n.node_id;chosenEdge=null;showNode(n);render();});
+    nodes.append(group);
+  });
+}
+function selectModel() {
+  options(variant,data[model.value].map((g,i)=>[i,"Graph #"+g.index+" · "+g.profile]));
+  reset();render();
+}
+options(model,Object.keys(data).map(k=>[k,k==="fish"?"Fish 鱼群":"Covasim"]));
+model.addEventListener("change",selectModel);
+variant.addEventListener("change",()=>{reset();render();});
+filters.forEach(f=>f.addEventListener("change",render));
+document.getElementById("clear").addEventListener("click",()=>{reset();render();});
+selectModel();
+</script>
+</body>
+</html>

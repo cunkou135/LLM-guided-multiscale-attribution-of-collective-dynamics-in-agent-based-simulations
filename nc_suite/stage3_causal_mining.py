@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from causal_discovery._common import ROLES, settings
+from causal_discovery._common import ROLES, settings, supported_parent_lags
 from causal_discovery.m1_data import align_target
 from causal_discovery.m3_granger import test_granger
 from causal_discovery.m5_graph import integrate_graph
@@ -63,45 +63,27 @@ def pairwise_ablation(graph, upstream, destination, config):
     lags = read_json(upstream / "m2_lag_results.json")
     upstream_m3 = {(row["source"], row["target"]): row for row in read_json(upstream / "m3_granger_results.json")}
     granger = []
-    slots = {}
     for lag in lags:
         target = lag["target"]
         parents = sorted({edge["source"] for edge in data["valid_edges"] if edge["target"] == target})
-        if not parents:
-            continue
-        for index, source in enumerate(parents):
-            slots.setdefault(index, set()).add((source, target))
+        selected = supported_parent_lags(lag, parents)
+        aligned = None
+        for source, (delays, primary) in selected.items():
             record = upstream_m3.get((source, target))
             if record is None:
-                if lag["status"] == "invalid_data":
-                    record = {"source": source, "target": target, "status": "inconclusive", "reason": lag["reason"]}
-                else:
+                if aligned is None:
                     aligned = align_target(data, target, parents)
-                    selected = lag["parent_lags"].get(source, []) if lag["parent_status"].get(source) == "estimated" else []
-                    record = test_granger(
-                        aligned["parents"][source], aligned["y"], selected,
-                        primary_lag=lag["primary_lags"].get(source) if selected else None,
-                        source=source, target=target, steps=aligned["steps"], config=config,
-                    )
+                record = test_granger(
+                    aligned["parents"][source], aligned["y"], delays, primary_lag=primary,
+                    source=source, target=target, steps=aligned["steps"], config=config,
+                )
             granger.append(record)
 
-    # M5 integrates the same correction family on one parent per target per replay.
-    # Merge accepted external edges across replays, and retain self-memory once.
-    results = []
-    for index in sorted(slots) or [None]:
-        pairs = slots.get(index, set())
-        isolated = {**graph, "edges": [
-            item for item in graph["edges"] if (item["source"], item["target"]) in pairs
-        ]}
-        results.append(integrate_graph(isolated, data, lags, granger, [], config))
-    final = results[0]["graph"]
-    final["edges"] += [edge for result in results[1:] for edge in result["graph"]["edges"]
-                       if edge["source"] != edge["target"]]
-    save_json(destination, final)
+    result = integrate_graph(graph, data, lags, granger, [], config, pairwise_granger=True)
+    save_json(destination, result["graph"])
     save_json(audit / "m3_granger_results.json", granger)
     save_json(audit / "m5_decision_report.json", {
-        "correction": results[0]["audit"]["correction"],
-        "integration_passes": [result["audit"] for result in results],
+        **result["audit"],
         "earlier_stage_audit": str(upstream),
     })
 
@@ -112,10 +94,11 @@ def run_variant(output, config, stability_resamples):
     main_config = split_by_seed_order(config, graph["run_ids"])
     result = run_pipeline(path, output / "final_causal_graph.json", main_config)
     audit = Path(result["report"]["audit_directory"])
-    contrast = output / "contrast_executable_graph.json"
-    if contrast.is_file():
-        contrast_config = split_by_seed_order(config, read_json(contrast)["run_ids"], use_declared=False)
-        run_pipeline(contrast, output / "contrast_final_causal_graph.json", contrast_config)
+    for name in ("contrast", "exp3_baseline"):
+        contrast = output / f"{name}_executable_graph.json"
+        if contrast.is_file():
+            contrast_config = split_by_seed_order(config, read_json(contrast)["run_ids"], use_declared=False)
+            run_pipeline(contrast, output / f"{name}_final_causal_graph.json", contrast_config)
 
     ablations = output / "ablations"
     nodes = {node["node_id"] for node in graph["nodes"] if node["scale"] != "meso"}

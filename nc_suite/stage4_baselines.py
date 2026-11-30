@@ -6,6 +6,7 @@ import pandas as pd
 
 from .baseline_estimators import ESTIMATORS
 from .common import graph_entries, read_json, save_json, stage_cli, variant_dir
+from .noise import noise_scale, perturb_series, training_scales
 
 
 def raw_run_series(shared, targets, split):
@@ -109,24 +110,32 @@ def run(experiment):
     lag = config["causal_discovery"]["rnn"]["max_lag"]
     options = {"alpha": config["causal_discovery"]["decision"]["alpha"], **config["baseline_options"]}
     enabled = config["baselines"]
+    scale = noise_scale(config, 2)
+    multiplier = scale * config.get("noise", {}).get("observational_noise_ratio", 0)
     for model in experiment.models:
         output = experiment.directory(model)
         shared = pd.read_parquet(output / "stage2_shared_series.parquet")
+        seeds = shared.drop_duplicates("run_id").set_index("run_id").seed.to_dict()
         raw = raw_run_series(shared, config[model]["macro_targets"], "discovery_runs")
+        raw = perturb_series(raw, training_scales(raw, raw), seeds, multiplier)
         for method in ESTIMATORS:
             if method in enabled:
                 save_json(output / "baselines" / f"{method}_graph.json",
-                          fit_baseline(method, raw, lag, options=options))
+                          {**fit_baseline(method, raw, lag, options=options), "Noise_Scale": scale})
         for entry in graph_entries(experiment, model):
             variant = variant_dir(experiment, model, entry["index"])
             graph = read_json(variant / "executable_graph.json")
             funnel = read_json(variant / "execution_funnel.json")
             data = semantic_run_series(variant, graph["run_ids"], funnel)
+            allowed = {node["node_id"] for node in graph["nodes"]}
+            data = {rid: {node: points for node, points in values.items() if node in allowed}
+                    for rid, values in data.items()}
+            data = perturb_series(data, training_scales(data, graph["run_ids"]), seeds, multiplier)
             candidate_mask = {(edge["source"], edge["target"]) for edge in graph["edges"]}
             for method, base in (("stage1_plus_var", "var_granger"), ("stage1_plus_pcmci", "pcmci_plus")):
                 if method in enabled:
                     save_json(variant / "baselines" / f"{method}_graph.json",
-                              fit_baseline(base, data, lag, candidate_mask, options))
+                              {**fit_baseline(base, data, lag, candidate_mask, options), "Noise_Scale": scale})
 
 
 if __name__ == "__main__":

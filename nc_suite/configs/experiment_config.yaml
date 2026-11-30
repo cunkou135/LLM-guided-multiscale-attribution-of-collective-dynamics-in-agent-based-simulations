@@ -1,15 +1,27 @@
 # Paths are relative to the repository root. Discovery and held-out seeds are disjoint.
 models: [fish, covasim]
 results_dir: nc_suite/results
+require_stage1_approval: true
+noise:
+  overall_scale: 1.0
+  exp1_scale: null
+  exp2_scale: null
+  exp3_scale: null
+  sweep_scales: [0.5, 1.0, 2.0]
+  abms_dynamical_scaling: true
+  observational_noise_ratio: 0.05
+  covasim_daily_beta_sd: 0.15
+  noisy_eval_target: false
 fish:
   config_path: configs/fish.yaml
   scenario_path: scenarios/fish.md
   schema_path: stage1_graph_generation/inputs/fish_log_headers.json
   steps: 1000
   discovery_seeds: [11, 22, 33, 44]
-  heldout_test_seeds: [101, 102, 103, 104]
+  heldout_test_seeds: [101, 102, 103, 104, 105, 106, 107, 108]
   regime_contrast: {enabled: true, no_predator_N_p: 0, seeds: [11, 22, 33, 44]}
   reuse_stage1_graph: null
+  complete_imported_target_edges: true
   # Optional macro target -> node ID bindings for a pre-existing graph.
   macro_node_map: {}
   macro_targets: [global_polarization, startled_fraction, cluster_count]
@@ -20,11 +32,12 @@ covasim:
   covasim_python: auto
   steps: 240
   discovery_seeds: [11, 22, 33, 44, 55, 66, 77, 88]
-  heldout_test_seeds: [101, 102, 103, 104]
+  heldout_test_seeds: [101, 102, 103, 104, 105, 106, 107, 108]
   reuse_stage1_graph: null
   macro_node_map: {}
   macro_targets: [daily_new_infections, active_infectious_load]
   intervention_day: 20
+  regime_contrast: {enabled: true, seeds: [11, 22, 33, 44, 55, 66, 77, 88]}
 causal_discovery:
   calibration: {bootstrap_repeats: 1999}
   decision: {correction: by, alpha: 0.05}
@@ -32,19 +45,30 @@ causal_discovery:
   rnn: {max_lag: 4}
 stage2_execution: {timeout_seconds: 120, allow_auto_execute: true}
 baselines: [var_granger, pcmci_plus, dynotears, clstm, surd, llm_pairwise, llm_cot, stage1_unfiltered, stage1_plus_var, stage1_plus_pcmci]
-synthetic: {runs: 8, length: 640, seed: 701, xor_flip_probability: 0.02}
+synthetic:
+  runs: 8
+  length: 640
+  seed: 701
+  xor_flip_probability: 0.02
+  n_trials: 5
+  lengths: [320, 640, 1000]
+  run_counts: [4, 8, 12]
+  spurious_ratios: [0.0, 0.25, 0.50, 1.0]
 baseline_options:
   neural_epochs: 120
   structure_iterations: 180
   pcmci_ci: parcorr  # binned_cmi uses the dependency-light nonlinear alternative.
   seed: 313
-forecast: {ar_lags: 4, ridge_alpha: 1.0, semantic_lag: 1, seed_stability_resamples: 4}
+forecast: {ar_lags: 4, ridge_alpha: 1.0, semantic_lag: 1, seed_stability_resamples: 4, horizons: [1, 2, 4, 8]}
+sensitivity: {bins: [2, 3, 4], alpha: [0.01, 0.05, 0.10]}
 smoke_overrides:
-  fish: {steps: 40, count: 80}
-  covasim: {steps: 40, pop_size: 200}
-  synthetic: {runs: 4, length: 80}
+  require_stage1_approval: false
+  fish: {steps: 40, count: 80, heldout_test_seeds: [101, 102, 103, 104]}
+  covasim: {steps: 40, pop_size: 200, heldout_test_seeds: [101, 102, 103, 104]}
+  synthetic: {runs: 4, length: 80, n_trials: 1, lengths: [80], run_counts: [4], spurious_ratios: [0.0, 0.5]}
+  noise: {sweep_scales: [0.5, 1.5]}
   baseline_options: {neural_epochs: 5, structure_iterations: 30}
-  forecast: {seed_stability_resamples: 0}
+  forecast: {seed_stability_resamples: 0, horizons: [1, 3]}
   causal_discovery:
     data: {min_total_observations: 40}
     split: {min_windows: {train: 12, validation: 6, confirmation: 6, test: 8}}

@@ -10,7 +10,7 @@ import time
 
 import numpy as np
 
-from ._common import read_json, save_json, serializable, settings, sha256
+from ._common import read_json, save_json, serializable, settings, sha256, supported_parent_lags
 from .m1_data import adapt_graph, align_target
 from .m2_lag_rnn import estimate_lags
 from .m3_granger import test_granger
@@ -84,34 +84,29 @@ def run_pipeline(input_graph: str | Path | dict, output: str | Path, config: dic
                    'parent_status': {}, 'primary_lags': {}, 'self_evidence': []}
         lag_results.append(lag)
         save_json(audit / 'm2_lag_results.json', lag_results)
+        selected = supported_parent_lags(lag, ps)
+        surviving = list(selected)
+        count = len(surviving)
         route = {'target': target, 'external_parents': ps, 'external_parent_count': len(ps),
-                 'method': 'm3_granger' if len(ps) == 1 else 'm4_pid' if len(ps) >= 2 else 'self_history_only'}
+                 'supported_parents': surviving, 'supported_parent_count': count, 'm2_status': lag['status'],
+                 'method': 'm3_granger' if count == 1 else 'm4_pid' if count >= 2 else 'self_history_only'}
         routes.append(route)
-        if lag['status'] == 'invalid_data':
-            failure = {'target': target, 'status': 'inconclusive', 'reason': lag['reason'],
-                       'tests': {}, 'upstream_lag_status': 'invalid_data'}
-            if len(ps) == 1:
-                granger_results.append({**failure, 'source': ps[0], 'method': 'rnn_granger'})
-            elif len(ps) >= 2:
-                route.update(pid_pair_plan(ps, cfg['pid']['max_pairs']))
-                pid_results.extend({**failure, 'sources': pair, 'method': 'lagged_mmi_pid'} for pair in route['evaluated_pairs'])
-            continue
-        if len(ps) == 1:
-            parent = ps[0]
+        if count == 1:
+            parent = surviving[0]
             # Keep the same common observed clock used by M2. Pair-specific
             # realignment could silently change sampling intervals and lag units.
-            selected = lag.get('parent_lags', {}).get(parent, []) if lag.get('parent_status', {}).get(parent) == 'estimated' else []
-            record = test_granger(aligned['parents'][parent], aligned['y'], selected,
-                primary_lag=lag.get('primary_lags', {}).get(parent) if selected else None,
+            parent_lags, primary = selected[parent]
+            record = test_granger(aligned['parents'][parent], aligned['y'], parent_lags,
+                primary_lag=primary,
                 source=parent, target=target, steps=aligned['steps'], config=cfg, artifact_dir=audit / 'models/m3' / artifact_id)
             record['upstream_lag_status'] = lag.get('parent_status', {}).get(parent, lag['status'])
             granger_results.append(record)
-        elif len(ps) >= 2:
-            route.update(pid_pair_plan(ps, cfg['pid']['max_pairs']))
+        elif count >= 2:
+            route.update(pid_pair_plan(surviving, cfg['pid']['max_pairs']))
             for a, b in route['evaluated_pairs']:
                 # Select sources from M2's common alignment, not a finer pair grid.
-                selected = {s: lag.get('parent_lags', {}).get(s, []) if lag.get('parent_status', {}).get(s) == 'estimated' else [] for s in (a, b)}
-                record = lagged_mmi_pid(aligned['parents'][a], aligned['parents'][b], aligned['y'], selected,
+                record = lagged_mmi_pid(aligned['parents'][a], aligned['parents'][b], aligned['y'],
+                    {s: selected[s][0] for s in (a, b)},
                     sources=(a, b), target=target, primary_lags=lag.get('primary_lags', {}), steps=aligned['steps'], config=cfg)
                 pid_results.append(record)
         save_json(audit / 'm3_granger_results.json', granger_results)

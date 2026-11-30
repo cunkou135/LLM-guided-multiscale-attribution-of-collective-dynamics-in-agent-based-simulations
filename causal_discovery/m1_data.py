@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from pandas.api.types import is_numeric_dtype
 
-from ._common import align_runs, as_matrix, emit, make_windows, read_json, serializable, settings, sha256
+from ._common import add_observation_noise, align_runs, as_matrix, emit, make_windows, read_json, serializable, settings, sha256
 from observation_contract import m1_options, validate_contract
 
 
@@ -228,6 +228,16 @@ def adapt_graph(graph: str | Path | Mapping, config: Mapping | str | Path | None
                             if len(group['y']) < cfg['split']['min_windows'][role]}
             if insufficient:
                 raise ValueError(f'insufficient within-run windows for separate analysis partitions: {insufficient}')
+            noise = source.get('observation_noise') or {}
+            if noise.get('multiplier', 0):
+                training = windows['groups']['train']['y']
+                features = next(iter(node_runs.values()))['features']
+                scales = dict(zip(features, training.std(axis=0)))
+                for rid, item in node_runs.items():
+                    clean = pd.DataFrame(item['values'], index=item['steps'], columns=features, dtype=float)
+                    observed = add_observation_noise(clean, scales, noise['multiplier'], noise['seeds'][rid], iid)
+                    item['values'] = serializable(observed.to_numpy())
+                node_report['observation_noise'] = {'train_sd': scales, 'multiplier': noise['multiplier']}
             valid.append(iid); series[iid] = node_runs; transforms[iid] = node_transforms
         except (ValueError, KeyError, TypeError, OSError) as exc:
             invalid[iid] = {'reason': f'{type(exc).__name__}: {exc}', 'error_type':admission_error_type(str(exc)), 'report': node_report}

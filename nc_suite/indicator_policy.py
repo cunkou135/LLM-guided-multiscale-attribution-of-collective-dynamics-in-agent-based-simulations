@@ -1,13 +1,16 @@
 """Static rules for the numeric subset used by generated indicator functions."""
 import ast
 import builtins
+import collections
+import itertools
+import math
 from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
 
 from stage1_graph_generation.graph import validate_code
-from .indicators import measure
+from .indicators import connected_components_from_edges, fish_components, measure
 
 NUMPY = frozenset("""
 abs all any arange arctan2 array asarray clip column_stack concatenate cos diff empty
@@ -16,6 +19,19 @@ max mean median min nan nanmean nanstd ones percentile pi quantile round sin sor
 sqrt square std sum unique var where zeros
 """.split())
 PANDAS = frozenset("DataFrame Series Index NA concat isna notna to_numeric".split())
+MATH = frozenset("sqrt log log2 log1p exp sin cos atan2 hypot pi isfinite isnan floor ceil fabs".split())
+MODULES = {
+    ("numpy", "np"): SimpleNamespace(**{name: getattr(np, name) for name in NUMPY}),
+    ("pandas", "pd"): SimpleNamespace(**{name: getattr(pd, name) for name in PANDAS}),
+    ("math", None): SimpleNamespace(**{name: getattr(math, name) for name in MATH}),
+}
+SYMBOLS = {
+    "math": {name: getattr(math, name) for name in MATH},
+    "collections": {name: getattr(collections, name) for name in ("deque", "defaultdict", "Counter")},
+    "itertools": {name: getattr(itertools, name) for name in ("combinations", "permutations", "product")},
+    "nc_suite.indicators": {value.__name__: value for value in
+                            (measure, fish_components, connected_components_from_edges)},
+}
 METHODS = frozenset("""
 abs add all any append arange arctan2 array asarray assign astype between clip column_stack
 columns copy cos count cumcount cumsum diff drop drop_duplicates dropna empty eq exp
@@ -23,8 +39,9 @@ fill_diagonal fillna flatnonzero full ge get groupby gt head hypot idxmax idxmin
 isin isna isnan items itertuples keys le lexsort loc log max mean median merge min nan
 ne ngroup notna nunique pow quantile reindex rename reset_index round select_dtypes shape
 shift sin size sort sort_index sort_values sqrt std sum tail to_frame to_list to_numpy
-tolist unique update values var where zeros
-""".split()) | NUMPY | PANDAS
+tolist unique update values var where zeros appendleft popleft pop extend extendleft
+most_common elements
+""".split()) | NUMPY | PANDAS | MATH
 SCALAR_REDUCERS = frozenset("sum min max mean median std var size count nunique".split())
 SAFE_BUILTINS = {
     name: getattr(builtins, name) for name in (
@@ -37,7 +54,14 @@ FORBIDDEN = (
     ast.AsyncFor, ast.AsyncFunctionDef, ast.AsyncWith, ast.Await, ast.ClassDef, ast.Delete,
     ast.Global, ast.Nonlocal, ast.With, ast.Yield, ast.YieldFrom,
 )
-PROTECTED = {"data", "config", "np", "pd", "measure"}
+PROTECTED = {"data", "config", *(alias or module for module, alias in MODULES),
+             *(name for symbols in SYMBOLS.values() for name in symbols)}
+
+
+def prompt_allowed_imports_text():
+    modules = [f"import {module}" + (f" as {alias}" if alias else "") for module, alias in MODULES]
+    symbols = [f"from {module} import {', '.join(sorted(values))}" for module, values in SYMBOLS.items()]
+    return "; ".join(modules + symbols)
 
 
 def check_aggregation(node):
@@ -76,12 +100,10 @@ def prepare(code, node, tables):
                 raise ValueError("Calls must use a declared function name or a numerical method")
             if isinstance(item.func, ast.Attribute) and item.func.attr == "agg":
                 check_aggregation(item)
-        if isinstance(item, ast.Import) and any((alias.name, alias.asname) not in {
-            ("numpy", "np"), ("pandas", "pd"),
-        } for alias in item.names):
-            raise ValueError("Imports must be import numpy as np or import pandas as pd")
+        if isinstance(item, ast.Import) and any((alias.name, alias.asname) not in MODULES for alias in item.names):
+            raise ValueError("Imports must use the allowed module names and aliases")
         if isinstance(item, ast.ImportFrom):
-            if item.level or item.module != "nc_suite.indicators" or [(a.name, a.asname) for a in item.names] != [("measure", None)]:
+            if item.level or any(a.asname or a.name not in SYMBOLS.get(item.module, {}) for a in item.names):
                 raise ValueError("Unsupported import")
         if isinstance(item, (ast.Import, ast.ImportFrom)) and item not in tree.body:
             raise ValueError("Imports are only supported at module scope")
@@ -94,9 +116,8 @@ def prepare(code, node, tables):
 def execute(code, node, data, config, tables):
     namespaces = {
         "__builtins__": SAFE_BUILTINS,
-        "np": SimpleNamespace(**{name: getattr(np, name) for name in NUMPY}),
-        "pd": SimpleNamespace(**{name: getattr(pd, name) for name in PANDAS}),
-        "measure": measure,
+        **{alias or module: value for (module, alias), value in MODULES.items()},
+        **{name: value for symbols in SYMBOLS.values() for name, value in symbols.items()},
     }
     exec(prepare(code, node, tables), namespaces)
     return namespaces["compute_indicator"](data, config)

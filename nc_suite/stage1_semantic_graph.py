@@ -1,14 +1,17 @@
 """Stage 1: generate or import a multiscale semantic candidate graph."""
 import ast
+import hashlib
+import json
 import re
 from copy import deepcopy
+from pathlib import Path
 
 from observation_contract import VERSION, SCHEMA, validate_contract
 from stage1_graph_generation import graph as legacy
 from stage1_graph_generation.llm import ask, load_config
 
 from .common import edge_record, read_json, read_yaml, root_path, save_json, stage_cli, variant_dir
-from .indicator_policy import METHODS, prepare
+from .indicator_policy import METHODS, prepare, prompt_allowed_imports_text
 from .indicators import COVASIM_METRICS, DEFINITIONS, FISH_METRICS, LAYERS, specification
 
 LAYER_STATE = ["step", "agent_id", "quarantined"]
@@ -19,11 +22,21 @@ def prompts():
     path = root_path("stage1_graph_generation/main.py")
     tree = ast.parse(path.read_text(encoding="utf-8"))
     wanted = {"PHENOMENA", "NODES", "CODE", "EDGES"}
-    return {
+    result = {
         item.targets[0].id: ast.literal_eval(item.value)
         for item in tree.body if isinstance(item, ast.Assign) and len(item.targets) == 1
         and isinstance(item.targets[0], ast.Name) and item.targets[0].id in wanted
     }
+    result["CODE"] = result["CODE"].replace(
+        "Only use pandas, numpy and Python standard library modules.",
+        "Use only these allowed imports: " + prompt_allowed_imports_text() + ".",
+    )
+    result["NODES"] += (
+        "\nAim for around eight meaningfully distinct variables per scale when justified. "
+        "This is guidance only. Skip redundant, rescaled or trivial variables. "
+        "Across generation repeats, explore distinct defensible operationalizations."
+    )
+    return result
 
 
 def contract(unit, keys=(), *, inferred=False, window=0):
@@ -66,7 +79,8 @@ def fixed_node(metric, phenomenon_id):
         f'    frame = data[{table!r}][{fields!r}].copy()\n'
         f'{state_code}    return measure({metric!r}, frame, config{state_argument})\n'
     )
-    return {"node_id": metric, "name": metric.replace("_", " "), "scale": scale,
+    layers = {"contact_layers": [metric.split("_")[1]]} if metric.startswith("layer_") else {}
+    return {"node_id": metric, "name": metric.replace("_", " "), "scale": scale, **layers,
             "phenomenon_id": phenomenon_id, "description": DEFINITIONS[metric],
             "mathematical_definition": DEFINITIONS[metric], "required_data": required,
             "observation_unit": unit, "time_coordinate": "step", "python_code": code,
@@ -87,6 +101,9 @@ def append_targets(graph, model, target_names, bindings):
         if metric not in bindings and metric not in names:
             graph["nodes"].append(fixed_node(metric, graph["phenomena"][0]["phenomenon_id"]))
         node_id = bindings.setdefault(metric, metric)
+        if model == "fish" and node_id != metric and (metric, node_id) != (
+                "global_polarization", "A02_global_heading_polarization"):
+            raise ValueError(f"{metric}: a proxy cannot replace the fixed outcome definition")
         if node_id in names and names[node_id]["scale"] != "macro":
             raise ValueError(f"{metric}: a fixed outcome cannot use a non-macro node")
         if node_id != metric and node_id not in names:
@@ -172,16 +189,29 @@ def semantic_payload(payload, graph, direction):
     return edges
 
 
-def generate(model, item, llm, output):
+def generate(model, item, llm, output, repeat=0, checkpoint=None):
     rules = prompts()
-    context = {"scenario": root_path(item["scenario_path"]).read_text(encoding="utf-8-sig")}
+    context = {"scenario": root_path(item["scenario_path"]).read_text(encoding="utf-8-sig"),
+               "generation_repeat_index": repeat}
     schema = read_json(root_path(item["schema_path"]))
     tables = legacy.schema_tables(schema)
     logs = output / "llm_logs"
-    graph = legacy.empty_graph()
-    graph["phenomena"] = ask(llm, rules["PHENOMENA"], context, legacy.validate_phenomena, logs, "01_phenomena")
-    append_targets(graph, model, item["macro_targets"], {})
-    anchors = list(graph["nodes"])
+    state = read_json(checkpoint) if checkpoint and checkpoint.is_file() else {
+        "graph": legacy.empty_graph(), "completed": [],
+    }
+    graph, completed = state["graph"], state["completed"]
+
+    def finish(step):
+        completed.append(step)
+        if checkpoint:
+            save_json(checkpoint, state)
+
+    if "phenomena" not in completed:
+        graph["phenomena"] = ask(llm, rules["PHENOMENA"], context, legacy.validate_phenomena, logs, "01_phenomena")
+        append_targets(graph, model, item["macro_targets"], {})
+        finish("phenomena")
+    anchor_ids = set(graph["macro_node_map"].values())
+    anchors = [node for node in graph["nodes"] if node["node_id"] in anchor_ids]
 
     def validate_nodes(payload):
         nodes = legacy.validate_nodes(payload, graph, tables)
@@ -189,16 +219,28 @@ def generate(model, item, llm, output):
             if node["node_id"] in graph["macro_node_map"].values():
                 raise ValueError("Fixed macro anchors already exist; omit them from the response")
             node["analysis_contract"] = validate_contract(original.get("analysis_contract"))
+            if model == "covasim":
+                layers = original.get("contact_layers", [])
+                if not isinstance(layers, list) or any(layer not in LAYERS for layer in layers):
+                    raise ValueError("contact_layers must contain only h, s, w or c")
+                node["contact_layers"] = list(dict.fromkeys(layers))
         return nodes
 
-    graph["nodes"] += ask(
-        llm, rules["NODES"] + "\nSupply an analysis_contract on every node using the supplied schema. "
-        "Do not redefine or return the fixed nodes. Data must be available through the present time step only.",
-        {**context, "phenomena": graph["phenomena"], "fixed_nodes": anchors,
-         "log_schema": schema, "analysis_contract_schema": SCHEMA},
-        validate_nodes, logs, "02_nodes",
-    )
-    for node in graph["nodes"][len(anchors):]:
+    if "nodes" not in completed:
+        graph["nodes"] += ask(
+            llm, rules["NODES"] + "\nSupply an analysis_contract on every node using the supplied schema. "
+            "Do not redefine or return the fixed nodes. Data must be available through the present time step only."
+            + (" Set contact_layers on each node to the contact layers actually used from the logs: "
+               "h, s, w or c. Use [] for metrics that do not resolve specific layers." if model == "covasim" else ""),
+            {**context, "phenomena": graph["phenomena"], "fixed_nodes": anchors,
+             "log_schema": schema, "analysis_contract_schema": SCHEMA},
+            validate_nodes, logs, "02_nodes",
+        )
+        finish("nodes")
+    for node in graph["nodes"]:
+        code_step = f"code:{node['node_id']}"
+        if node["node_id"] in anchor_ids or code_step in completed:
+            continue
         def validate_code(payload):
             code = legacy.validate_code(payload, node, tables)
             prepare(code, node, tables)
@@ -209,25 +251,30 @@ def generate(model, item, llm, output):
                 llm, rules["CODE"] + "\nReturn the entity keys and named numeric features from analysis_contract. "
                 "Do not include run_id in outputs. The numeric AST allows literal projections, NumPy/pandas, "
                 "numerical methods listed in the context, ordinary loops and local functions.",
-                {"node": node, "log_schema": schema, "allowed_attributes": sorted(METHODS)},
+                {"node": node, "log_schema": schema, "allowed_attributes": sorted(METHODS),
+                 "allowed_imports": prompt_allowed_imports_text()},
                 validate_code, logs, f"03_code_{node['node_id']}",
             )
             node["implementation_status"] = "available"
         except RuntimeError as error:
             node["implementation_status"] = "unavailable"
             node["failure_reason"] = str(error)
+        finish(code_step)
 
     for phase, direction, pairs in (
         (4, "upward", "micro->meso, micro->macro, meso->macro"),
         (5, "downward", "macro->meso, macro->micro, meso->micro"),
         (6, "same_scale", "micro->micro, meso->meso, macro->macro"),
     ):
+        if direction in completed:
+            continue
         graph["edges"] += ask(
             llm, rules["EDGES"].format(direction=direction, pairs=pairs)
             + "\nInclude semantic_confidence on a 0–1 ordinal confidence scale.",
             {**context, "current_graph": compact(graph)},
             lambda payload: semantic_payload(payload, graph, direction), logs, f"0{phase}_{direction}",
         )
+        finish(direction)
     return graph
 
 
@@ -237,7 +284,7 @@ def compact(graph):
     ]}
 
 
-def camp_b(graph, method, llm, scenario, output, default_lag):
+def camp_b(graph, method, llm, scenario, output, default_lag, checkpoint=None):
     nodes = compact(graph)["nodes"]
     scales = {node["node_id"]: node["scale"] for node in nodes}
     if llm is None:
@@ -265,47 +312,119 @@ def camp_b(graph, method, llm, scenario, output, default_lag):
         logs = output / "llm_logs"
         if method == "llm_pairwise":
             edges = []
+            calls = read_json(checkpoint) if checkpoint and checkpoint.is_file() else {}
             for target in nodes:
                 sources = [node for node in nodes if node["node_id"] != target["node_id"]]
                 allowed = {(node["node_id"], target["node_id"]) for node in sources}
-                edges.extend(ask(llm, instruction + " Judge each source and target pair independently.",
+                identifier = target["node_id"]
+                if identifier not in calls:
+                    calls[identifier] = ask(llm, instruction + " Judge each source and target pair independently.",
                                  {"scenario": scenario, "target": target, "sources": sources},
-                                 lambda payload: validate(payload, allowed), logs, f"{method}_{target['node_id']}"))
+                                 lambda payload: validate(payload, allowed), logs, f"{method}_{identifier}")
+                    if checkpoint:
+                        save_json(checkpoint, calls)
+                edges.extend(calls[identifier])
         else:
             edges = ask(llm, instruction + " Reason through the possible multiscale paths before selecting edges.",
                         {"scenario": scenario, "nodes": nodes}, validate, logs, method)
     save_json(output / f"camp_b_{method}_graph.json", {"nodes": nodes, "edges": edges})
 
 
-def run(experiment):
+def profile_plan(experiment, model):
     if experiment.mode == "smoke":
-        profiles, profile_names, repeats = {}, ["mock"], 1
-    else:
-        needs_llm = any(not experiment.config[model].get("reuse_stage1_graph") for model in experiment.models)
-        needs_llm |= bool(set(experiment.config["baselines"]) & {"llm_pairwise", "llm_cot"})
-        config = read_yaml(experiment.llm_path) if needs_llm else {}
-        profiles = config.get("profiles", {})
-        profile_names = list(dict.fromkeys(config.get("eval_profiles") or [config.get("active_profile", "imported")]))
-        repeats = int(config.get("n_llm_repeats", 1))
-        if repeats < 1:
-            raise ValueError("n_llm_repeats must be positive")
+        return [("mock", None)], 1
+    if not experiment.llm_path.is_file() and experiment.config[model].get("reuse_stage1_graph"):
+        return [("imported", None)], 1
+    config = read_yaml(experiment.llm_path)
+    names = list(dict.fromkeys(config.get("eval_profiles") or [config.get("active_profile", "imported")]))
+    repeats = config.get("n_llm_repeats", 3)
+    if type(repeats) is not int or repeats < 1:
+        raise ValueError("n_llm_repeats must be a positive integer")
+    return [(name, None if name in ("mock", "imported")
+             or config.get("profiles", {}).get(name, {}).get("provider") == "mock"
+             else load_config(experiment.llm_path, name)) for name in names], repeats
+
+
+def cache_key(experiment, model):
+    def digest(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+
+    item = experiment.config[model]
+    plan, repeats = profile_plan(experiment, model)
+    legacy_path = item.get("reuse_stage1_graph")
+    profile_ids = [(name, {key: cfg.get(key) for key in ("provider", "model", "temperature", "reasoning_effort")}
+                    if cfg else None) for name, cfg in plan]
+    inputs = [
+        model, digest(root_path(item["scenario_path"])), digest(root_path(item["schema_path"])),
+        [str(legacy_path), digest(root_path(legacy_path))] if legacy_path else None,
+        item["macro_targets"], item.get("macro_node_map", {}), profile_ids, repeats,
+        digest(Path(__file__)), digest(Path(__file__).with_name("indicator_policy.py")),
+        prompts(), SCHEMA, item.get("complete_imported_target_edges", True),
+        sorted(set(experiment.config["baselines"]) & {"llm_pairwise", "llm_cot"}),
+    ]
+    return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def complete_imported_targets(graph, item, llm, scenario, output):
+    covered = {edge["target"] for edge in graph["edges"]}
+    missing = set(graph["macro_node_map"].values()) - covered
+    if missing and llm and item.get("complete_imported_target_edges", True):
+        for direction, pairs in (("upward", "micro->macro, meso->macro"), ("same_scale", "macro->macro")):
+            def validate(payload):
+                if any(edge.get("target") not in missing for edge in legacy.response_items(payload, "edges")):
+                    raise ValueError("Only the listed fixed outcomes may receive new candidate edges")
+                return semantic_payload(payload, graph, direction)
+            edges = ask(llm, prompts()["EDGES"].format(direction=direction, pairs=pairs),
+                        {"scenario": scenario, "current_graph": compact(graph), "allowed_targets": sorted(missing)},
+                        validate, output / "llm_logs", f"import_targets_{direction}")
+            graph["edges"].extend(edges)
+    added = {edge["target"] for edge in graph["edges"]} - covered
+    for node in graph["nodes"]:
+        if node["node_id"] in missing:
+            node["candidate_coverage"] = (
+                "llm_completed" if node["node_id"] in added else "missing_offline_import" if llm is None
+                else "llm_no_supported_proposal" if item.get("complete_imported_target_edges", True)
+                else "missing_completion_disabled"
+            )
+
+
+def run(experiment):
     for model in experiment.models:
         item = experiment.config[model]
+        plan, repeats = profile_plan(experiment, model)
+        key = cache_key(experiment, model)
+        index_file = experiment.directory(model) / "stage1_index.json"
+        if index_file.is_file():
+            cached = read_json(index_file)
+            methods = sorted(set(experiment.config["baselines"]) & {"llm_pairwise", "llm_cot"})
+            if cached.get("cache_key") == key and all(
+                all((variant_dir(experiment, model, entry["index"]) / name).is_file()
+                    for name in ["stage1_semantic_graph.json", *(f"camp_b_{method}_graph.json" for method in methods)])
+                for entry in cached["graphs"]
+            ):
+                print(f"{model}: reusing {len(cached['graphs'])} frozen Stage 1 graphs", flush=True)
+                continue
         entries = []
-        for name in profile_names:
-            llm = None if name in ("mock", "imported") or profiles.get(name, {}).get("provider") == "mock" else (
-                load_config(experiment.llm_path, name))
+        for name, llm in plan:
             for repeat in range(repeats):
                 index = len(entries)
                 output = variant_dir(experiment, model, index)
-                if item.get("reuse_stage1_graph"):
+                checkpoint = output / "semantic_checkpoints" / key
+                scenario = root_path(item["scenario_path"]).read_text(encoding="utf-8-sig")
+                final_checkpoint = checkpoint / "candidate.json"
+                print(f"{model}: Stage 1 profile {name}, repeat {repeat + 1}/{repeats}", flush=True)
+                if final_checkpoint.is_file():
+                    graph = read_json(final_checkpoint)
+                elif item.get("reuse_stage1_graph"):
                     graph = import_graph(root_path(item["reuse_stage1_graph"]), model, item)
+                    complete_imported_targets(graph, item, llm, scenario, output)
                 elif llm is None:
                     graph = mock_graph(model, item["macro_targets"])
                 else:
-                    graph = generate(model, item, llm, output)
+                    graph = generate(model, item, llm, output, repeat, checkpoint / "generation.json")
                 graph["profile"] = name
                 graph["repeat_idx"] = repeat
+                save_json(final_checkpoint, graph)
                 save_json(output / "stage1_semantic_graph.json", graph)
                 for node in graph["nodes"]:
                     identifier = node["node_id"]
@@ -315,12 +434,17 @@ def run(experiment):
                         destination = output / "indicator_code" / f"{identifier}.py"
                         destination.parent.mkdir(parents=True, exist_ok=True)
                         destination.write_text(node["python_code"], encoding="utf-8")
-                scenario = root_path(item["scenario_path"]).read_text(encoding="utf-8-sig")
                 for method in ("llm_pairwise", "llm_cot"):
                     if method in experiment.config["baselines"]:
-                        camp_b(graph, method, llm, scenario, output, experiment.config["forecast"]["semantic_lag"])
+                        frozen = checkpoint / f"{method}.json"
+                        published = output / f"camp_b_{method}_graph.json"
+                        if not frozen.is_file():
+                            camp_b(graph, method, llm, scenario, output, 1, checkpoint / f"{method}_calls.json")
+                            save_json(frozen, read_json(published))
+                        else:
+                            save_json(published, read_json(frozen))
                 entries.append({"index": index, "profile": name, "repeat_idx": repeat})
-        save_json(experiment.directory(model) / "stage1_index.json", {"graphs": entries})
+        save_json(index_file, {"graphs": entries, "cache_key": key})
 
 
 if __name__ == "__main__":

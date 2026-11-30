@@ -28,12 +28,18 @@ DEFINITIONS.update({
 })
 
 
+def connected_components_from_edges(node_count, edges):
+    """Return component count and labels for indexed undirected edges, including isolates."""
+    pairs = np.asarray(edges, dtype=np.int64).reshape(-1, 2)
+    adjacency = coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])),
+                           shape=(node_count, node_count)).tocsr()
+    return connected_components(adjacency, directed=False)
+
+
 def fish_components(frame, radius):
     coords = frame[["x", "y"]].to_numpy(dtype=float)
     pairs = cKDTree(coords).query_pairs(radius, output_type="ndarray")
-    graph = coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])),
-                       shape=(len(coords), len(coords))).tocsr()
-    return connected_components(graph, directed=False)
+    return connected_components_from_edges(len(coords), pairs)
 
 
 def measure(metric, frame, config, states=None):

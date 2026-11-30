@@ -15,6 +15,38 @@ ROLES = ('train', 'validation', 'confirmation', 'test')
 TARGET = '__target__'
 
 
+def supported_parent_lags(record, parents):
+    """Return only admitted candidates with a consistent M2 lag decision."""
+    result = {}
+    status = record.get('parent_status', {})
+    for parent in sorted(set(parents)):
+        lags = record.get('parent_lags', {}).get(parent, [])
+        primary = record.get('primary_lags', {}).get(parent)
+        if (status.get(parent, record.get('status')) == 'estimated'
+                and isinstance(lags, (list, tuple)) and lags
+                and all(type(value) is int and value > 0 for value in lags)
+                and len(set(lags)) == len(lags) and type(primary) is int and primary in lags):
+            result[parent] = (list(lags), primary)
+    return result
+
+
+def add_observation_noise(frame, feature_sd, multiplier, seed, node):
+    """Perturb observations by feature; identical source steps reuse identical draws."""
+    if not multiplier or not len(frame):
+        return frame
+    result = frame.astype(float).copy()
+    steps = result.index.to_numpy(dtype=int)
+    if steps.min() < 0:
+        raise ValueError('Observation-noise steps must be nonnegative')
+    for name in result.columns:
+        sd = float(feature_sd.get(str(name), 0)) * multiplier
+        if sd:
+            key = hashlib.sha256(f'observation:{seed}:{node}:{name}'.encode()).digest()
+            random = np.random.default_rng(int.from_bytes(key[:8], 'little'))
+            result[name] += sd * random.standard_normal(steps.max() + 1)[steps]
+    return result
+
+
 def serializable(value: Any) -> Any:
     if isinstance(value, Mapping):
         return {str(k): serializable(v) for k, v in value.items()}
