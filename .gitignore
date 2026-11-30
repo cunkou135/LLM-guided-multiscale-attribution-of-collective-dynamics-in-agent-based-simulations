@@ -6,3 +6,12 @@ __pycache__/
 *.egg-info/
 results/*
 !results/.gitkeep
+nc_suite/results/
+nc_suite/configs/llm_api.yaml
+stage1_graph_generation/config.yaml
+stage1_graph_generation/outputs/
+.env
+.env.*
+!.env.example
+*.parquet
+*.pt

@@ -1,0 +1,15 @@
+# Copy to config.yaml and set api_key or DEEPSEEK_API_KEY.
+provider: openai_compatible
+base_url: https://api.deepseek.com
+model: deepseek-flash
+api_key_env: DEEPSEEK_API_KEY
+api_key: ''
+temperature: 0.3
+max_tokens: 131072
+timeout: 1800
+max_retries: 2
+extra_body:
+  thinking:
+    type: enabled
+stream: true
+reasoning_effort: max

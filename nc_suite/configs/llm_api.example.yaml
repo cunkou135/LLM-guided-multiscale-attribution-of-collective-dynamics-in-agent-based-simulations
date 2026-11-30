@@ -1,0 +1,33 @@
+# Copy to llm_api.yaml. Environment variables take precedence over api_key.
+active_profile: deepseek
+eval_profiles: []
+n_llm_repeats: 1
+profiles:
+  mock:
+    provider: mock
+  deepseek:
+    provider: openai_compatible
+    base_url: https://api.deepseek.com
+    model: deepseek-flash
+    api_key: null
+    api_key_env: DEEPSEEK_API_KEY
+    temperature: 0.0
+    max_tokens: 12000
+    timeout: 120
+    max_retries: 3
+    stream: false
+    reasoning_effort: null
+    extra_body: {}
+  openai:
+    provider: openai_compatible
+    base_url: https://api.openai.com/v1
+    model: gpt-4o
+    api_key: null
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.0
+    max_tokens: 12000
+    timeout: 120
+    max_retries: 3
+    stream: false
+    reasoning_effort: null
+    extra_body: {}

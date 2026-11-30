@@ -1,0 +1,54 @@
+# Paths are relative to the repository root. Discovery and held-out seeds are disjoint.
+models: [fish, covasim]
+results_dir: nc_suite/results
+fish:
+  config_path: configs/fish.yaml
+  scenario_path: scenarios/fish.md
+  schema_path: stage1_graph_generation/inputs/fish_log_headers.json
+  steps: 1000
+  discovery_seeds: [11, 22, 33, 44]
+  heldout_test_seeds: [101, 102, 103, 104]
+  regime_contrast: {enabled: true, no_predator_N_p: 0, seeds: [11, 22, 33, 44]}
+  reuse_stage1_graph: null
+  # Optional macro target -> node ID bindings for a pre-existing graph.
+  macro_node_map: {}
+  macro_targets: [global_polarization, startled_fraction, cluster_count]
+covasim:
+  config_path: configs/covasim.yaml
+  scenario_path: scenarios/v2/covasim.md
+  schema_path: nc_suite/configs/covasim_log_headers.json
+  covasim_python: auto
+  steps: 240
+  discovery_seeds: [11, 22, 33, 44, 55, 66, 77, 88]
+  heldout_test_seeds: [101, 102, 103, 104]
+  reuse_stage1_graph: null
+  macro_node_map: {}
+  macro_targets: [daily_new_infections, active_infectious_load]
+  intervention_day: 20
+causal_discovery:
+  calibration: {bootstrap_repeats: 1999}
+  decision: {correction: by, alpha: 0.05}
+  pid: {bins: 2, max_pairs: 12}
+  rnn: {max_lag: 4}
+stage2_execution: {timeout_seconds: 120, allow_auto_execute: true}
+baselines: [var_granger, pcmci_plus, dynotears, clstm, surd, llm_pairwise, llm_cot, stage1_unfiltered, stage1_plus_var, stage1_plus_pcmci]
+synthetic: {runs: 8, length: 640, seed: 701, xor_flip_probability: 0.02}
+baseline_options:
+  neural_epochs: 120
+  structure_iterations: 180
+  pcmci_ci: parcorr  # binned_cmi uses the dependency-light nonlinear alternative.
+  seed: 313
+forecast: {ar_lags: 4, ridge_alpha: 1.0, semantic_lag: 1, seed_stability_resamples: 4}
+smoke_overrides:
+  fish: {steps: 40, count: 80}
+  covasim: {steps: 40, pop_size: 200}
+  synthetic: {runs: 4, length: 80}
+  baseline_options: {neural_epochs: 5, structure_iterations: 30}
+  forecast: {seed_stability_resamples: 0}
+  causal_discovery:
+    data: {min_total_observations: 40}
+    split: {min_windows: {train: 12, validation: 6, confirmation: 6, test: 8}}
+    calibration: {bootstrap_repeats: 99}
+    rnn: {epochs: 5, min_epochs: 2, patience: 3, hidden_size: 8, seeds: [19]}
+    lag: {minimum_seed_support: 0.5}
+    pid: {max_pairs: 3, min_test_samples: 12, min_training_cell_count: 2}

@@ -1,0 +1,113 @@
+"""Configuration, artifact I/O and the common CLI for the eight stages."""
+import argparse
+from copy import deepcopy
+from dataclasses import dataclass
+from pathlib import Path
+
+import yaml
+
+from causal_discovery._common import read_json, save_json
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CONFIG = ROOT / "nc_suite/configs/experiment_config.yaml"
+DEFAULT_LLM_CONFIG = ROOT / "nc_suite/configs/llm_api.yaml"
+SCALES = {"micro": 0, "meso": 1, "macro": 2}
+
+
+def root_path(path):
+    path = Path(path)
+    return path if path.is_absolute() else ROOT / path
+
+
+def read_yaml(path):
+    with Path(path).open(encoding="utf-8-sig") as stream:
+        data = yaml.safe_load(stream)
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: expected a YAML mapping")
+    return data
+
+
+def overlay(base, changes):
+    result = deepcopy(base)
+    for key, value in changes.items():
+        result[key] = (
+            overlay(result[key], value)
+            if isinstance(value, dict) and isinstance(result.get(key), dict)
+            else deepcopy(value)
+        )
+    return result
+
+
+@dataclass(frozen=True)
+class Experiment:
+    config: dict
+    mode: str
+    models: tuple
+    output: Path
+    llm_path: Path
+
+    def directory(self, model):
+        return self.output / model
+
+
+def load_experiment(path, llm_path, mode, models=None):
+    config = read_yaml(path)
+    if mode == "smoke":
+        config = overlay(config, config["smoke_overrides"])
+    models = tuple(models or config["models"])
+    if not models or set(models) - {"fish", "covasim"} or len(set(models)) != len(models):
+        raise ValueError("Select fish and/or covasim once each")
+    for model in models:
+        item = config[model]
+        discovery, test = item["discovery_seeds"], item["heldout_test_seeds"]
+        if not discovery or not test or len(set(discovery + test)) != len(discovery + test):
+            raise ValueError(f"{model}: discovery/test seeds must be nonempty, unique and disjoint")
+    return Experiment(config, mode, models, root_path(config["results_dir"]) / mode, Path(llm_path))
+
+
+def cli_parser(description, *, orchestrator=False):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--llm-config", type=Path, default=DEFAULT_LLM_CONFIG)
+    parser.add_argument("--mode", choices=("smoke", "full"), default="full")
+    parser.add_argument("--models", help="Comma-separated subset of models configured in YAML")
+    if orchestrator:
+        parser.add_argument("--skip-existing", action="store_true")
+    return parser
+
+
+def from_args(args):
+    models = [part.strip() for part in args.models.split(",")] if args.models else None
+    return load_experiment(args.config, args.llm_config, args.mode, models)
+
+
+def stage_cli(run, description):
+    args = cli_parser(description).parse_args()
+    experiment = from_args(args)
+    run(experiment)
+
+
+def edge_record(source, target, scales, **metadata):
+    difference = SCALES[scales[target]] - SCALES[scales[source]]
+    direction = "bottom_up" if difference > 0 else "top_down" if difference < 0 else "intra_scale"
+    return {
+        "edge_id": f"{source}->{target}", "source": source, "target": target,
+        "scale_direction": direction, "relation_type": "semantic_candidate", **metadata,
+    }
+
+
+def write_table(output, name, rows):
+    import pandas as pd
+
+    output.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(output / f"{name}.csv", index=False)
+    save_json(output / f"{name}.json", rows)
+
+
+def graph_entries(experiment, model):
+    return read_json(experiment.directory(model) / "stage1_index.json")["graphs"]
+
+
+def variant_dir(experiment, model, index):
+    root = experiment.directory(model)
+    return root if index == 0 else root / "llm_repeats" / f"graph_{index:03d}"
