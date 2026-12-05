@@ -1,0 +1,1264 @@
+{
+  "algorithm": "SHA-256",
+  "root": "exp",
+  "excluded": [
+    "configs_and_provenance/MANIFEST_SHA256.json"
+  ],
+  "files": {
+    "configs_and_provenance/causal_discovery/config.yaml": {
+      "sha256": "8c2a74ae6ac1ba385e58b8dba1005883906fe6bf0dee61dbeee927673c5e25c6",
+      "bytes": 1572,
+      "source": "causal_discovery/config.yaml"
+    },
+    "configs_and_provenance/covasim_pop3000.yaml": {
+      "sha256": "b25dfc9e2039aca71a349f8a36c5bc55d32c8b87d6b72a1291fa8b590e47624e",
+      "bytes": 1066,
+      "source": "configs/covasim_pop3000.yaml"
+    },
+    "configs_and_provenance/exp1_sensitivity_timing.json": {
+      "sha256": "225b5103937bf6121b4b283f43dd29d64805a19f0b013b0d73c6df8ba3a474e1",
+      "bytes": 684,
+      "source": "ccfa-workfiles/v3-closeout/sensitivity/timing.json"
+    },
+    "configs_and_provenance/experiment_config.yaml": {
+      "sha256": "7851e0db35c053adb4685850cccb6289475fcdbb590e7961c4a50e6e35e5c68b",
+      "bytes": 3522,
+      "source": "nc_suite/configs/experiment_config.yaml"
+    },
+    "configs_and_provenance/experiment_config_step4_v3.yaml": {
+      "sha256": "fe54d1b1471cfcadf5987cdd776acebc42ee1c6fa0cd0aa65df4c5339dccb691",
+      "bytes": 1122,
+      "source": "nc_suite/configs/experiment_config_step4_v3.yaml"
+    },
+    "configs_and_provenance/fish_capture.yaml": {
+      "sha256": "f98aea99ccbbafef9fe0043060367697e42f7dcce57f6720e48f3f2d10bdf1c2",
+      "bytes": 1006,
+      "source": "configs/fish_capture.yaml"
+    },
+    "configs_and_provenance/parallel_microbenchmark.json": {
+      "sha256": "9b2f4a2b8cd6484430106de80cc413166fd278a9d3814205d025440319fcfa4c",
+      "bytes": 506,
+      "source": "nc_suite/results/step4_v3/full/parallel_microbenchmark.json"
+    },
+    "configs_and_provenance/run.log": {
+      "sha256": "4b619dfc74bedaa13052f20ff74d877ad5cc245bcb9881c60bb23a728e0ebdcf",
+      "bytes": 1857,
+      "source": "nc_suite/results/step4_v3/full/run.log"
+    },
+    "configs_and_provenance/v3_preflight.json": {
+      "sha256": "6855470ea12234e9ab50e2aaae67cf000749681ad72693e99fe7edf5cfe5d93c",
+      "bytes": 640,
+      "source": "nc_suite/results/step4_v3/full/v3_preflight.json"
+    },
+    "exp1_synthetic/exp1_length_scaling.csv": {
+      "sha256": "8a15e8665a3485abdb1526c882ab2c32512c55aa44456f39ac7aca644dbc00cc",
+      "bytes": 10011,
+      "source": "nc_suite/results/step4_v3/full/exp1_length_scaling.csv"
+    },
+    "exp1_synthetic/exp1_length_scaling.json": {
+      "sha256": "ac7900d335daad2cd63b3224767cd93286ec71b6036ebcd7650810affc9f83e5",
+      "bytes": 47416,
+      "source": "nc_suite/results/step4_v3/full/exp1_length_scaling.json"
+    },
+    "exp1_synthetic/exp1_noise_sweep.csv": {
+      "sha256": "d28654e52621d39795ea6dcf25cc496c50f419bef7c31122c70aa8a7397de630",
+      "bytes": 10060,
+      "source": "nc_suite/results/step4_v3/full/exp1_noise_sweep.csv"
+    },
+    "exp1_synthetic/exp1_noise_sweep.json": {
+      "sha256": "45b8ecf028b1253216f372a7cfce075bbb34515bf75ddec102cd27782b46e554",
+      "bytes": 47453,
+      "source": "nc_suite/results/step4_v3/full/exp1_noise_sweep.json"
+    },
+    "exp1_synthetic/exp1_seed_scaling.csv": {
+      "sha256": "0f72c0cdf304f67a53d2d587bf9622f60823cde113140d084e2021cbef56d050",
+      "bytes": 9895,
+      "source": "nc_suite/results/step4_v3/full/exp1_seed_scaling.csv"
+    },
+    "exp1_synthetic/exp1_seed_scaling.json": {
+      "sha256": "725927215f21fb4ce1a67077171db75039a2ec0d931978a4551fd4f98f4f0f81",
+      "bytes": 47296,
+      "source": "nc_suite/results/step4_v3/full/exp1_seed_scaling.json"
+    },
+    "exp1_synthetic/exp1_spurious_edge_stress.csv": {
+      "sha256": "a5787099e43d739b60190f1ddc949977abfca3913995905220a9ccd89354b85d",
+      "bytes": 3720,
+      "source": "nc_suite/results/step4_v3/full/exp1_spurious_edge_stress.csv"
+    },
+    "exp1_synthetic/exp1_spurious_edge_stress.json": {
+      "sha256": "122ff0b5591cc06729d16b4d4babecafa3931f00a41041ab008b084c5861b976",
+      "bytes": 18661,
+      "source": "nc_suite/results/step4_v3/full/exp1_spurious_edge_stress.json"
+    },
+    "exp1_synthetic/exp1_v3_timing.json": {
+      "sha256": "c8a87914819322c07750d189045e73b80c9e51d72bdef235b7b5f9823dd3ae03",
+      "bytes": 99,
+      "source": "nc_suite/results/step4_v3/full/exp1_v3_timing.json"
+    },
+    "exp1_synthetic/exp1_v3_trials.csv": {
+      "sha256": "2a596d32b171e48abc1d2c5f25cd51e73d7d7302618682b0da089bea4556f7d5",
+      "bytes": 3644,
+      "source": "nc_suite/results/step4_v3/full/exp1_v3_trials.csv"
+    },
+    "exp1_synthetic/exp1_v3_trials.json": {
+      "sha256": "e42404742e4066d6df192435d2b56eca14e8e5aa8bdcb83586040d750d7ed47f",
+      "bytes": 19732,
+      "source": "nc_suite/results/step4_v3/full/exp1_v3_trials.json"
+    },
+    "exp1_synthetic/exp1_v3_validation.csv": {
+      "sha256": "cddeb5c517bbc955f3a780eda1717b4baf8fc2271e8f8fc28c8e9aa1e25f394b",
+      "bytes": 4504,
+      "source": "nc_suite/results/step4_v3/full/exp1_v3_validation.csv"
+    },
+    "exp1_synthetic/exp1_v3_validation.json": {
+      "sha256": "036b83a41b0288dfae0d65915443a20c254175c3f5cd328e2c62089a3e97a5c5",
+      "bytes": 34789,
+      "source": "nc_suite/results/step4_v3/full/exp1_v3_validation.json"
+    },
+    "exp2_forecasting/exp2_forecasting_comparison.csv": {
+      "sha256": "3035fd90a389ab64bc173b850227ef8faeb83b6e78d367adf9113eeeddf61ff7",
+      "bytes": 26971,
+      "source": "nc_suite/results/step4_v3/full/exp2_forecasting_comparison.csv"
+    },
+    "exp2_forecasting/exp2_forecasting_comparison.json": {
+      "sha256": "d5c959968f5e0434ae04ef07e455c400f41fb2d64b62082996077f3a31908e4b",
+      "bytes": 137693,
+      "source": "nc_suite/results/step4_v3/full/exp2_forecasting_comparison.json"
+    },
+    "exp2_forecasting/exp2_heldout_curves.parquet": {
+      "sha256": "329d9c55dbaaf224ced8b46c58fab1e6caaf4f140e6a67e963e29fb69ce78fdb",
+      "bytes": 30496905,
+      "source": "nc_suite/results/step4_v3/full/exp2_heldout_curves.parquet"
+    },
+    "exp2_forecasting/exp2_multi_horizon_forecast.csv": {
+      "sha256": "2ec902fe7a50aba1620b6b45679c34ef9955a8877c6ea46482c6ef5be01e5ff0",
+      "bytes": 106287,
+      "source": "nc_suite/results/step4_v3/full/exp2_multi_horizon_forecast.csv"
+    },
+    "exp2_forecasting/exp2_multi_horizon_forecast.json": {
+      "sha256": "8f922968b6ae120af5c5c6ef2f2b8158c539332dd88decbfe70cebb3d18c7c01",
+      "bytes": 550465,
+      "source": "nc_suite/results/step4_v3/full/exp2_multi_horizon_forecast.json"
+    },
+    "exp2_forecasting/exp2_noise_sweep.csv": {
+      "sha256": "429c7a07446261d5d54b302e77d4e3b8efc2adfc13515c007761f80ca40bb8a4",
+      "bytes": 395261,
+      "source": "nc_suite/results/step4_v3/full/exp2_noise_sweep.csv"
+    },
+    "exp2_forecasting/exp2_noise_sweep.json": {
+      "sha256": "1cad3f72dff39362444b5424b8cfb235c500768e0bbdcd8aadd6be88eeef62ec",
+      "bytes": 1807588,
+      "source": "nc_suite/results/step4_v3/full/exp2_noise_sweep.json"
+    },
+    "exp2_forecasting/exp2_paired_seed_errors.csv": {
+      "sha256": "4708308c17dd43ef96c423a289d1c868d46a8534ed1eeeb9632ba7545cba9921",
+      "bytes": 632514,
+      "source": "nc_suite/results/step4_v3/full/exp2_paired_seed_errors.csv"
+    },
+    "exp2_forecasting/exp2_paired_seed_errors.json": {
+      "sha256": "f61d11945d00358556cc21c03b83a5a74f7a3395b5bdc167afd3cbacddb82002",
+      "bytes": 2088329,
+      "source": "nc_suite/results/step4_v3/full/exp2_paired_seed_errors.json"
+    },
+    "exp3_mechanisms/exp3_all_candidate_evidence.csv": {
+      "sha256": "d532f7e7fc76d6864b2d5f5cf23210185c653e7e306e6928e4bbd184227d311b",
+      "bytes": 882235,
+      "source": "nc_suite/results/step4_v3/full/exp3_all_candidate_evidence.csv"
+    },
+    "exp3_mechanisms/exp3_all_candidate_evidence.json": {
+      "sha256": "1d9f0fd20179d39b5adfa33be3155d67cbccb562be0b4716fbe2c2835ac98fc3",
+      "bytes": 1470553,
+      "source": "nc_suite/results/step4_v3/full/exp3_all_candidate_evidence.json"
+    },
+    "exp3_mechanisms/exp3_covasim_intervention_shift.json": {
+      "sha256": "edf8707bf548fee5d32558262bcbdf0012291e83e4a509561f46f8b108171127",
+      "bytes": 121,
+      "source": "nc_suite/results/step4_v3/full/exp3_covasim_intervention_shift.json"
+    },
+    "exp3_mechanisms/exp3_cross_scale_paths.csv": {
+      "sha256": "8b2f575846f9f29bcadb9f40bd50ed46d361a610932888d26c3bded26abad0e5",
+      "bytes": 36406,
+      "source": "nc_suite/results/step4_v3/full/exp3_cross_scale_paths.csv"
+    },
+    "exp3_mechanisms/exp3_cross_scale_paths.json": {
+      "sha256": "ee09f826306e8ebef34a4c8d7adf9e4371316805ec1482374c04130a67319e2c",
+      "bytes": 87675,
+      "source": "nc_suite/results/step4_v3/full/exp3_cross_scale_paths.json"
+    },
+    "exp3_mechanisms/exp3_evidence_funnel.csv": {
+      "sha256": "65398fd052f2b3f5578d451f1a39482c33f786c1d206a4845d2b56175b99f46d",
+      "bytes": 950,
+      "source": "nc_suite/results/step4_v3/full/exp3_evidence_funnel.csv"
+    },
+    "exp3_mechanisms/exp3_evidence_funnel.json": {
+      "sha256": "8c3b54f4267818f2a11eb5e18227a8e1dbe77fc11cb0d33ee179df7e8fcb5d9f",
+      "bytes": 2041,
+      "source": "nc_suite/results/step4_v3/full/exp3_evidence_funnel.json"
+    },
+    "exp3_mechanisms/exp3_falsified_hypotheses.json": {
+      "sha256": "6adadf6d245d906c64c0ec80c3e9e0eaddc8f5ea243061b5d672e94387f21dc9",
+      "bytes": 105797,
+      "source": "nc_suite/results/step4_v3/full/exp3_falsified_hypotheses.json"
+    },
+    "exp3_mechanisms/exp3_sensitivity.csv": {
+      "sha256": "2ab2ac9836ef5f961abc55361aceb153500f00638313be2a3fc6b74c45dd5de7",
+      "bytes": 1549,
+      "source": "nc_suite/results/step4_v3/full/exp3_sensitivity.csv"
+    },
+    "exp3_mechanisms/exp3_sensitivity.json": {
+      "sha256": "9b5eea4c79855083dacdf5a041e5d2d12e30ddbc34854a925722ad49712ab1ce",
+      "bytes": 6522,
+      "source": "nc_suite/results/step4_v3/full/exp3_sensitivity.json"
+    },
+    "exp3_mechanisms/protocol_v3_graphs.html": {
+      "sha256": "8bdfbc084f4a2499366e2c485d751ec4b0e91f113e22c3802ceb69b7c21c2647",
+      "bytes": 1078032,
+      "source": "nc_suite/results/step4_v3/full/protocol_v3_graphs.html"
+    },
+    "FINAL_PAPER_DATA_SUMMARY.md": {
+      "sha256": "8cf0ea0f278ee135d08d3ea41a835291fbf9fee9402f82abb2c5b565c849c8c0",
+      "bytes": 43244,
+      "source": null
+    },
+    "graphs_and_audits/covasim/ablations/ablation_no_fdr_graph.json": {
+      "sha256": "0b0cd18bc003c65f5010d4b09c6a36be286c5ab025ffd1f35879d113de15c63a",
+      "bytes": 1678888,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_no_fdr_graph.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_no_joint_synergy_graph.json": {
+      "sha256": "0d9b969a934e2273833c9fcec5f69166bce7f32da4c034148ea5231bad333141",
+      "bytes": 1533973,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_no_joint_synergy_graph.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_no_meso_graph.json": {
+      "sha256": "c79db70fea5545948e8cd2b405f324bd14955446329cf7d5a6a376d77c10999b",
+      "bytes": 1011199,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_no_meso_graph.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_no_meso_graph_audit/frozen_hypotheses.json": {
+      "sha256": "2e59c54aa28604c2cacfbcc05669ae6e4ede730626b1e94a8d11403c20aa1e15",
+      "bytes": 16770,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_no_meso_graph_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_no_meso_graph_audit/m1_data.json": {
+      "sha256": "bb9302b1d2ca4af7c1848b1883fc8f58b7a97f37f6261d19fc7c59ad283c6c69",
+      "bytes": 1215953,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_no_meso_graph_audit/m1_data.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_no_meso_graph_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_no_meso_graph_audit/parameters.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_no_meso_graph_audit/pipeline_report.json": {
+      "sha256": "61624a0d321dcd09b77d511b0a48a1a2c5c36db365f257cb55b873602ec40cba",
+      "bytes": 584,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_no_meso_graph_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_no_meso_graph_audit/stage3_checkpoint.json": {
+      "sha256": "a10877dd2ad9cea3f83fb8ea95379aec5a33ce97a526b8f0eb83b189bc11ff29",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_no_meso_graph_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_no_meso_graph_audit/v3_evidence.json": {
+      "sha256": "3b60649b5ce3fe7a08bd4b5af43d2181b71a8d7b7193bc0b34d4f18242102c55",
+      "bytes": 186694,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_no_meso_graph_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_no_meso_graph_audit/v3_no_fdr_graph.json": {
+      "sha256": "804f3f0a867db24de1d4044c6fbcfc96eb371a32ebf6514dbeea263ae18f1fee",
+      "bytes": 1032320,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_no_meso_graph_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_upward_only_graph.json": {
+      "sha256": "9eb80cbef540ccb20a51b47469d9489a2b0fe57535a335a50b457c751bc0a3c2",
+      "bytes": 1445475,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_upward_only_graph.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_upward_only_graph_audit/frozen_hypotheses.json": {
+      "sha256": "6b14578bbfd58a379c2d60ba739adfac17b30ec2c67c14512c500ed740e1f7e2",
+      "bytes": 8857,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_upward_only_graph_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_upward_only_graph_audit/m1_data.json": {
+      "sha256": "06280c580cdc2c3d84b3a7e8d5e52e1852c03f239ec90a7e05a6ccfd02f24099",
+      "bytes": 2269887,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_upward_only_graph_audit/m1_data.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_upward_only_graph_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_upward_only_graph_audit/parameters.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_upward_only_graph_audit/pipeline_report.json": {
+      "sha256": "ea571b7f8bd61d2d930b777ab445675533ef605f04302b80b59109d4440a7501",
+      "bytes": 593,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_upward_only_graph_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_upward_only_graph_audit/stage3_checkpoint.json": {
+      "sha256": "e39f904c9cbbd655719a5be0c526998e75fe05abbe72924984e40d4261aefe6c",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_upward_only_graph_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_upward_only_graph_audit/v3_evidence.json": {
+      "sha256": "03f458abc90e7af37fe5830166fc93d491f1af6f42b06f80c1725185efb8f55a",
+      "bytes": 96333,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_upward_only_graph_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/covasim/ablations/ablation_upward_only_graph_audit/v3_no_fdr_graph.json": {
+      "sha256": "8d7f10e3d25fab3555b9739bb33b84198664e758523c5e4e33168c3f9340f529",
+      "bytes": 1444565,
+      "source": "nc_suite/results/step4_v3/full/covasim/ablations/ablation_upward_only_graph_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/covasim/baselines/clstm_graph.json": {
+      "sha256": "02127748f125587779587a708ecdae1170a88940c3653b602d98c5dca06ce11c",
+      "bytes": 7262,
+      "source": "nc_suite/results/step4_v3/full/covasim/baselines/clstm_graph.json"
+    },
+    "graphs_and_audits/covasim/baselines/dynotears_graph.json": {
+      "sha256": "5feedd62ed95da58a257389ef90b91f24ea3081ecd651d75ae5cb9c8fc4b9174",
+      "bytes": 2893,
+      "source": "nc_suite/results/step4_v3/full/covasim/baselines/dynotears_graph.json"
+    },
+    "graphs_and_audits/covasim/baselines/pcmci_plus_graph.json": {
+      "sha256": "91733820e07ed8b6750ab9661c3102f1ffc405fabb04d25ac440bdf87a711633",
+      "bytes": 5773,
+      "source": "nc_suite/results/step4_v3/full/covasim/baselines/pcmci_plus_graph.json"
+    },
+    "graphs_and_audits/covasim/baselines/stage1_plus_pcmci_graph.json": {
+      "sha256": "06297dd27a19e51a3a135d1f481115ddb295a5bad06c07e82e45ef4d170d5423",
+      "bytes": 7271,
+      "source": "nc_suite/results/step4_v3/full/covasim/baselines/stage1_plus_pcmci_graph.json"
+    },
+    "graphs_and_audits/covasim/baselines/stage1_plus_var_graph.json": {
+      "sha256": "aa4341d9d15a7cc45d0505f5f713040dcfc4e7d9a3ca5116fd70a174cea59ee7",
+      "bytes": 4732,
+      "source": "nc_suite/results/step4_v3/full/covasim/baselines/stage1_plus_var_graph.json"
+    },
+    "graphs_and_audits/covasim/baselines/surd_graph.json": {
+      "sha256": "9979e70dfc9e249a5ca2f84597995a189ef43720538d2d67bff62f01ee105656",
+      "bytes": 288040,
+      "source": "nc_suite/results/step4_v3/full/covasim/baselines/surd_graph.json"
+    },
+    "graphs_and_audits/covasim/baselines/var_granger_graph.json": {
+      "sha256": "76a06d88405f39ccde705ce96d0a386aae6dbce40bc7ec8f98c7fa3120dd9d19",
+      "bytes": 5783,
+      "source": "nc_suite/results/step4_v3/full/covasim/baselines/var_granger_graph.json"
+    },
+    "graphs_and_audits/covasim/camp_b_llm_cot_graph.json": {
+      "sha256": "cf96d98e0147b2a847a4bf4fd3a1eb824f6b360b9ed36c2ccd0a8a4b41e0f068",
+      "bytes": 105843,
+      "source": "nc_suite/results/step4_v3/full/covasim/camp_b_llm_cot_graph.json"
+    },
+    "graphs_and_audits/covasim/camp_b_llm_pairwise_graph.json": {
+      "sha256": "61f7752262f3d5f27db916d4667a9fe45c0801a1040922ba33225366d3a9fe8e",
+      "bytes": 361870,
+      "source": "nc_suite/results/step4_v3/full/covasim/camp_b_llm_pairwise_graph.json"
+    },
+    "graphs_and_audits/covasim/executable_graph.json": {
+      "sha256": "8c797e661f41cd65bbee417f8f086810d67773d966ee929f596b826336d4d7dd",
+      "bytes": 2364102,
+      "source": "nc_suite/results/step4_v3/full/covasim/executable_graph.json"
+    },
+    "graphs_and_audits/covasim/execution_funnel.json": {
+      "sha256": "5937d9a483408c6d25ffea1bdd369b4fce2f743dc85859a9b7c70c6700ca76c7",
+      "bytes": 4496591,
+      "source": "nc_suite/results/step4_v3/full/covasim/execution_funnel.json"
+    },
+    "graphs_and_audits/covasim/final_causal_graph.json": {
+      "sha256": "c7e45f30124ed70d3d579fdad255eb184014a6cb08d42e2401e3b8ed41ecc8de",
+      "bytes": 1588311,
+      "source": "nc_suite/results/step4_v3/full/covasim/final_causal_graph.json"
+    },
+    "graphs_and_audits/covasim/final_causal_graph_audit/frozen_hypotheses.json": {
+      "sha256": "e8f8a012ae968cd837c8599e8ab77599a04eb6f4c4d659f453cb2a54f3d72c39",
+      "bytes": 55327,
+      "source": "nc_suite/results/step4_v3/full/covasim/final_causal_graph_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/covasim/final_causal_graph_audit/m1_data.json": {
+      "sha256": "5a02768b9059383da39dc1329103ea2d0ab54e2629254269bb94c4942fc8c685",
+      "bytes": 2289866,
+      "source": "nc_suite/results/step4_v3/full/covasim/final_causal_graph_audit/m1_data.json"
+    },
+    "graphs_and_audits/covasim/final_causal_graph_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/covasim/final_causal_graph_audit/parameters.json"
+    },
+    "graphs_and_audits/covasim/final_causal_graph_audit/pipeline_report.json": {
+      "sha256": "a61dbc12042a09f99eb15ba20d2dd7404df2faa571df7d3d862d1dfbcd661262",
+      "bytes": 557,
+      "source": "nc_suite/results/step4_v3/full/covasim/final_causal_graph_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/covasim/final_causal_graph_audit/stage3_checkpoint.json": {
+      "sha256": "3f9253abde45a36e428aaf9b0a78ad3e9090e189db0a4016c649d1599ce0bd78",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/covasim/final_causal_graph_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/covasim/final_causal_graph_audit/v3_evidence.json": {
+      "sha256": "9180c7a5b19a8c72e1ef199967a50abbbc8658083ba4573a6d18c348043581c3",
+      "bytes": 591415,
+      "source": "nc_suite/results/step4_v3/full/covasim/final_causal_graph_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/covasim/final_causal_graph_audit/v3_no_fdr_graph.json": {
+      "sha256": "0b0cd18bc003c65f5010d4b09c6a36be286c5ab025ffd1f35879d113de15c63a",
+      "bytes": 1678888,
+      "source": "nc_suite/results/step4_v3/full/covasim/final_causal_graph_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/covasim/indicator_code/active_infectious_load.py": {
+      "sha256": "555f6990b52af27ef52f0409787330e4d4c6897dc5061da68c4e8f05cd488399",
+      "bytes": 207,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/active_infectious_load.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/daily_new_infections.py": {
+      "sha256": "a5e984e645c79d037b7f575a5d9cc6cbbbd6548cc3d67eefe5ad949883db0f78",
+      "bytes": 213,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/daily_new_infections.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/macro_age_infection_dispersion.py": {
+      "sha256": "76a75fbc4bb5cfe4da39ebb6fd80312304e9029866e503299c5cc2b2fbe0bf47",
+      "bytes": 3356,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/macro_age_infection_dispersion.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/macro_community_prevalence_dispersion.py": {
+      "sha256": "57cdafe41a68a8cb33780c6181aff77df90fc84439bfdfd5a8930cb600357d95",
+      "bytes": 4389,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/macro_community_prevalence_dispersion.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/macro_cross_layer_incidence_entropy.py": {
+      "sha256": "5446f3ea1e410021d419fba04f1c988a18e26049e9407c8dbfebc3e4f1be40ef",
+      "bytes": 1937,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/macro_cross_layer_incidence_entropy.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/macro_cumulative_infection_fraction.py": {
+      "sha256": "4172c842422afd286e14217e12fbd91cfda70753f6ee05bef363b5816337e40e",
+      "bytes": 2281,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/macro_cumulative_infection_fraction.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/macro_diagnosed_share_of_infectious.py": {
+      "sha256": "f5c2a95b869bb86c1756f22e452bc8019c961644632c3e0535267d703d8ba73b",
+      "bytes": 1276,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/macro_diagnosed_share_of_infectious.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/macro_known_contact_quarantine_share.py": {
+      "sha256": "f4a60ab87ba88874e1afb4ad6c0ffb0cd55187eb04e36474167f1a15fba1bd16",
+      "bytes": 1606,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/macro_known_contact_quarantine_share.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/macro_median_detection_delay.py": {
+      "sha256": "0efe6228b692d2034289de490391ad4ec7804c69cbdf04ad1ed0388a7b236cac",
+      "bytes": 1570,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/macro_median_detection_delay.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/macro_new_infection_growth_rate.py": {
+      "sha256": "1dae91ccaea616e923975f35fb1aab283978089783b5cd26bb6c1cadf7925b61",
+      "bytes": 2228,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/macro_new_infection_growth_rate.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/macro_quarantine_contact_degree_ratio.py": {
+      "sha256": "7987d436864991fd4db84a682f2eaaae47b0aaef3271fe084c0f055b05bcec61",
+      "bytes": 3203,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/macro_quarantine_contact_degree_ratio.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/macro_quarantine_coverage.py": {
+      "sha256": "fce47312c1d4e684499c0b86f98b40df6e1b81505509e61ffb5524d46d5c2763",
+      "bytes": 873,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/macro_quarantine_coverage.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/macro_severe_critical_share.py": {
+      "sha256": "da8e78bf636d2e123b276921f3debf999f2117ab5e5e69a917b3eec519b291ee",
+      "bytes": 1212,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/macro_severe_critical_share.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/macro_symptomatic_share.py": {
+      "sha256": "b94c9a8ffea5824cd919fe52648a6bdf671f4888eea7b886cd24e05a2c5a5aca",
+      "bytes": 1169,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/macro_symptomatic_share.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/meso_all_layer_component_infectious_fraction.py": {
+      "sha256": "94119cf492616f0ae05cb91b47dffbd3e4c6cb28c7d58759802c70270661880e",
+      "bytes": 3550,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/meso_all_layer_component_infectious_fraction.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/meso_community_infectious_fraction.py": {
+      "sha256": "f5b62b73eae2c04dea630dcac8910fd0c416afbb2ab6cc34159957c641cd03f0",
+      "bytes": 3364,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/meso_community_infectious_fraction.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/meso_household_infectious_fraction.py": {
+      "sha256": "fbc061bb194ff3f1be6934be2b09e0bce841a19e2991bbb9699b37843f815d28",
+      "bytes": 2996,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/meso_household_infectious_fraction.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/meso_household_new_infection_count.py": {
+      "sha256": "5da348019c922f6f4c071cb895480099a6b46f810c13ce8ed530ce64a9049591",
+      "bytes": 4628,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/meso_household_new_infection_count.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/meso_household_size.py": {
+      "sha256": "e7565eb866561dc72bed3774e8cc1c9316c27a9b0ec60a833402a784e3580cfc",
+      "bytes": 2619,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/meso_household_size.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/meso_layer_infection_episode_count.py": {
+      "sha256": "f30b492b76d2ccdc8114ae96608fdfbe96d32b88963caf4a6b7843f952f71431",
+      "bytes": 1999,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/meso_layer_infection_episode_count.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/meso_school_infectious_fraction.py": {
+      "sha256": "60575acee05379c0583fc7f7b747cb855d1f8f9f1a1bb333d885c7fc889e6d95",
+      "bytes": 3210,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/meso_school_infectious_fraction.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/meso_workplace_infectious_fraction.py": {
+      "sha256": "b643cf2cf44633d66bbd3754b4e99b4a002d461282488fea5ab29b19898f333d",
+      "bytes": 3780,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/meso_workplace_infectious_fraction.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/micro_age.py": {
+      "sha256": "df80959af0d1241d7b1a080ec548dbe21a9f4eda753efca53fa3fc5f19fb9d6d",
+      "bytes": 535,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/micro_age.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/micro_community_contact_degree.py": {
+      "sha256": "fdf0717215f87f0cdd0bea83bb5e47bd806f9ab9ca785a48aec242e446eadd8b",
+      "bytes": 2552,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/micro_community_contact_degree.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/micro_cumulative_secondary_infections.py": {
+      "sha256": "1f76dbc1f46ccc48fb49e75e4153afe839824b7e60b167e4742fecddac6d7719",
+      "bytes": 3307,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/micro_cumulative_secondary_infections.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/micro_diagnosed_indicator.py": {
+      "sha256": "6248aa7a5382476ca36b1b033d66a93ba5dc6cf4e2ca369088d09cd3fc139b49",
+      "bytes": 602,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/micro_diagnosed_indicator.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/micro_home_contact_degree.py": {
+      "sha256": "56786d521dc0281ab92432b1426b68a52ac576c78e32c0b73076b4354a00ebb2",
+      "bytes": 2602,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/micro_home_contact_degree.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/micro_infectious_contact_exposure.py": {
+      "sha256": "8386a6b62c2b1a4c520b3d9b538988cc4866be8f95f0379670037049dcc1955c",
+      "bytes": 4281,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/micro_infectious_contact_exposure.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/micro_new_infection_indicator.py": {
+      "sha256": "8d4d2c75de068bc5e6540b8a9a1a2967fc0c607a75e943a7782372b199369717",
+      "bytes": 882,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/micro_new_infection_indicator.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/micro_quarantined_indicator.py": {
+      "sha256": "d34557bac99c885d1b5a3fe231e859a9da3764e1ea439f99ac00b492cd37026d",
+      "bytes": 515,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/micro_quarantined_indicator.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/micro_relative_susceptibility.py": {
+      "sha256": "821b77ad07baf8c9d4cdab71414738831a255d9a4ae75b5bd80a95a5489c3269",
+      "bytes": 733,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/micro_relative_susceptibility.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/micro_relative_transmissibility.py": {
+      "sha256": "f903f4da3c51ef5b5072da4fbd05123303b698f0b3d244f396de438f106f0c37",
+      "bytes": 372,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/micro_relative_transmissibility.py"
+    },
+    "graphs_and_audits/covasim/indicator_code/micro_school_work_contact_degree.py": {
+      "sha256": "7fd9822543c78eed366f118a0f38b90345d9576d2ef8f78b01712fc7ad7d92d0",
+      "bytes": 2750,
+      "source": "nc_suite/results/step4_final/full/covasim/indicator_code/micro_school_work_contact_degree.py"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_00.json": {
+      "sha256": "bd303ecfb99cffe89efdb16c7e81da42b1860fd6679d6d66955ba40a1893907e",
+      "bytes": 1375000,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_00.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_00_audit/frozen_hypotheses.json": {
+      "sha256": "337d709c1fc301a6b7a2929f93b48cb4ff8ee1335aaacc2d6f7858fc488cb74c",
+      "bytes": 55286,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_00_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_00_audit/m1_data.json": {
+      "sha256": "f5880c0da780e991e054087c4621b18e92775aef503837c9921bbf0c6c1e71bd",
+      "bytes": 2048470,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_00_audit/m1_data.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_00_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_00_audit/parameters.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_00_audit/pipeline_report.json": {
+      "sha256": "9835e6d38f6889ff505b90a9edf65edd045643f34ed87bef9d829c3b668e706c",
+      "bytes": 585,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_00_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_00_audit/stage3_checkpoint.json": {
+      "sha256": "4f5a87966b933b124a8c28813850f4bf92e65066f8873c4d0f959772a28f42da",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_00_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_00_audit/v3_evidence.json": {
+      "sha256": "dfccbaa579ccf5f7fee86b397f1a9c35c42ee6d4cc260c9a005af65b7c61a7d3",
+      "bytes": 581663,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_00_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_00_audit/v3_no_fdr_graph.json": {
+      "sha256": "333072a4b18d106adc104785d5b346f81282f8cae63f2d527b93c33b31dc3fc6",
+      "bytes": 1484591,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_00_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_01.json": {
+      "sha256": "dfeab2f4d86bee094e69ba09e547747008a6090118822ab80aa41fc27eeb6b6e",
+      "bytes": 1415729,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_01.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_01_audit/frozen_hypotheses.json": {
+      "sha256": "db87e69d4d2d271c8c14be8cc532ab39ef564cd572b78a857473b4da6a408995",
+      "bytes": 55286,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_01_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_01_audit/m1_data.json": {
+      "sha256": "a7e7945cda803360cc9232e5efc01eacf354998675a6d24608f9abe4a6aa50a4",
+      "bytes": 2030280,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_01_audit/m1_data.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_01_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_01_audit/parameters.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_01_audit/pipeline_report.json": {
+      "sha256": "704f43773ab57ad8e53271c9afc50a2095a0120acf2a89d433d82abcd84ab980",
+      "bytes": 585,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_01_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_01_audit/stage3_checkpoint.json": {
+      "sha256": "31fc9db928792d01549b75bfe258c300eb60b9677b1cf68ed8bfc084109e7ae9",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_01_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_01_audit/v3_evidence.json": {
+      "sha256": "6d7b7266b77b51d3ae7932804bd9946d234ac858b90631396e8316f74a07ac9f",
+      "bytes": 590990,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_01_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_01_audit/v3_no_fdr_graph.json": {
+      "sha256": "a1826b77baa4d2b738d376335157df97137a55d4eed46941659bae9ee72ed66d",
+      "bytes": 1501140,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_01_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_02.json": {
+      "sha256": "605c40767b0cb290699fa185c057bc258e3ff0265702b53704082eaac93b6c52",
+      "bytes": 1397596,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_02.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_02_audit/frozen_hypotheses.json": {
+      "sha256": "8f39fe94850d20cb0dddf4fae08a3e276881c6c5eb2c49b0f63196c9115ef6f0",
+      "bytes": 55286,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_02_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_02_audit/m1_data.json": {
+      "sha256": "ef024e1e8541f2167c5f4bf57977d5f35f0599c7c7b5a55dec06bef1505ed723",
+      "bytes": 2030280,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_02_audit/m1_data.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_02_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_02_audit/parameters.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_02_audit/pipeline_report.json": {
+      "sha256": "720dc66333fa972f51ae7beec6f6b66f50cf5f2e317a4cff029cf955ba62c309",
+      "bytes": 585,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_02_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_02_audit/stage3_checkpoint.json": {
+      "sha256": "2237919c110455a46e90742f5a858156b2948916f2cc9ca62183df89ae43bd72",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_02_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_02_audit/v3_evidence.json": {
+      "sha256": "1394f1e37becce00ef7fd91713948b55d6933fb1e0f9c6bfe42e8731af299a94",
+      "bytes": 590603,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_02_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_02_audit/v3_no_fdr_graph.json": {
+      "sha256": "2ec65f288988ed2f5cce831c3433f3f5bba4e03c251dec808fa1489206596bd8",
+      "bytes": 1522706,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_02_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_03.json": {
+      "sha256": "ca3e9623a2dde079bdb86dcbc0d1481f950b636a04af3aed8c911669aac03f5d",
+      "bytes": 1367745,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_03.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_03_audit/frozen_hypotheses.json": {
+      "sha256": "e6c90624a8f57eb2252e31afa8fd772c665357cbd8be934640c019f1a0130770",
+      "bytes": 55286,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_03_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_03_audit/m1_data.json": {
+      "sha256": "c8c73380b9debfbe9079fb2c4bfafb5aacebf3a97f5bf163c0b3e4091f59e32e",
+      "bytes": 2030280,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_03_audit/m1_data.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_03_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_03_audit/parameters.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_03_audit/pipeline_report.json": {
+      "sha256": "3b6c4c152414f6047a360845dbc61fb3e332eb967d5f4fe54329c23804f22b3c",
+      "bytes": 585,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_03_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_03_audit/stage3_checkpoint.json": {
+      "sha256": "7b8acb110433aee92bce0d321b422ec1ba7f77774c83f551ec396afe4df7cb3f",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_03_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_03_audit/v3_evidence.json": {
+      "sha256": "0cb81423a6a2d33af49a3b9d9aa3f18be04a08508f95f3449bf4d95ee56ea8a8",
+      "bytes": 581011,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_03_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/covasim/seed_stability/leave_one_out_03_audit/v3_no_fdr_graph.json": {
+      "sha256": "5c4e952f1c1d3077654c0138b099e1a98ced36937160a40646ead212f1ff6d95",
+      "bytes": 1465622,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability/leave_one_out_03_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/covasim/seed_stability_index.json": {
+      "sha256": "70ad6227b7dfa5d3ee67ce4776ced94c75f2121afe2175b75a382bce30d20d6b",
+      "bytes": 2679,
+      "source": "nc_suite/results/step4_v3/full/covasim/seed_stability_index.json"
+    },
+    "graphs_and_audits/covasim/stage0_manifest.json": {
+      "sha256": "6a606bf7da758c18f5d27402d131c5511bc74c6908125db817e201b958961730",
+      "bytes": 5803,
+      "source": "nc_suite/results/step4_v3/full/covasim/stage0_manifest.json"
+    },
+    "graphs_and_audits/covasim/stage1_index.json": {
+      "sha256": "dd1f14c95e0e773bfb6206b1d1d32adb7376e0169ac166b47ff323138d836eaf",
+      "bytes": 194,
+      "source": "nc_suite/results/step4_v3/full/covasim/stage1_index.json"
+    },
+    "graphs_and_audits/covasim/stage1_semantic_graph.json": {
+      "sha256": "ba91fe96b075f7d07cc0530e51cc8b4c24463a529a4e89a79b37522bb9e86c95",
+      "bytes": 217132,
+      "source": "nc_suite/results/step4_v3/full/covasim/stage1_semantic_graph.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_no_fdr_graph.json": {
+      "sha256": "36ed2a2ba8308f61ec74b1945f169cf3fddee462eeaa1344280be54c6c1a94df",
+      "bytes": 8049837,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_no_fdr_graph.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_no_joint_synergy_graph.json": {
+      "sha256": "e94a6d5ef829d88fafc9b8d9db79bca2d1fa8c1f796f91d1a18e4dbe3992ed22",
+      "bytes": 7914098,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_no_joint_synergy_graph.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_no_meso_graph.json": {
+      "sha256": "30986249ec86ed3371905a174cde5c94a19e827f9e27e086e6722eef30519c90",
+      "bytes": 5705766,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_no_meso_graph.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_no_meso_graph_audit/frozen_hypotheses.json": {
+      "sha256": "a1bb4f2313214254b48f66b836f5e2322fe890d1f76655ada5bcc257dceee763",
+      "bytes": 19890,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_no_meso_graph_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_no_meso_graph_audit/m1_data.json": {
+      "sha256": "ab907ff1016e67a4f926488158841defc0ac34b83a6c15e45c731402068d7ac4",
+      "bytes": 5715068,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_no_meso_graph_audit/m1_data.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_no_meso_graph_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_no_meso_graph_audit/parameters.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_no_meso_graph_audit/pipeline_report.json": {
+      "sha256": "a5b5d0ac199a96b29d8de70d89f44dca7bc1f6f62ce5a712e0fa2b77696c6445",
+      "bytes": 580,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_no_meso_graph_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_no_meso_graph_audit/stage3_checkpoint.json": {
+      "sha256": "e6c7b9d002a60e6fbfb59328c5570a34ba26bc28ffb7616cc86fefb2450cbdf1",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_no_meso_graph_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_no_meso_graph_audit/v3_evidence.json": {
+      "sha256": "ee5e31992210139af162399b862594aecc9552741c7a899b41eac5b3946c7095",
+      "bytes": 248916,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_no_meso_graph_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_no_meso_graph_audit/v3_no_fdr_graph.json": {
+      "sha256": "7e7ac893f00afd2ca076c919e45e2ef409147a2faec83bfb29a6f68157037272",
+      "bytes": 5718812,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_no_meso_graph_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_upward_only_graph.json": {
+      "sha256": "a5d607e7db233125d1bb0562d37ed442531f49e121095af60b3021f81a65b47c",
+      "bytes": 7879687,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_upward_only_graph.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_upward_only_graph_audit/frozen_hypotheses.json": {
+      "sha256": "1a99135eeb1ce1faf58c37e1fc3608b135a120bc56f2a3ac2859569f71cb7a56",
+      "bytes": 18348,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_upward_only_graph_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_upward_only_graph_audit/m1_data.json": {
+      "sha256": "4820ac26c913cb439f72e295420d47ca449da5b20b34ede94bd43eaba100f919",
+      "bytes": 10928333,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_upward_only_graph_audit/m1_data.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_upward_only_graph_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_upward_only_graph_audit/parameters.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_upward_only_graph_audit/pipeline_report.json": {
+      "sha256": "71452c46f246229267dc9825f464bd69917162e4f082f1ee3e37ee2d6aac3c3d",
+      "bytes": 586,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_upward_only_graph_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_upward_only_graph_audit/stage3_checkpoint.json": {
+      "sha256": "7e3e4f4e34668c141492fcf2b1305c599701961d201d459683ec94ede00a1950",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_upward_only_graph_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_upward_only_graph_audit/v3_evidence.json": {
+      "sha256": "5590971233550ba7ac06bc47a30e37e389a498737863aedad969bca883b3bd0b",
+      "bytes": 268105,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_upward_only_graph_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/fish/ablations/ablation_upward_only_graph_audit/v3_no_fdr_graph.json": {
+      "sha256": "4e7755ddf5edf5f626ac9b346473f10e5cad9a08b99cdc2d2b83367191c0f61a",
+      "bytes": 7891574,
+      "source": "nc_suite/results/step4_v3/full/fish/ablations/ablation_upward_only_graph_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/fish/baselines/clstm_graph.json": {
+      "sha256": "feec874ca7c44382dd65d1c7415dd2f6d291db110cd9535c007e6c7da67d8fe0",
+      "bytes": 4466,
+      "source": "nc_suite/results/step4_v3/full/fish/baselines/clstm_graph.json"
+    },
+    "graphs_and_audits/fish/baselines/dynotears_graph.json": {
+      "sha256": "9f5628f31db94316dacd7564219909388a041faae3922aaf161ff08287facc3e",
+      "bytes": 520,
+      "source": "nc_suite/results/step4_v3/full/fish/baselines/dynotears_graph.json"
+    },
+    "graphs_and_audits/fish/baselines/pcmci_plus_graph.json": {
+      "sha256": "a9784b25bccfe4d9441c398170018bfb76cbec2f0323c673ee117b8f72e8b6f8",
+      "bytes": 3718,
+      "source": "nc_suite/results/step4_v3/full/fish/baselines/pcmci_plus_graph.json"
+    },
+    "graphs_and_audits/fish/baselines/stage1_plus_pcmci_graph.json": {
+      "sha256": "ff61923b800940709d0f2586e4f241d614856962043adcf97bdc7d95d894d3f5",
+      "bytes": 7369,
+      "source": "nc_suite/results/step4_v3/full/fish/baselines/stage1_plus_pcmci_graph.json"
+    },
+    "graphs_and_audits/fish/baselines/stage1_plus_var_graph.json": {
+      "sha256": "4647705ec27f3f497e2f37a34ebf8a819259939143212c86b83d8aa9544f0087",
+      "bytes": 7908,
+      "source": "nc_suite/results/step4_v3/full/fish/baselines/stage1_plus_var_graph.json"
+    },
+    "graphs_and_audits/fish/baselines/surd_graph.json": {
+      "sha256": "7e8c67516da1c2ccc3fe71225afe344e242fd0862622c080667958a64f3034c5",
+      "bytes": 419462,
+      "source": "nc_suite/results/step4_v3/full/fish/baselines/surd_graph.json"
+    },
+    "graphs_and_audits/fish/baselines/var_granger_graph.json": {
+      "sha256": "67e7871bd5b59da563d347f02f9c392375fe1e5f795be7970b3c2c0f3624bc8a",
+      "bytes": 3625,
+      "source": "nc_suite/results/step4_v3/full/fish/baselines/var_granger_graph.json"
+    },
+    "graphs_and_audits/fish/camp_b_llm_cot_graph.json": {
+      "sha256": "548334b22f28265f0cb23e6ece83607241eae71e18f1ce123be5b816b54f2c00",
+      "bytes": 87877,
+      "source": "nc_suite/results/step4_v3/full/fish/camp_b_llm_cot_graph.json"
+    },
+    "graphs_and_audits/fish/camp_b_llm_pairwise_graph.json": {
+      "sha256": "2d098179e87d9e89ffef96a5549364e0c52ea9f3e15d0cd461059c34d1d36e18",
+      "bytes": 338161,
+      "source": "nc_suite/results/step4_v3/full/fish/camp_b_llm_pairwise_graph.json"
+    },
+    "graphs_and_audits/fish/executable_graph.json": {
+      "sha256": "f7c0430b99148b02b70dc35ce4b63466700901d2ea42ea2d1398f4beab0da9d9",
+      "bytes": 7837942,
+      "source": "nc_suite/results/step4_v3/full/fish/executable_graph.json"
+    },
+    "graphs_and_audits/fish/execution_funnel.json": {
+      "sha256": "b3e01807253a9c1feb7bb4d58fb59d1aa480fc9d7886482b0a15e4f5d71a8b70",
+      "bytes": 15469267,
+      "source": "nc_suite/results/step4_v3/full/fish/execution_funnel.json"
+    },
+    "graphs_and_audits/fish/final_causal_graph.json": {
+      "sha256": "2b424b21108cfb326d4868b773c62aef858a3d27fe3460aa9db0107c29493e7e",
+      "bytes": 7973372,
+      "source": "nc_suite/results/step4_v3/full/fish/final_causal_graph.json"
+    },
+    "graphs_and_audits/fish/final_causal_graph_audit/frozen_hypotheses.json": {
+      "sha256": "0d4c0f62ddb3735c2461450949a8038d016088445abc05dd796813066cfccd23",
+      "bytes": 63059,
+      "source": "nc_suite/results/step4_v3/full/fish/final_causal_graph_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/fish/final_causal_graph_audit/m1_data.json": {
+      "sha256": "25d2ed81b2da60610668fea229d70b9442abef1ac13319d654807573992f0ba3",
+      "bytes": 10948984,
+      "source": "nc_suite/results/step4_v3/full/fish/final_causal_graph_audit/m1_data.json"
+    },
+    "graphs_and_audits/fish/final_causal_graph_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/fish/final_causal_graph_audit/parameters.json"
+    },
+    "graphs_and_audits/fish/final_causal_graph_audit/pipeline_report.json": {
+      "sha256": "dac09deaa8f049a1d3f145d9b844e3d9e41a1d506845d38dbfccc7726cfc85ef",
+      "bytes": 551,
+      "source": "nc_suite/results/step4_v3/full/fish/final_causal_graph_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/fish/final_causal_graph_audit/stage3_checkpoint.json": {
+      "sha256": "6332f4e682dfdbab70082837fd1a66d0484162fc2c6a6edfa3402bf6179c2d55",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/fish/final_causal_graph_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/fish/final_causal_graph_audit/v3_evidence.json": {
+      "sha256": "b1227b538ad4d9227b9c4a7f8c8b181df8246fcf96711dd39119470d3590528e",
+      "bytes": 758612,
+      "source": "nc_suite/results/step4_v3/full/fish/final_causal_graph_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/fish/final_causal_graph_audit/v3_no_fdr_graph.json": {
+      "sha256": "36ed2a2ba8308f61ec74b1945f169cf3fddee462eeaa1344280be54c6c1a94df",
+      "bytes": 8049837,
+      "source": "nc_suite/results/step4_v3/full/fish/final_causal_graph_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/fish/indicator_code/alarm_contact_comp_size.py": {
+      "sha256": "b0d5d243b9a68debd5839821e445eb24b7e0bf6b876d779ce24981293ec10759",
+      "bytes": 1164,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/alarm_contact_comp_size.py"
+    },
+    "graphs_and_audits/fish/indicator_code/alarm_contact_comp_social_yield.py": {
+      "sha256": "86f512c0c15c92fed86379aeb39055dae4052c5da3b873e762a398070056b6dd",
+      "bytes": 2443,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/alarm_contact_comp_social_yield.py"
+    },
+    "graphs_and_audits/fish/indicator_code/alarm_contact_rate.py": {
+      "sha256": "ec5f4b4671b5703356b7b3e6ac5fb30399dbf63d583c828be7c6cb3fb240d30c",
+      "bytes": 1257,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/alarm_contact_rate.py"
+    },
+    "graphs_and_audits/fish/indicator_code/cluster_count.py": {
+      "sha256": "288093abd3f657179c2cd1cbdf08230d7b1f96ad238e924422035238e740f669",
+      "bytes": 202,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/cluster_count.py"
+    },
+    "graphs_and_audits/fish/indicator_code/effective_spatial_comp_count.py": {
+      "sha256": "986234b58113af6203d6fea79556ea1227f73f988f72fd8ebfdea498931a81cf",
+      "bytes": 1344,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/effective_spatial_comp_count.py"
+    },
+    "graphs_and_audits/fish/indicator_code/escape_heading_alignment.py": {
+      "sha256": "3f4d3c1bce7390f5dcd00d7ecf87abf4a7c1f30c0ae57300704b8631d64a1bf4",
+      "bytes": 2879,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/escape_heading_alignment.py"
+    },
+    "graphs_and_audits/fish/indicator_code/fish_abs_turn_step.py": {
+      "sha256": "079da7a5ea718f102a6550c16685c2110bd2145f49a8d83bdfdb94db34829168",
+      "bytes": 1246,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/fish_abs_turn_step.py"
+    },
+    "graphs_and_audits/fish/indicator_code/fish_alarm_contact_degree.py": {
+      "sha256": "3b3e64ac1a0d7b90d07d3e6ba24cb0d7716eec611b065d7be784147c5d4b46b0",
+      "bytes": 239,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/fish_alarm_contact_degree.py"
+    },
+    "graphs_and_audits/fish/indicator_code/fish_direct_startle.py": {
+      "sha256": "1030ab069167f4e54d912e51403c7dd9b51c3d19c3ae96a0deae8d7366b001d6",
+      "bytes": 586,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/fish_direct_startle.py"
+    },
+    "graphs_and_audits/fish/indicator_code/fish_knn_alignment.py": {
+      "sha256": "523b717f35175eb3830fc4c7347cca608e2dbd2fe2c1bc2e605dbb42bc7777c6",
+      "bytes": 1991,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/fish_knn_alignment.py"
+    },
+    "graphs_and_audits/fish/indicator_code/fish_nn_fish_dist.py": {
+      "sha256": "d7d2325a38d15525190734d3983112901d75dfbeaf68ed28416db768a847ea5d",
+      "bytes": 955,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/fish_nn_fish_dist.py"
+    },
+    "graphs_and_audits/fish/indicator_code/fish_nn_shark_dist.py": {
+      "sha256": "6dd841c97fbe057a9fb2c7d4d30a6f2458d30b68025fe833810771f221c333fc",
+      "bytes": 1597,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/fish_nn_shark_dist.py"
+    },
+    "graphs_and_audits/fish/indicator_code/fish_social_startle.py": {
+      "sha256": "9003166d2722cb2e4e0de164d13d79312923a441d104ed53679777ebd4140a77",
+      "bytes": 528,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/fish_social_startle.py"
+    },
+    "graphs_and_audits/fish/indicator_code/fish_targeted.py": {
+      "sha256": "1c9edd0d78b1955d828faec0bfef2302fb2f04789e14c9a30ac26307ebd45b7e",
+      "bytes": 1182,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/fish_targeted.py"
+    },
+    "graphs_and_audits/fish/indicator_code/global_nn_distance_cv.py": {
+      "sha256": "a9215a6784ff91a1df552188644569c7e50aa7f59f807a0ae7c4fce8aa5125b4",
+      "bytes": 1505,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/global_nn_distance_cv.py"
+    },
+    "graphs_and_audits/fish/indicator_code/global_polarization.py": {
+      "sha256": "ef960b7d98589731c4d2d8b7cd16064b415504d7ffd95501bd69b5409e7ca070",
+      "bytes": 209,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/global_polarization.py"
+    },
+    "graphs_and_audits/fish/indicator_code/global_position_elongation.py": {
+      "sha256": "ded330720d138e5fc2d74048e6f60e641052c0921675c5a7c30df31d758a7327",
+      "bytes": 1763,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/global_position_elongation.py"
+    },
+    "graphs_and_audits/fish/indicator_code/global_rms_radius.py": {
+      "sha256": "d3a8c8fac8ace649e33ba8c17c31a8fc5ab5d711e96859183935008cc137480f",
+      "bytes": 1718,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/global_rms_radius.py"
+    },
+    "graphs_and_audits/fish/indicator_code/local_alignment_sd.py": {
+      "sha256": "0612461da2bf74d07b29aca757eb84306f5211029f2b0d8f2635074fb968fc73",
+      "bytes": 2287,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/local_alignment_sd.py"
+    },
+    "graphs_and_audits/fish/indicator_code/mean_remaining_startled.py": {
+      "sha256": "40c10377701f2fbabe8fa8d31fa556f74c82e44e10aa2b4ac9bebe90dd4e1211",
+      "bytes": 1369,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/mean_remaining_startled.py"
+    },
+    "graphs_and_audits/fish/indicator_code/singleton_comp_fraction.py": {
+      "sha256": "c32b59a3483ec3926564c044796e1ccdd2270e54d2f9ed1c95fe2de18ea24eba",
+      "bytes": 1700,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/singleton_comp_fraction.py"
+    },
+    "graphs_and_audits/fish/indicator_code/social_startle_share.py": {
+      "sha256": "0d7a09865757e2bc724aae3330b8070165e1edd5ffd3864ee9d99d0751f65b13",
+      "bytes": 985,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/social_startle_share.py"
+    },
+    "graphs_and_audits/fish/indicator_code/spatial_comp_elongation.py": {
+      "sha256": "1191f809474c4a097ccb8593dc451e2e426d7a0ae3af837f12c872454e9e0907",
+      "bytes": 2714,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/spatial_comp_elongation.py"
+    },
+    "graphs_and_audits/fish/indicator_code/spatial_comp_pair_continuity.py": {
+      "sha256": "ea60e2c2b04f58deea7b00e53515c53c9ea953981d5fe27e204b69c3e7646387",
+      "bytes": 2293,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/spatial_comp_pair_continuity.py"
+    },
+    "graphs_and_audits/fish/indicator_code/spatial_comp_polarization.py": {
+      "sha256": "dfcc101b358b3cd1736cf92f06360004903919b11de7238ebb62e2cccb807048",
+      "bytes": 2353,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/spatial_comp_polarization.py"
+    },
+    "graphs_and_audits/fish/indicator_code/spatial_comp_shark_centroid_dist.py": {
+      "sha256": "dcf5f1ac219c9485edc69499e3fa4ed511bbf517823957153fdc97dc0dc8f35b",
+      "bytes": 4312,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/spatial_comp_shark_centroid_dist.py"
+    },
+    "graphs_and_audits/fish/indicator_code/spatial_comp_size.py": {
+      "sha256": "98f735841643f65056584a8e184a91d87060c23492858a7d62dc724ad26e2280",
+      "bytes": 1415,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/spatial_comp_size.py"
+    },
+    "graphs_and_audits/fish/indicator_code/spatial_comp_spacing_cv.py": {
+      "sha256": "90cea220bdff1378d7b252a32172a75a46bf541db1e7a858a67658defd08521b",
+      "bytes": 1409,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/spatial_comp_spacing_cv.py"
+    },
+    "graphs_and_audits/fish/indicator_code/startled_fraction.py": {
+      "sha256": "985939fa8db3143f5ffa451eaf941a2e95994d603b3044af3123608f81ed49ce",
+      "bytes": 206,
+      "source": "nc_suite/results/step4_final/full/fish/indicator_code/startled_fraction.py"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_00.json": {
+      "sha256": "2a85d0aba9e2deb4c8e96f5e706a1a09509b6c1a4561783a26d0e4382e0999ba",
+      "bytes": 6978064,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_00.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_00_audit/frozen_hypotheses.json": {
+      "sha256": "f680c31e3fbf1e4ec3a6641bfebcf58dd9f75dd0ab6fd160e3795aeebe9df920",
+      "bytes": 63018,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_00_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_00_audit/m1_data.json": {
+      "sha256": "a37b46ff085be2a32866f8315f066068b754b777b7407fcd9548620699dacd35",
+      "bytes": 9586255,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_00_audit/m1_data.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_00_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_00_audit/parameters.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_00_audit/pipeline_report.json": {
+      "sha256": "d69ec738ae4b0701db1ace78b8c4142d0ab27da5b1f795d4546c9ceafe7939ca",
+      "bytes": 577,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_00_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_00_audit/stage3_checkpoint.json": {
+      "sha256": "1df58224791409b078739bd732cb26528c25bc9e07e4918f1d7c0d3df7cf1180",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_00_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_00_audit/v3_evidence.json": {
+      "sha256": "b4737880b647e350cd92d21695d73c032149cd9efcd9d213bb355547778368f0",
+      "bytes": 756655,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_00_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_00_audit/v3_no_fdr_graph.json": {
+      "sha256": "7ecbb312b6f8c13300470b1ffdf40fb3e5993ec5ff1677edc6cc60378aeb6233",
+      "bytes": 7046563,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_00_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_01.json": {
+      "sha256": "0d75df4eb12d5d5996f601eb0333497f5084d1cdd01cac8e4821573208b69f52",
+      "bytes": 6979107,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_01.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_01_audit/frozen_hypotheses.json": {
+      "sha256": "11f94fba1bc3f60fca2e81ede50be06543c898fa3e71e30a0d5e6ce0b5c34316",
+      "bytes": 63018,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_01_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_01_audit/m1_data.json": {
+      "sha256": "31cceb4a93c10a1ded2620e3c3dac897cb6adb6398ed5ce62e4bb919a9a0b3d1",
+      "bytes": 9585841,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_01_audit/m1_data.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_01_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_01_audit/parameters.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_01_audit/pipeline_report.json": {
+      "sha256": "3b74311cb27a9f11d0058982ea4620842c1e61b059469f0d4f907786b6588719",
+      "bytes": 578,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_01_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_01_audit/stage3_checkpoint.json": {
+      "sha256": "2cbaa84327726131d6fe43abab51c12d69dc4189971fbe35a53ab679fceb87d2",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_01_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_01_audit/v3_evidence.json": {
+      "sha256": "b8227d3d309922233252abaad8956e405fcc181ed0431ff9e883088346e1c709",
+      "bytes": 757632,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_01_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_01_audit/v3_no_fdr_graph.json": {
+      "sha256": "879c239407f1348cd86ab7013d5f7cc961ccee3821ed7f02563f111b5787643b",
+      "bytes": 7049400,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_01_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_02.json": {
+      "sha256": "2ff37b140042d5e246054daa1b95a0f825a8c929ecaa8dd3608f941b93edfa6d",
+      "bytes": 6984678,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_02.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_02_audit/frozen_hypotheses.json": {
+      "sha256": "d9030d215b4c5273175e25905e4e71a1c7dd6e265b74f683d919d3603d945347",
+      "bytes": 63018,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_02_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_02_audit/m1_data.json": {
+      "sha256": "bd4afd6c8be9455264bc158db36c308248b9055e5a13a8b3ac17937c53448015",
+      "bytes": 9586509,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_02_audit/m1_data.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_02_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_02_audit/parameters.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_02_audit/pipeline_report.json": {
+      "sha256": "bf59570816d31ec76605b8960514a839fdcb9ca27cd1f35ea6d74f4cdfbe910c",
+      "bytes": 579,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_02_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_02_audit/stage3_checkpoint.json": {
+      "sha256": "c46fba4081f4b130ae6673f0b80607fcb3e3ab74f974d1d23545fbe75744767b",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_02_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_02_audit/v3_evidence.json": {
+      "sha256": "b0cf1a7ad142eeb26d77e97285051705f9ced2c21386f5cc932ae10f6c5156a8",
+      "bytes": 756931,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_02_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_02_audit/v3_no_fdr_graph.json": {
+      "sha256": "a1bcedf455f7c4ebb3ef65cf903491cc60c57c518b8540d2440de68d1d421f6f",
+      "bytes": 7055345,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_02_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_03.json": {
+      "sha256": "6649afae68cd3276683206f6d76c71d7ad830868f88ff9f5b933f1934b88189a",
+      "bytes": 6987874,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_03.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_03_audit/frozen_hypotheses.json": {
+      "sha256": "c37fb1fdf76115cb8d98c7a4ed9eae2ae888e3ef1dcda664b5529334f4aef0cc",
+      "bytes": 63018,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_03_audit/frozen_hypotheses.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_03_audit/m1_data.json": {
+      "sha256": "44e67494471bf3e2e537d31def7c1cf8baf4c152bac883f96213ceb907c5a901",
+      "bytes": 9586247,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_03_audit/m1_data.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_03_audit/parameters.json": {
+      "sha256": "e660884581e92dfc411056c28a0f7d0e920560d347ced3069b3bfe5b214fdbee",
+      "bytes": 2152,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_03_audit/parameters.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_03_audit/pipeline_report.json": {
+      "sha256": "1410ab03950f47b33084bbee08f67c03a568526a6a79d4b46ca5509f2a68a62d",
+      "bytes": 578,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_03_audit/pipeline_report.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_03_audit/stage3_checkpoint.json": {
+      "sha256": "ebe9ce103e7b4a6aa3109fbb597db7df13df9b2f9e1793b398b50020f5c680e9",
+      "bytes": 81,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_03_audit/stage3_checkpoint.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_03_audit/v3_evidence.json": {
+      "sha256": "b046c399bc1d49c9152d0926e583a2f15685c3175ddf22bde74d2ec020ef0dec",
+      "bytes": 757229,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_03_audit/v3_evidence.json"
+    },
+    "graphs_and_audits/fish/seed_stability/leave_one_out_03_audit/v3_no_fdr_graph.json": {
+      "sha256": "af9d73f83d1488261f8bf584fc19fde5a62ddfb554b7e8f2b67ced0909f0f3a9",
+      "bytes": 7063163,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability/leave_one_out_03_audit/v3_no_fdr_graph.json"
+    },
+    "graphs_and_audits/fish/seed_stability_index.json": {
+      "sha256": "e966ac28532229cc4caed69d60b3e761356b825730663faf0f2abb1f101b0ff7",
+      "bytes": 2651,
+      "source": "nc_suite/results/step4_v3/full/fish/seed_stability_index.json"
+    },
+    "graphs_and_audits/fish/stage0_manifest.json": {
+      "sha256": "88c5be6ff354d23734b0c80274a14b8ec897aad16d997b5552ed4466c2e427dd",
+      "bytes": 5755,
+      "source": "nc_suite/results/step4_v3/full/fish/stage0_manifest.json"
+    },
+    "graphs_and_audits/fish/stage1_index.json": {
+      "sha256": "070d287f221dd27d3b25433183a5832d947494c27043f6f35bd8a61e3673157f",
+      "bytes": 194,
+      "source": "nc_suite/results/step4_v3/full/fish/stage1_index.json"
+    },
+    "graphs_and_audits/fish/stage1_semantic_graph.json": {
+      "sha256": "299ef2925ba98a75903d00874239da39df2716a2d7f3434bc58b820cbba2741e",
+      "bytes": 162509,
+      "source": "nc_suite/results/step4_v3/full/fish/stage1_semantic_graph.json"
+    }
+  }
+}

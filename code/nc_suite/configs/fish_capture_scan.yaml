@@ -1,0 +1,35 @@
+# One serial budget for the Fish simulation data, including raw Parquet logging.
+base_config: configs/fish_capture.yaml
+results_dir: nc_suite/results/fish_capture_cooldown
+budget_hours: 6
+reference_minutes_per_1000_steps: 15.4
+core_steps: 1000
+screen_steps: 350
+discovery_seeds: [11, 22, 33, 44]
+holdout_seeds: [101, 102, 103, 104, 105, 106, 107, 108]
+screening_seeds: [11, 22]
+
+# The seven columns of an eight-row, pairwise-balanced, two-level array.
+blocks:
+  initial_formation:
+    low: {population.count: 1600, population.distribution: disk, population.spawn_radius: 34.0, population.initial_heading_deg: -15.0, population.heading_spread_deg: 20.0}
+    high: {population.count: 2000, population.distribution: rectangle, population.spawn_radius: 45.0, population.initial_heading_deg: 15.0, population.heading_spread_deg: 55.0}
+  predator_pressure:
+    low: {fish.N_p: 2, fish.R_h: 44.0, fish.R_p: 10.0, predator.spawn_distance: 55.0, predator.spawn_angle_deg: -180.0}
+    high: {fish.N_p: 8, fish.R_h: 68.0, fish.R_p: 19.0, predator.spawn_distance: 45.0, predator.spawn_angle_deg: -120.0}
+  movement:
+    low: {fish.mu_p: 9.0, fish.mu_f: 5.5, predator.max_turn_deg: 85.0, fish.Omega: 110.0}
+    high: {fish.mu_p: 13.0, fish.mu_f: 6.5, predator.max_turn_deg: 125.0, fish.Omega: 170.0}
+  capture:
+    low: {predator.capture_radius: 0.3, predator.handling_cooldown_steps: 60}
+    high: {predator.capture_radius: 0.8, predator.handling_cooldown_steps: 40}
+  social_range:
+    low: {fish.r_r: 0.8, fish.r_a: 4.0, fish.R_s: 9.0}
+    high: {fish.r_r: 1.2, fish.r_a: 6.0, fish.R_s: 13.0}
+  alarm:
+    low: {fish.p_s: 0.04, fish.tau_f: 12, fish.w: 0.5}
+    high: {fish.p_s: 0.28, fish.tau_f: 32, fish.w: 0.8}
+  dynamical_noise:
+    low: {fish.eta_theta: 1.5, fish.eta_x: 0.01, fish.sigma_f: 0.3, fish.sigma_p: 0.5}
+    high: {fish.eta_theta: 4.5, fish.eta_x: 0.03, fish.sigma_f: 0.9, fish.sigma_p: 1.5}
+noise_levels: {low: 0.5, high: 1.5}

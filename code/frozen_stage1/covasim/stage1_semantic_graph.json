@@ -1,0 +1,3228 @@
+{
+  "schema_version": "1.0",
+  "phenomena": [
+    {
+      "phenomenon_id": "P1",
+      "name": "城市疫情的阶段性波动与峰值形成",
+      "description": "在持续接触、疾病进展和公共卫生干预共同作用下，城市层面的新增感染可能呈现上升、平台、下降或多峰等阶段性变化，并形成不同高度和时点的疫情峰值。"
+    },
+    {
+      "phenomenon_id": "P2",
+      "name": "家庭、学校、工作场所和社区中的局部暴发",
+      "description": "由于不同社会环境中的接触频率和持续性不同，感染可能在家庭、学校、工作场所或社区活动中形成规模不一的局部聚集或集中感染事件。"
+    },
+    {
+      "phenomenon_id": "P3",
+      "name": "家庭内持续传播与家庭聚集性感染",
+      "description": "家庭成员之间日常接触较为持续，可能使感染在家庭内部反复发生，并在外部传播减少时仍维持一定的家庭聚集性传播。"
+    },
+    {
+      "phenomenon_id": "P4",
+      "name": "不同人群的感染负担与疾病过程异质性",
+      "description": "年龄、健康状态和社会活动方式不同的居民可能在感染概率、发现时间和疾病发展过程上表现出差异，导致群体层面的感染负担不均衡。"
+    },
+    {
+      "phenomenon_id": "P5",
+      "name": "未及时识别感染者的持续传播",
+      "description": "部分感染者在症状出现前、症状轻微或未被及时发现时仍保持社会接触，可能使传播链在检测和隔离之外继续延伸。"
+    },
+    {
+      "phenomenon_id": "P6",
+      "name": "检测、追踪和隔离差异下的疫情轨迹分化",
+      "description": "防控措施的实施时间、覆盖范围和执行依从性不同，可能使相似初始条件下的城市或阶段呈现不同的感染增长和下降轨迹。"
+    },
+    {
+      "phenomenon_id": "P7",
+      "name": "居民行为改变带来的接触减少与传播抑制",
+      "description": "居民在发现感染或成为密切接触者后可能暂时减少社会活动，群体层面接触机会下降，从而对传播过程产生短期的抑制或延迟作用。"
+    },
+    {
+      "phenomenon_id": "P8",
+      "name": "社区和区域之间的传播异步性",
+      "description": "不同社区或区域因人员活动联系和防控执行情况不同，可能出现感染高峰先后不一、局部先暴发再向其他区域扩展的异步传播格局。"
+    },
+    {
+      "phenomenon_id": "P9",
+      "name": "传播过度离散与集中感染事件",
+      "description": "部分社会活动环境或高接触个体可能产生明显多于平均水平的继发感染，形成集中感染事件，同时许多感染者可能只造成很少或没有后续传播。"
+    },
+    {
+      "phenomenon_id": "P10",
+      "name": "识别病例数与实际感染活动之间的监测缺口",
+      "description": "当检测能力和追踪覆盖有限或居民配合程度不一时，被识别和报告的感染者可能滞后或少于实际感染活动，使城市疫情规模难以仅凭识别病例完整判断。"
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "daily_new_infections",
+      "name": "daily new infections",
+      "scale": "macro",
+      "phenomenon_id": "P1",
+      "description": "System count of native infection events with a source, by step.",
+      "mathematical_definition": "System count of native infection events with a source, by step.",
+      "required_data": {
+        "events": [
+          "step",
+          "event_type",
+          "partner_id"
+        ]
+      },
+      "observation_unit": "system",
+      "time_coordinate": "step",
+      "python_code": "from nc_suite.indicators import measure\n\ndef compute_indicator(data, config):\n    frame = data['events'][['step', 'event_type', 'partner_id']].copy()\n    return measure('daily_new_infections', frame, config)\n",
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "Keep missing observations explicit; use observed entities for a mean.",
+        "analysis_definition": "Measured quantity at each recorded step.",
+        "mechanism_scale_rationale": "Defined from the organizational unit measured by the indicator.",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        }
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "active_infectious_load",
+      "name": "active infectious load",
+      "scale": "macro",
+      "phenomenon_id": "P1",
+      "description": "System count of people flagged infectious in the native snapshot.",
+      "mathematical_definition": "System count of people flagged infectious in the native snapshot.",
+      "required_data": {
+        "model_states": [
+          "step",
+          "infectious"
+        ]
+      },
+      "observation_unit": "system",
+      "time_coordinate": "step",
+      "python_code": "from nc_suite.indicators import measure\n\ndef compute_indicator(data, config):\n    frame = data['model_states'][['step', 'infectious']].copy()\n    return measure('active_infectious_load', frame, config)\n",
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "Keep missing observations explicit; use observed entities for a mean.",
+        "analysis_definition": "Measured quantity at each recorded step.",
+        "mechanism_scale_rationale": "Defined from the organizational unit measured by the indicator.",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        }
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_age",
+      "name": "个体年龄",
+      "scale": "micro",
+      "phenomenon_id": "P4",
+      "description": "每个居民在采样步的年龄，用于刻画不同年龄人群的感染负担和疾病过程差异。观测单位是单个居民/代理，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step，在 agent_states 中取 agent_id 非空的一行；value_i,t = age（岁）。若 age 缺失，该个体该步不进入分析。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "age"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "age_years"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "缺失年龄不填补；某 run/step 没有观测到年龄时该分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对 agent_states 中观测到的个体年龄取中位数，得到每个 run 的逐步年龄中位数序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "median",
+          "aggregation_missing": "observed",
+          "features": [
+            "age_years"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的属性，因此是微观变量。"
+      },
+      "contact_layers": [],
+      "python_code": "def compute_indicator(data, config):\n    agent_states = data[\"agent_states\"][[\"run_id\", \"step\", \"agent_id\", \"age\"]].copy()\n    agent_states = agent_states[agent_states[\"agent_id\"].notna() & agent_states[\"age\"].notna()].copy()\n    agent_states[\"value\"] = agent_states[\"age\"].astype(\"float64\")\n    result = agent_states[[\"run_id\", \"agent_id\", \"step\", \"value\"]].copy()\n    result = result.sort_values([\"run_id\", \"step\", \"agent_id\"]).reset_index(drop=True)\n    result = result[[\"agent_id\", \"step\", \"value\"]].copy()\n    return result",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_relative_susceptibility",
+      "name": "个体相对易感性",
+      "scale": "micro",
+      "phenomenon_id": "P4",
+      "description": "个体相对易感性参数，反映健康状态等造成的感染风险异质性。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step、agent_id 非空的 agent_states 行，value_i,t = rel_sus；rel_sus 缺失的个体不进入分析。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "rel_sus"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "relative_susceptibility"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "缺失 rel_sus 的个体不填补；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对观测到的个体 rel_sus 取均值，得到每个 run 的逐步平均相对易感性序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "relative_susceptibility"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的感染风险属性，因此是微观变量。"
+      },
+      "contact_layers": [],
+      "python_code": "import pandas as pd\n\ndef compute_indicator(data, config):\n    df = data['agent_states'][['run_id', 'step', 'agent_id', 'rel_sus']].copy()\n    df = df[df['run_id'].notna() & df['step'].notna() & df['agent_id'].notna()].copy()\n    df['rel_sus'] = pd.to_numeric(df['rel_sus'], errors='coerce')\n    df = df[df['rel_sus'].notna()].copy()\n    if df.empty:\n        return pd.DataFrame(columns=['step', 'agent_id', 'relative_susceptibility'])\n    df = df.sort_values(['run_id', 'step', 'agent_id']).reset_index(drop=True)\n    out = df[['step', 'agent_id', 'rel_sus']].copy()\n    out = out.rename(columns={'rel_sus': 'relative_susceptibility'})\n    out = out[['step', 'agent_id', 'relative_susceptibility']].copy()\n    return out",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_relative_transmissibility",
+      "name": "个体相对传染性",
+      "scale": "micro",
+      "phenomenon_id": "P9",
+      "description": "个体相对传染性参数，反映感染者传播能力差异和潜在过度离散。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step、agent_id 非空的 agent_states 行，value_i,t = rel_trans；rel_trans 缺失的个体不进入分析。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "rel_trans"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "relative_transmissibility"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "缺失 rel_trans 的个体不填补；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对观测到的个体 rel_trans 取均值，得到每个 run 的逐步平均相对传染性序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "relative_transmissibility"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的传播能力属性，因此是微观变量。"
+      },
+      "contact_layers": [],
+      "python_code": "def compute_indicator(data, config):\n    df = data[\"agent_states\"][[\"run_id\", \"step\", \"agent_id\", \"rel_trans\"]].copy()\n    df = df[df[\"run_id\"].notna() & df[\"step\"].notna() & df[\"agent_id\"].notna()].copy()\n    out = df.groupby([\"run_id\", \"step\"])[\"rel_trans\"].mean().reset_index()\n    out = out.rename(columns={\"rel_trans\": \"value\"})\n    return out[[\"step\", \"value\"]]",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_home_contact_degree",
+      "name": "个体家庭接触度",
+      "scale": "micro",
+      "phenomenon_id": "P3",
+      "description": "每个居民在家庭层 h 中的独立接触伙伴数，反映家庭内持续接触机会。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合；令 E_h,t 为 contacts 中 layer='h' 的行按无向对 (min(agent_id,partner_id),max(agent_id,partner_id)) 去重后的边集，且两端均在 A_t。对 i∈A_t，d_i,t^h = |{j:(i,j)∈E_h,t, j≠i}|；若该步无 h 边则 d=0。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "home_contact_degree"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无家庭接触边的个体计为 0；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对每个观测个体的家庭层独立接触伙伴数取中位数，得到逐步家庭接触度中位数序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "median",
+          "aggregation_missing": "observed",
+          "features": [
+            "home_contact_degree"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的家庭接触伙伴数，因此是微观变量。"
+      },
+      "contact_layers": [
+        "h"
+      ],
+      "python_code": "import pandas as pd\n\ndef compute_indicator(data, config):\n    agents = data['agent_states'][['run_id', 'step', 'agent_id']].copy()\n    contacts = data['contacts'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n\n    agents = agents.dropna(subset=['run_id', 'step', 'agent_id'])\n    agents['step'] = agents['step'].astype('int64')\n    agents['agent_id'] = agents['agent_id'].astype('int64')\n    agents = agents.drop_duplicates(subset=['run_id', 'step', 'agent_id']).copy()\n\n    contacts = contacts[contacts['layer'] == 'h'].copy()\n    contacts = contacts.dropna(subset=['run_id', 'step', 'agent_id', 'partner_id']).copy()\n    contacts['step'] = contacts['step'].astype('int64')\n    contacts['agent_id'] = contacts['agent_id'].astype('int64')\n    contacts['partner_id'] = contacts['partner_id'].astype('int64')\n\n    if len(contacts) > 0:\n        contacts['_u'] = contacts[['agent_id', 'partner_id']].min(axis=1)\n        contacts['_v'] = contacts[['agent_id', 'partner_id']].max(axis=1)\n        contacts = contacts[contacts['_u'] != contacts['_v']].copy()\n        edges = contacts[['run_id', 'step', '_u', '_v']].drop_duplicates().copy()\n    else:\n        edges = contacts[['run_id', 'step', 'agent_id', 'partner_id']].copy()\n        edges = edges.rename(columns={'agent_id': '_u', 'partner_id': '_v'})\n        edges = edges.drop_duplicates().copy()\n\n    agents_u = agents.rename(columns={'agent_id': '_u'})\n    edges_u = edges.merge(agents_u, on=['run_id', 'step', '_u'], how='inner')\n    agents_v = agents.rename(columns={'agent_id': '_v'})\n    valid_edges = edges_u.merge(agents_v, on=['run_id', 'step', '_v'], how='inner')\n\n    if len(valid_edges) > 0:\n        inc_u = valid_edges[['run_id', 'step', '_u']].rename(columns={'_u': 'agent_id'})\n        inc_v = valid_edges[['run_id', 'step', '_v']].rename(columns={'_v': 'agent_id'})\n        incidence = pd.concat([inc_u, inc_v], ignore_index=True)\n        degrees = incidence.groupby(['run_id', 'step', 'agent_id']).size().reset_index(name='value')\n        result = agents.merge(degrees, on=['run_id', 'step', 'agent_id'], how='left')\n        result['value'] = result['value'].fillna(0)\n    else:\n        result = agents.copy()\n        result['value'] = 0\n\n    result['value'] = pd.to_numeric(result['value'], errors='coerce').fillna(0).astype('float64')\n    result['home_contact_degree'] = result['value']\n    result = result.sort_values(['step', 'agent_id', 'run_id']).reset_index(drop=True)\n    output = result[['step', 'agent_id', 'home_contact_degree', 'value']].copy()\n    return output",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_school_work_contact_degree",
+      "name": "个体学校/工作接触度",
+      "scale": "micro",
+      "phenomenon_id": "P2",
+      "description": "每个居民在学校层 s 或工作层 w 中的去重接触伙伴数，反映相对固定的学校或工作接触机会。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合；E_L,t 为 contacts 中 layer=L 的无向对去重且两端在 A_t。对 i∈A_t，d_i,t^sw=|{j≠i: 存在 L∈{s,w} 使 (i,j)∈E_L,t}|；同一伙伴若同时出现在 s 和 w 只计一次。无相关边时计 0。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "school_work_contact_degree"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无学校或工作接触边的个体计为 0；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对每个观测个体的学校/工作去重接触伙伴数取均值，得到逐步平均学校/工作接触度序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "school_work_contact_degree"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民在学校或工作环境中的接触伙伴数，因此是微观变量。"
+      },
+      "contact_layers": [
+        "s",
+        "w"
+      ],
+      "python_code": "import pandas as pd\n\ndef compute_indicator(data, config):\n    agents = data['agent_states'][['run_id', 'step', 'agent_id']].copy()\n    contacts = data['contacts'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n\n    agents = agents[agents['run_id'].notna() & agents['step'].notna() & agents['agent_id'].notna()].copy()\n    agents = agents.drop_duplicates(subset=['run_id', 'step', 'agent_id']).copy()\n\n    contacts = contacts[contacts['run_id'].notna() & contacts['step'].notna()].copy()\n    contacts = contacts[contacts['agent_id'].notna() & contacts['partner_id'].notna()].copy()\n    contacts = contacts[contacts['layer'].isin(['s', 'w'])].copy()\n    contacts = contacts[contacts['agent_id'] != contacts['partner_id']].copy()\n\n    if agents.empty or contacts.empty:\n        out = agents.sort_values(['run_id', 'step', 'agent_id']).reset_index(drop=True)\n        out = out[['step', 'agent_id']].copy()\n        out['value'] = 0.0\n        return out\n\n    contacts['u'] = contacts['agent_id'].where(\n        contacts['agent_id'] <= contacts['partner_id'],\n        contacts['partner_id']\n    )\n    contacts['v'] = contacts['partner_id'].where(\n        contacts['agent_id'] <= contacts['partner_id'],\n        contacts['agent_id']\n    )\n    pairs = contacts[['run_id', 'step', 'u', 'v']].drop_duplicates().copy()\n\n    agent_keys = agents[['run_id', 'step', 'agent_id']].copy()\n    pairs = pairs.merge(\n        agent_keys.rename(columns={'agent_id': 'u'}),\n        on=['run_id', 'step', 'u'],\n        how='inner'\n    ).copy()\n    pairs = pairs.merge(\n        agent_keys.rename(columns={'agent_id': 'v'}),\n        on=['run_id', 'step', 'v'],\n        how='inner'\n    ).copy()\n\n    if pairs.empty:\n        out = agents.sort_values(['run_id', 'step', 'agent_id']).reset_index(drop=True)\n        out = out[['step', 'agent_id']].copy()\n        out['value'] = 0.0\n        return out\n\n    left = pairs[['run_id', 'step', 'u', 'v']].rename(\n        columns={'u': 'agent_id', 'v': 'partner_id'}\n    ).copy()\n    right = pairs[['run_id', 'step', 'v', 'u']].rename(\n        columns={'v': 'agent_id', 'u': 'partner_id'}\n    ).copy()\n    adjacency = pd.concat([left, right], ignore_index=True)\n    adjacency = adjacency.drop_duplicates(\n        subset=['run_id', 'step', 'agent_id', 'partner_id']\n    ).copy()\n\n    degree = adjacency.groupby(['run_id', 'step', 'agent_id']).size().reset_index(name='value')\n    out = agents.merge(degree, on=['run_id', 'step', 'agent_id'], how='left')\n    out['value'] = out['value'].fillna(0).astype('float64')\n    out = out.sort_values(['run_id', 'step', 'agent_id']).reset_index(drop=True)\n    out = out[['step', 'agent_id', 'value']].copy()\n    return out",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_community_contact_degree",
+      "name": "个体社区接触度",
+      "scale": "micro",
+      "phenomenon_id": "P2",
+      "description": "每个居民在社区层 c 中的独立接触伙伴数，反映较广泛的社会活动联系。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合；E_c,t 为 contacts 中 layer='c' 的无向对去重且两端在 A_t。对 i∈A_t，d_i,t^c=|{j:(i,j)∈E_c,t,j≠i}|；无 c 边时计 0。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "community_contact_degree"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无社区接触边的个体计为 0；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对每个观测个体的社区层独立接触伙伴数取均值，得到逐步平均社区接触度序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "community_contact_degree"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民在社区环境中的接触伙伴数，因此是微观变量。"
+      },
+      "contact_layers": [
+        "c"
+      ],
+      "python_code": "import pandas as pd\n\ndef compute_indicator(data, config):\n    agents = data['agent_states'][['run_id', 'step', 'agent_id']].copy()\n    contacts = data['contacts'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n\n    agents = agents[agents['agent_id'].notna()].copy()\n    agents = agents.drop_duplicates(subset=['run_id', 'step', 'agent_id']).reset_index(drop=True)\n\n    result = agents.copy()\n    result['community_contact_degree'] = 0.0\n\n    edges = contacts[contacts['layer'] == 'c'].copy()\n    edges = edges[edges['agent_id'].notna() & edges['partner_id'].notna()].copy()\n\n    if not edges.empty and not agents.empty:\n        edges = edges.merge(agents, on=['run_id', 'step', 'agent_id'], how='inner')\n        agents_partner = agents.rename(columns={'agent_id': 'partner_id'})\n        edges = edges.merge(agents_partner, on=['run_id', 'step', 'partner_id'], how='inner')\n        if not edges.empty:\n            left = edges['agent_id']\n            right = edges['partner_id']\n            edges = edges.assign(\n                pair_a=left.where(left <= right, right),\n                pair_b=left.where(left > right, right)\n            )\n            edges = edges[edges['pair_a'] != edges['pair_b']].copy()\n            edges = edges.drop_duplicates(subset=['run_id', 'step', 'pair_a', 'pair_b'])\n\n            if not edges.empty:\n                neighbors_a = edges[['run_id', 'step', 'pair_a', 'pair_b']].rename(\n                    columns={'pair_a': 'agent_id', 'pair_b': 'neighbor_id'}\n                )\n                neighbors_b = edges[['run_id', 'step', 'pair_b', 'pair_a']].rename(\n                    columns={'pair_b': 'agent_id', 'pair_a': 'neighbor_id'}\n                )\n                neighbors = pd.concat([neighbors_a, neighbors_b], ignore_index=True)\n                neighbors = neighbors.drop_duplicates(\n                    subset=['run_id', 'step', 'agent_id', 'neighbor_id']\n                )\n                counts = neighbors.groupby(\n                    ['run_id', 'step', 'agent_id'], dropna=False\n                ).size().reset_index(name='degree_count')\n                result = result.merge(counts, on=['run_id', 'step', 'agent_id'], how='left')\n                result['community_contact_degree'] = result['degree_count'].fillna(0.0)\n                result = result.drop(columns=['degree_count'])\n\n    result = result.sort_values(['run_id', 'step', 'agent_id']).reset_index(drop=True)\n    return result[['step', 'agent_id', 'community_contact_degree']].copy()",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_infectious_contact_exposure",
+      "name": "个体潜在感染性接触暴露数",
+      "scale": "micro",
+      "phenomenon_id": "P5",
+      "description": "每个居民在当前步通过任意接触层接触到的活动性感染者数量，反映未被识别感染者的潜在暴露机会。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合；I_t={j∈A_t: infectious_j,t=true}。令 E_t 为 contacts 同 run/step 中 layer∈{h,s,w,c} 的无向对去重且两端在 A_t。对 i∈A_t，x_i,t=|{j∈I_t:(i,j)∈E_t,j≠i}|；无接触或接触者均非 infectious 时计 0。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "infectious_contact_exposure"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无感染性接触者时计为 0；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对每个观测个体的潜在感染性接触伙伴数取均值，得到逐步平均暴露数序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "infectious_contact_exposure"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民接触到的感染性伙伴数，因此是微观变量。"
+      },
+      "contact_layers": [
+        "h",
+        "s",
+        "w",
+        "c"
+      ],
+      "python_code": "import pandas as pd\nimport numpy as np\n\ndef compute_indicator(data, config):\n    agents = data['agent_states'][['run_id', 'step', 'agent_id', 'infectious']].copy()\n    contacts = data['contacts'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n\n    agents = agents.dropna(subset=['run_id', 'step', 'agent_id']).copy()\n    if agents.empty:\n        out = pd.DataFrame(columns=['step', 'agent_id', 'value'])\n        out['step'] = out['step'].astype('int64')\n        out['agent_id'] = out['agent_id'].astype('int64')\n        out['value'] = out['value'].astype('float64')\n        return out\n\n    agents['run_id'] = agents['run_id'].astype('str')\n    agents['step'] = agents['step'].astype('int64')\n    agents['agent_id'] = agents['agent_id'].astype('int64')\n    agents['infectious'] = agents['infectious'].fillna(False).astype('bool')\n\n    agent_status = agents.groupby(\n        ['run_id', 'step', 'agent_id'], as_index=False\n    )['infectious'].any()\n    agent_status['infectious'] = agent_status['infectious'].fillna(False).astype('bool')\n\n    result = agent_status[['run_id', 'step', 'agent_id']].copy()\n    result['value'] = 0.0\n\n    contacts = contacts.dropna(\n        subset=['run_id', 'step', 'agent_id', 'partner_id', 'layer']\n    ).copy()\n    contacts = contacts[contacts['layer'].isin(['h', 's', 'w', 'c'])].copy()\n    contacts = contacts[contacts['agent_id'] != contacts['partner_id']].copy()\n\n    if not contacts.empty:\n        contacts['run_id'] = contacts['run_id'].astype('str')\n        contacts['step'] = contacts['step'].astype('int64')\n        contacts['agent_id'] = contacts['agent_id'].astype('int64')\n        contacts['partner_id'] = contacts['partner_id'].astype('int64')\n\n        edges = contacts[['run_id', 'step', 'agent_id', 'partner_id']].copy()\n        a = edges['agent_id'].to_numpy()\n        b = edges['partner_id'].to_numpy()\n        edges['u'] = np.where(a <= b, a, b)\n        edges['v'] = np.where(a <= b, b, a)\n        edges = edges[['run_id', 'step', 'u', 'v']].drop_duplicates(\n            subset=['run_id', 'step', 'u', 'v']\n        )\n\n        agent_keys = result[['run_id', 'step', 'agent_id']].drop_duplicates()\n        edges = edges.merge(\n            agent_keys.rename(columns={'agent_id': 'u'}),\n            on=['run_id', 'step', 'u'],\n            how='inner'\n        )\n        edges = edges.merge(\n            agent_keys.rename(columns={'agent_id': 'v'}),\n            on=['run_id', 'step', 'v'],\n            how='inner'\n        )\n\n        inf = agent_status.loc[\n            agent_status['infectious'], ['run_id', 'step', 'agent_id']\n        ].copy()\n        inf = inf.rename(columns={'agent_id': 'infectious_id'})\n\n        if not edges.empty and not inf.empty:\n            exp_v = edges.merge(\n                inf.rename(columns={'infectious_id': 'v'}),\n                on=['run_id', 'step', 'v'],\n                how='inner'\n            )\n            exp_v = exp_v[['run_id', 'step', 'u', 'v']].rename(\n                columns={'u': 'agent_id', 'v': 'infectious_id'}\n            )\n\n            exp_u = edges.merge(\n                inf.rename(columns={'infectious_id': 'u'}),\n                on=['run_id', 'step', 'u'],\n                how='inner'\n            )\n            exp_u = exp_u[['run_id', 'step', 'v', 'u']].rename(\n                columns={'v': 'agent_id', 'u': 'infectious_id'}\n            )\n\n            exposures = pd.concat([exp_v, exp_u], ignore_index=True)\n            if not exposures.empty:\n                counts = exposures.groupby(\n                    ['run_id', 'step', 'agent_id'], as_index=False\n                )['infectious_id'].nunique()\n                counts = counts.rename(columns={'infectious_id': 'exposure_count'})\n                result = result.merge(\n                    counts, on=['run_id', 'step', 'agent_id'], how='left'\n                )\n                result['value'] = result['exposure_count'].fillna(0.0).astype('float64')\n                result = result.drop(columns=['exposure_count'])\n\n    result = result.sort_values(['run_id', 'step', 'agent_id']).reset_index(drop=True)\n    result['value'] = result['value'].astype('float64')\n    return result[['step', 'agent_id', 'value']]\n",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_new_infection_indicator",
+      "name": "个体新感染指示",
+      "scale": "micro",
+      "phenomenon_id": "P1",
+      "description": "每个居民在当前步是否发生有来源的新感染事件，用于连接个体感染事件与城市疫情波动。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合。令 B_t={agent_id: events 中 run_id 相同、step 相同、partner_id 非空}。对 i∈A_t，y_i,t=1 若 i∈B_t，否则 0；同一步同一 agent 多条事件仍取 1。partner_id 为空的种子/非来源感染不计入 B_t。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "events": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "new_infection_indicator"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无事件时个体取 0；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对观测个体的新感染指示取均值，得到每个 run 的逐步人均有来源新感染比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "new_infection_indicator"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民是否经历感染事件，因此是微观变量；聚合后的人均感染比例不是固定系统计数本身。"
+      },
+      "contact_layers": [],
+      "python_code": "import pandas as pd\n\ndef compute_indicator(data, config):\n    states = data['agent_states'][['run_id', 'step', 'agent_id']].copy()\n    states = states.loc[states['run_id'].notna() & states['step'].notna() & states['agent_id'].notna()].copy()\n    states = states[['run_id', 'step', 'agent_id']].drop_duplicates().copy()\n\n    events = data['events'][['run_id', 'step', 'agent_id', 'partner_id']].copy()\n    events = events.loc[events['run_id'].notna() & events['step'].notna() & events['agent_id'].notna() & events['partner_id'].notna()].copy()\n    events = events[['run_id', 'step', 'agent_id']].drop_duplicates().copy()\n    events['value'] = 1.0\n\n    result = states.merge(events, on=['run_id', 'step', 'agent_id'], how='left')\n    result['value'] = result['value'].fillna(0.0).astype(float)\n    result = result[['agent_id', 'step', 'value']].copy()\n    return result",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_diagnosed_indicator",
+      "name": "个体已诊断状态",
+      "scale": "micro",
+      "phenomenon_id": "P10",
+      "description": "每个居民在当前快照中是否已诊断，用于刻画识别覆盖和监测缺口在个体层面的分布。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step、agent_id 非空的 agent_states 行，value_i,t=1 若 diagnosed=true，否则 0。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "diagnosed"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "diagnosed_indicator"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "每个观测个体均有 0/1 值；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对个体已诊断指示取均值，得到逐步已诊断人口比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "diagnosed_indicator"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的诊断状态，因此是微观变量。"
+      },
+      "contact_layers": [],
+      "python_code": "import pandas as pd\n\ndef compute_indicator(data, config):\n    states = data[\"agent_states\"][[\"run_id\", \"step\", \"agent_id\", \"diagnosed\"]].copy()\n    states = states.dropna(subset=[\"run_id\", \"step\", \"agent_id\"])\n    states[\"diagnosed_indicator\"] = states[\"diagnosed\"].fillna(False).eq(True).astype(\"int64\")\n    states = states.sort_values([\"run_id\", \"step\", \"agent_id\"])\n    out = states[[\"step\", \"agent_id\", \"diagnosed_indicator\"]].copy()\n    out[\"step\"] = out[\"step\"].astype(\"int64\")\n    out[\"agent_id\"] = out[\"agent_id\"].astype(\"int64\")\n    out = out.reset_index(drop=True)\n    return out\n",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_quarantined_indicator",
+      "name": "个体隔离状态",
+      "scale": "micro",
+      "phenomenon_id": "P7",
+      "description": "每个居民在当前快照中是否处于隔离状态，用于刻画隔离行为在个体层面的实施。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step、agent_id 非空的 agent_states 行，value_i,t=1 若 quarantined=true，否则 0。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "quarantined"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "quarantined_indicator"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "每个观测个体均有 0/1 值；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对个体隔离指示取均值，得到逐步隔离人口比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "quarantined_indicator"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的隔离状态，因此是微观变量。"
+      },
+      "contact_layers": [],
+      "python_code": "import pandas as pd\n\ndef compute_indicator(data, config):\n    df = data[\"agent_states\"][[\"run_id\", \"step\", \"agent_id\", \"quarantined\"]].copy()\n    df = df.dropna(subset=[\"run_id\", \"step\", \"agent_id\"])\n    df[\"step\"] = df[\"step\"].astype(\"int64\")\n    df[\"agent_id\"] = df[\"agent_id\"].astype(\"int64\")\n    quarantined = df[\"quarantined\"].fillna(False).astype(bool)\n    df[\"value\"] = quarantined.astype(\"int64\")\n    out = df[[\"run_id\", \"step\", \"agent_id\", \"value\"]].copy()\n    return out.reset_index(drop=True)\n",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_cumulative_secondary_infections",
+      "name": "个体累计续发感染数",
+      "scale": "micro",
+      "phenomenon_id": "P9",
+      "description": "每个居民截至当前步作为感染源产生的有来源续发感染事件累计数，用于刻画个体传播贡献的过度离散。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step t，令 A_t 为 agent_states 中 agent_id 非空的个体集合。对 i∈A_t，C_i,t=|{e∈events:e.run_id=run_id,e.partner_id=i,e.step≤t}|。所有 i∈A_t 均定义，C=0 保留。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "events": [
+          "run_id",
+          "step",
+          "partner_id"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "cumulative_secondary_infections"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无续发事件时个体计为 0；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对观测个体的累计续发感染数取均值，得到逐步人均累计续发感染数序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "cumulative_secondary_infections"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的累计传播贡献，因此是微观变量。"
+      },
+      "contact_layers": [],
+      "python_code": "import pandas as pd\n\ndef compute_indicator(data, config):\n    agent_states = data['agent_states'][['run_id', 'step', 'agent_id']].copy()\n    events = data['events'][['run_id', 'step', 'partner_id']].copy()\n\n    agent_states = agent_states[agent_states['run_id'].notna() & agent_states['step'].notna() & agent_states['agent_id'].notna()].copy()\n    events = events[events['run_id'].notna() & events['step'].notna() & events['partner_id'].notna()].copy()\n\n    agent_states['step'] = agent_states['step'].astype('int64')\n    events['step'] = events['step'].astype('int64')\n\n    agent_obs = agent_states[['run_id', 'step', 'agent_id']].drop_duplicates()\n    agent_obs = agent_obs.sort_values(['run_id', 'step', 'agent_id']).reset_index(drop=True)\n\n    output_columns = ['agent_id', 'step', 'value']\n    if agent_obs.empty:\n        return pd.DataFrame(columns=output_columns)\n\n    if events.empty:\n        event_counts = pd.DataFrame(columns=['run_id', 'step', 'partner_id', 'event_count'])\n    else:\n        event_counts = events.groupby(['run_id', 'step', 'partner_id'], as_index=False).size()\n        event_counts = event_counts.rename(columns={'size': 'event_count'})\n        event_counts['event_count'] = event_counts['event_count'].astype('int64')\n        event_counts = event_counts.sort_values(['run_id', 'partner_id', 'step']).reset_index(drop=True)\n\n    result_parts = []\n    for run_value, run_obs in agent_obs.groupby('run_id', sort=False):\n        if event_counts.empty:\n            run_events = event_counts\n        else:\n            run_events = event_counts[event_counts['run_id'] == run_value]\n        for agent_value, agent_rows in run_obs.groupby('agent_id', sort=False):\n            observed_steps = agent_rows['step'].drop_duplicates().sort_values().tolist()\n            if run_events.empty:\n                values = [0 for _ in observed_steps]\n            else:\n                agent_events = run_events[run_events['partner_id'] == agent_value][['step', 'event_count']]\n                agent_events = agent_events.sort_values('step')\n                if agent_events.empty:\n                    values = [0 for _ in observed_steps]\n                else:\n                    event_steps = agent_events['step'].tolist()\n                    event_values = agent_events['event_count'].tolist()\n                    event_index = 0\n                    running_total = 0\n                    values = []\n                    for observed_step in observed_steps:\n                        while event_index < len(event_steps) and event_steps[event_index] <= observed_step:\n                            running_total = running_total + event_values[event_index]\n                            event_index = event_index + 1\n                        values.append(running_total)\n            result_parts.append(pd.DataFrame({\n                'step': observed_steps,\n                'agent_id': [agent_value] * len(observed_steps),\n                'value': values\n            }))\n\n    if len(result_parts) == 0:\n        return pd.DataFrame(columns=output_columns)\n    result = pd.concat(result_parts, ignore_index=True)\n    result = result.sort_values(['step', 'agent_id']).reset_index(drop=True)\n    result = result[output_columns]\n    return result",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_household_size",
+      "name": "家庭样连通分量规模",
+      "scale": "meso",
+      "phenomenon_id": "P3",
+      "description": "在每个采样步，以家庭层 h 的潜在接触边构造无向连通分量，作为当步家庭样群体；分量规模刻画家庭聚集结构。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的集合；E_h,t 为 contacts 中 layer='h' 的行按无向对去重且两端在 A_t 的边集。仅保留由 E_h,t 连通的、至少含一条边的分量 C，不加入孤立未参与者；成员为边的端点并集。对每个 C，value_C=|C|。若 E_h,t 为空则无分量，该 run/step 的组级序列为空。组内标识 group_id='h:'+min(C) 的十进制字符串，仅在该 run/step 内定义，不做跨步匹配。",
+      "observation_unit": "household-like connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "household_size"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "只对当步实际存在的家庭层连通分量计算；无分量时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step，对各家庭层连通分量的成员数取中位数，得到逐步典型家庭样分量规模序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "median",
+          "aggregation_missing": "observed",
+          "features": [
+            "household_size"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "分析对象是当步构造的家庭层连通分量，而不是单个居民，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "h"
+      ],
+      "python_code": "import pandas as pd\nfrom collections import defaultdict, deque\n\ndef compute_indicator(data, config):\n    states = data['agent_states'][['run_id', 'step', 'agent_id']].copy()\n    contacts = data['contacts'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n\n    states = states.dropna(subset=['run_id', 'step', 'agent_id'])\n    contacts = contacts[contacts['layer'] == 'h'].copy()\n    contacts = contacts.dropna(subset=['run_id', 'step', 'agent_id', 'partner_id'])\n\n    participants = defaultdict(set)\n    for row in states.itertuples(index=False, name=None):\n        participants[(row[0], row[1])].add(row[2])\n\n    edges_by_step = defaultdict(set)\n    for row in contacts.itertuples(index=False, name=None):\n        key = (row[0], row[1])\n        if key not in participants:\n            continue\n        a = row[2]\n        b = row[3]\n        if (a not in participants[key]) or (b not in participants[key]):\n            continue\n        if a <= b:\n            edge = (a, b)\n        else:\n            edge = (b, a)\n        edges_by_step[key].add(edge)\n\n    rows = []\n    for key in edges_by_step:\n        edge_set = edges_by_step[key]\n        if len(edge_set) == 0:\n            continue\n        adjacency = defaultdict(set)\n        for edge in edge_set:\n            a = edge[0]\n            b = edge[1]\n            adjacency[a].add(b)\n            adjacency[b].add(a)\n        visited = set()\n        for start in adjacency:\n            if start in visited:\n                continue\n            queue = deque([start])\n            visited.add(start)\n            component = set()\n            while len(queue) > 0:\n                node = queue.popleft()\n                component.add(node)\n                for neighbor in adjacency[node]:\n                    if neighbor not in visited:\n                        visited.add(neighbor)\n                        queue.append(neighbor)\n            smallest = min(component)\n            group_id = 'h:' + pd.Series([smallest]).astype('int64').astype('str').iloc[0]\n            rows.append({'run_id': key[0], 'step': key[1], 'group_id': group_id, 'household_size': len(component)})\n\n    if len(rows) == 0:\n        return pd.DataFrame(columns=['step', 'group_id', 'household_size'])\n\n    result = pd.DataFrame(rows)\n    result['step'] = result['step'].astype('int64')\n    result['household_size'] = result['household_size'].astype('int64')\n    result = result.sort_values(['run_id', 'step', 'group_id']).reset_index(drop=True)\n    result = result[['step', 'group_id', 'household_size']]\n    return result\n",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_household_infectious_fraction",
+      "name": "家庭样连通分量活动性感染比例",
+      "scale": "meso",
+      "phenomenon_id": "P3",
+      "description": "在每个采样步，对每个家庭层连通分量计算当前感染性成员占比，刻画家庭内持续传播与聚集性感染。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "按 meso_household_size 的规则在每个 run_id、step 构造家庭层无向连通分量 C；对每个 C，value_C=count(i∈C: infectious_i,t=true)/|C|，其中 |C|>0。若该 run/step 无分量则无组级值。",
+      "observation_unit": "household-like connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "active_infectious_fraction"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无分量的 run/step 分析值为缺失；分量内无人感染时该分量值为 0 并参与均值。",
+        "analysis_definition": "按 run_id 和 step，对家庭层连通分量的活动性感染比例取均值，得到逐步家庭样分量平均感染比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "active_infectious_fraction"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是家庭层连通分量内的感染比例，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "h"
+      ],
+      "python_code": "import pandas as pd\n\ndef compute_indicator(data, config):\n    states = data['agent_states'][['run_id', 'step', 'agent_id', 'infectious']].copy()\n    contacts = data['contacts'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n\n    states = states.dropna(subset=['run_id', 'step', 'agent_id'])\n    states['agent_id'] = states['agent_id'].astype('int64')\n    states['infectious'] = states['infectious'].fillna(False).astype('bool')\n    states = states.drop_duplicates(subset=['run_id', 'step', 'agent_id'])\n\n    contacts = contacts[contacts['layer'].eq('h').fillna(False)].copy()\n    contacts = contacts.dropna(subset=['run_id', 'agent_id', 'partner_id'])\n    contacts['agent_id'] = contacts['agent_id'].astype('int64')\n    contacts['partner_id'] = contacts['partner_id'].astype('int64')\n    contacts = contacts.drop_duplicates(subset=['run_id', 'agent_id', 'partner_id'])\n\n    out_rows = []\n    if states.empty:\n        return pd.DataFrame(columns=['step', 'group_id', 'active_infectious_fraction'])\n\n    for (run_id, step), state_group in states.groupby(['run_id', 'step'], sort=False):\n        infectious_by_agent = {}\n        adjacency = {}\n        for row in state_group.itertuples(index=False, name=None):\n            agent = row[2]\n            infectious_by_agent[agent] = row[3]\n            adjacency[agent] = []\n\n        run_contacts = contacts[contacts['run_id'].eq(run_id)]\n        for row in run_contacts.itertuples(index=False, name=None):\n            a = row[2]\n            b = row[3]\n            if a in adjacency and b in adjacency and a != b:\n                adjacency[a].append(b)\n                adjacency[b].append(a)\n\n        seen = {}\n        for start in adjacency.keys():\n            if start in seen:\n                continue\n            stack = [start]\n            seen[start] = True\n            component = []\n            component_size = 0\n            while stack:\n                node = stack.pop()\n                component.append(node)\n                component_size = component_size + 1\n                for neighbor in adjacency[node]:\n                    if neighbor not in seen:\n                        seen[neighbor] = True\n                        stack.append(neighbor)\n            if component_size > 0:\n                infectious_count = 0\n                for node in component:\n                    if infectious_by_agent[node]:\n                        infectious_count = infectious_count + 1\n                value = infectious_count / component_size\n                component_min = component[0]\n                for node in component:\n                    if node < component_min:\n                        component_min = node\n                group_id = f'{run_id}|{component_min}'\n                out_rows.append({'step': step, 'group_id': group_id, 'active_infectious_fraction': value})\n\n    return pd.DataFrame(out_rows, columns=['step', 'group_id', 'active_infectious_fraction'])",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_household_new_infection_count",
+      "name": "家庭样连通分量新增感染数",
+      "scale": "meso",
+      "phenomenon_id": "P3",
+      "description": "在每个采样步，对每个家庭层连通分量统计该步发生在分量内部的家庭层有来源感染事件数，刻画家庭内续发感染。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "按 meso_household_size 的规则在每个 run_id、step 构造家庭层无向连通分量 C。对每个 C，value_C=|{e∈events:e.run_id=run_id,e.step=step,e.partner_id 非空,e.layer='h',e.agent_id∈C,e.partner_id∈C}|。无相关事件时计 0。",
+      "observation_unit": "household-like connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ],
+        "events": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "new_infection_count"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无分量的 run/step 分析值为缺失；分量内无相关事件时计 0 并参与均值。",
+        "analysis_definition": "按 run_id 和 step，对家庭层连通分量的分量内家庭层新增感染数取均值，得到逐步家庭样分量平均新增感染数序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "new_infection_count"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是家庭层连通分量内部的事件计数，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "h"
+      ],
+      "python_code": "import pandas as pd\n\ndef compute_indicator(data, config):\n    agent_states = data['agent_states'][['run_id', 'step', 'agent_id']].copy()\n    contacts = data['contacts'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n    events = data['events'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n\n    agent_states = agent_states.dropna(subset=['run_id', 'step', 'agent_id'])\n    contacts = contacts.dropna(subset=['run_id', 'step', 'agent_id', 'partner_id'])\n    events = events.dropna(subset=['run_id', 'step', 'agent_id', 'partner_id'])\n\n    contacts_h = contacts[contacts['layer'].eq('h')].copy()\n    events_h = events[events['layer'].eq('h')].copy()\n\n    nodes_by_key = {}\n    for row in agent_states[['run_id', 'step', 'agent_id']].itertuples(index=False):\n        key = (row[0], row[1])\n        if key not in nodes_by_key:\n            nodes_by_key[key] = set()\n        nodes_by_key[key].add(row[2])\n\n    for row in contacts_h[['run_id', 'step', 'agent_id', 'partner_id']].itertuples(index=False):\n        key = (row[0], row[1])\n        if key not in nodes_by_key:\n            nodes_by_key[key] = set()\n        nodes_by_key[key].add(row[2])\n        nodes_by_key[key].add(row[3])\n\n    edges_by_key = {}\n    for row in contacts_h[['run_id', 'step', 'agent_id', 'partner_id']].itertuples(index=False):\n        key = (row[0], row[1])\n        if key not in edges_by_key:\n            edges_by_key[key] = []\n        edges_by_key[key].append((row[2], row[3]))\n\n    events_by_key = {}\n    for row in events_h[['run_id', 'step', 'agent_id', 'partner_id']].itertuples(index=False):\n        key = (row[0], row[1])\n        if key not in events_by_key:\n            events_by_key[key] = []\n        events_by_key[key].append((row[2], row[3]))\n\n    def find(parent, x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    def union(parent, rank, a, b):\n        ra = find(parent, a)\n        rb = find(parent, b)\n        if ra == rb:\n            return\n        if rank[ra] < rank[rb]:\n            ra, rb = rb, ra\n        parent[rb] = ra\n        if rank[ra] == rank[rb]:\n            rank[ra] += 1\n\n    signature_to_gid = {}\n    next_gid = 0\n    rows = []\n    keys = list(nodes_by_key.keys())\n    keys.sort(key=lambda k: (str(k[0]), k[1]))\n\n    for key in keys:\n        run_id, step = key\n        nodes = nodes_by_key.get(key)\n        if nodes is None or len(nodes) == 0:\n            continue\n\n        parent = {}\n        rank = {}\n        for node in nodes:\n            parent[node] = node\n            rank[node] = 0\n\n        for a, b in edges_by_key.get(key, []):\n            if a not in parent:\n                parent[a] = a\n                rank[a] = 0\n            if b not in parent:\n                parent[b] = b\n                rank[b] = 0\n            union(parent, rank, a, b)\n\n        root_to_members = {}\n        for node in nodes:\n            root = find(parent, node)\n            if root not in root_to_members:\n                root_to_members[root] = []\n            root_to_members[root].append(node)\n\n        components = []\n        for members in root_to_members.values():\n            members_sorted = sorted(members)\n            components.append(members_sorted)\n        components.sort(key=lambda members: members[0])\n\n        node_to_comp = {}\n        component_gids = []\n        component_counts = [0] * len(components)\n        for idx, members in enumerate(components):\n            signature = (run_id, tuple(members))\n            gid = signature_to_gid.get(signature)\n            if gid is None:\n                gid = next_gid\n                signature_to_gid[signature] = gid\n                next_gid += 1\n            component_gids.append(gid)\n            for node in members:\n                node_to_comp[node] = idx\n\n        for a, b in events_by_key.get(key, []):\n            ia = node_to_comp.get(a)\n            ib = node_to_comp.get(b)\n            if ia is not None and ib is not None and ia == ib:\n                component_counts[ia] += 1\n\n        for idx, gid in enumerate(component_gids):\n            rows.append((step, gid, component_counts[idx]))\n\n    result = pd.DataFrame(rows, columns=['step', 'group_id', 'value'])\n    if result.empty:\n        return pd.DataFrame(columns=['step', 'group_id', 'value'])\n    result['step'] = result['step'].astype('int64')\n    result['group_id'] = result['group_id'].astype('int64')\n    result['value'] = result['value'].astype('int64')\n    return result",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_school_infectious_fraction",
+      "name": "学校样连通分量活动性感染比例",
+      "scale": "meso",
+      "phenomenon_id": "P2",
+      "description": "在每个采样步，以学校层 s 的潜在接触边构造连通分量，并计算分量内活动性感染比例，刻画学校环境中的局部聚集。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "对每个 run_id、step，构造 contacts 中 layer='s' 的无向对去重边集且两端在 agent_states 的 A_t 中；仅保留至少一条边的连通分量 C。对每个 C，value_C=count(i∈C: infectious_i,t=true)/|C|。无 s 分量时无组级值。",
+      "observation_unit": "school-like connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "active_infectious_fraction"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无学校层分量的 run/step 分析值为缺失；分量内无感染时计 0 并参与均值。",
+        "analysis_definition": "按 run_id 和 step，对学校层连通分量的活动性感染比例取均值，得到逐步学校样分量平均感染比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "active_infectious_fraction"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是学校层连通分量内的感染比例，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "s"
+      ],
+      "python_code": "import pandas as pd\nfrom collections import defaultdict\n\ndef compute_indicator(data, config):\n    states = data['agent_states'][['run_id', 'step', 'agent_id', 'infectious']].copy()\n    contacts = data['contacts'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n\n    states = states.dropna(subset=['run_id', 'step', 'agent_id']).copy()\n    contacts = contacts.dropna(subset=['run_id', 'step', 'agent_id', 'partner_id', 'layer']).copy()\n    contacts = contacts[contacts['layer'] == 's'].copy()\n    contacts = contacts[['run_id', 'step', 'agent_id', 'partner_id']].copy()\n\n    states['infectious'] = states['infectious'].fillna(False).eq(True)\n    states = states.drop_duplicates(subset=['run_id', 'step', 'agent_id']).copy()\n\n    agents_by_rs = defaultdict(dict)\n    infectious_by_rs_agent = {}\n    for rec in states.itertuples(index=False, name=None):\n        rid, stp, aid, inf = rec\n        agents_by_rs[(rid, stp)][aid] = True\n        infectious_by_rs_agent[(rid, stp, aid)] = inf\n\n    edges_by_rs = defaultdict(dict)\n    for rec in contacts.itertuples(index=False, name=None):\n        rid, stp, aid, pid = rec\n        key = (rid, stp)\n        if key not in agents_by_rs:\n            continue\n        present = agents_by_rs[key]\n        if aid not in present:\n            continue\n        if pid not in present:\n            continue\n        if aid <= pid:\n            edge = (aid, pid)\n        else:\n            edge = (pid, aid)\n        edges_by_rs[key][edge] = True\n\n    out_rows = []\n    group_counter = 0\n    for key in edges_by_rs.keys():\n        rid, stp = key\n        edges = edges_by_rs[key]\n        if len(edges) == 0:\n            continue\n\n        parent = {}\n        def find(x):\n            while parent[x] != x:\n                parent[x] = parent[parent[x]]\n                x = parent[x]\n            return x\n        def union(a, b):\n            ra = find(a)\n            rb = find(b)\n            if ra != rb:\n                parent[rb] = ra\n\n        for edge in edges.keys():\n            a, b = edge\n            if a not in parent:\n                parent[a] = a\n            if b not in parent:\n                parent[b] = b\n            union(a, b)\n\n        comps = defaultdict(list)\n        for node in parent.keys():\n            comps[find(node)].append(node)\n\n        comp_list = []\n        for root in comps.keys():\n            nodes = comps[root]\n            nodes.sort()\n            comp_list.append((nodes[0], nodes))\n        comp_list.sort()\n\n        for item in comp_list:\n            comp = item[1]\n            total = len(comp)\n            if total == 0:\n                continue\n            infected = 0\n            for node in comp:\n                if infectious_by_rs_agent.get((rid, stp, node), False):\n                    infected += 1\n            out_rows.append({'step': stp, 'group_id': group_counter, 'active_infectious_fraction': infected / total})\n            group_counter += 1\n\n    columns = ['step', 'group_id', 'active_infectious_fraction']\n    if len(out_rows) == 0:\n        return pd.DataFrame(columns=columns)\n    return pd.DataFrame(out_rows, columns=columns)",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_workplace_infectious_fraction",
+      "name": "工作场所样连通分量活动性感染比例",
+      "scale": "meso",
+      "phenomenon_id": "P2",
+      "description": "在每个采样步，以工作层 w 的潜在接触边构造连通分量，并计算分量内活动性感染比例，刻画工作场所中的局部聚集。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "对每个 run_id、step，构造 contacts 中 layer='w' 的无向对去重边集且两端在 agent_states 的 A_t 中；仅保留至少一条边的连通分量 C。对每个 C，value_C=count(i∈C: infectious_i,t=true)/|C|。无 w 分量时无组级值。",
+      "observation_unit": "workplace-like connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "active_infectious_fraction"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无工作层分量的 run/step 分析值为缺失；分量内无感染时计 0 并参与均值。",
+        "analysis_definition": "按 run_id 和 step，对工作层连通分量的活动性感染比例取均值，得到逐步工作场所样分量平均感染比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "active_infectious_fraction"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是工作层连通分量内的感染比例，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "w"
+      ],
+      "python_code": "import pandas as pd\nfrom collections import defaultdict\n\ndef compute_indicator(data, config):\n    agent_states = data['agent_states'][['run_id', 'step', 'agent_id', 'infectious']].copy()\n    contacts = data['contacts'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n\n    agent_states = agent_states.dropna(subset=['run_id', 'step', 'agent_id']).copy()\n    contacts = contacts.dropna(subset=['run_id', 'step', 'agent_id', 'partner_id', 'layer']).copy()\n    agent_states['infectious'] = agent_states['infectious'].fillna(False).astype(bool)\n    contacts = contacts[contacts['layer'].eq('w')].copy()\n    contacts = contacts[contacts['agent_id'].ne(contacts['partner_id'])].copy()\n\n    if not contacts.empty:\n        contacts['u'] = contacts[['agent_id', 'partner_id']].min(axis=1)\n        contacts['v'] = contacts[['agent_id', 'partner_id']].max(axis=1)\n    else:\n        contacts['u'] = contacts['agent_id']\n        contacts['v'] = contacts['partner_id']\n    edges = contacts[['run_id', 'step', 'u', 'v']].drop_duplicates().copy()\n\n    agent_keys = agent_states[['run_id', 'step', 'agent_id']].drop_duplicates().copy()\n    edges = edges.merge(\n        agent_keys.rename(columns={'agent_id': 'u'}),\n        on=['run_id', 'step', 'u'],\n        how='inner'\n    )\n    edges = edges.merge(\n        agent_keys.rename(columns={'agent_id': 'v'}),\n        on=['run_id', 'step', 'v'],\n        how='inner'\n    )\n    edges = edges[['run_id', 'step', 'u', 'v']].drop_duplicates().copy()\n\n    agent_inf = agent_states[['run_id', 'step', 'agent_id', 'infectious']].drop_duplicates(\n        subset=['run_id', 'step', 'agent_id'], keep='first'\n    ).copy()\n\n    rows = []\n    group_counter = 0\n    if not edges.empty:\n        run_steps = edges[['run_id', 'step']].drop_duplicates().sort_values(['run_id', 'step']).copy()\n        for run_id, step in run_steps[['run_id', 'step']].itertuples(index=False, name=None):\n            edge_subset = edges[(edges['run_id'] == run_id) & (edges['step'] == step)]\n            inf_rows = agent_inf[(agent_inf['run_id'] == run_id) & (agent_inf['step'] == step)]\n            inf_map = {}\n            for a_id, a_inf in inf_rows[['agent_id', 'infectious']].itertuples(index=False, name=None):\n                inf_map[a_id] = bool(a_inf)\n\n            adjacency = defaultdict(set)\n            for u, v in edge_subset[['u', 'v']].itertuples(index=False, name=None):\n                adjacency[u].add(v)\n                adjacency[v].add(u)\n\n            visited = set()\n            for start in sorted(adjacency.keys()):\n                if start in visited:\n                    continue\n                stack = [start]\n                visited.add(start)\n                component = []\n                while stack:\n                    node = stack.pop()\n                    component.append(node)\n                    for neighbor in adjacency[node]:\n                        if neighbor not in visited:\n                            visited.add(neighbor)\n                            stack.append(neighbor)\n                if len(component) == 0:\n                    continue\n                infected_count = 0\n                for node in component:\n                    if inf_map.get(node, False):\n                        infected_count += 1\n                value = float(infected_count) / float(len(component))\n                rows.append((step, group_counter, value))\n                group_counter += 1\n\n    if len(rows) == 0:\n        return pd.DataFrame(columns=['step', 'group_id', 'active_infectious_fraction'])\n    out = pd.DataFrame(rows, columns=['step', 'group_id', 'active_infectious_fraction'])\n    return out[['step', 'group_id', 'active_infectious_fraction']].copy()",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_community_infectious_fraction",
+      "name": "社区样连通分量活动性感染比例",
+      "scale": "meso",
+      "phenomenon_id": "P2",
+      "description": "在每个采样步，以社区层 c 的潜在接触边构造连通分量，并计算分量内活动性感染比例，刻画社区活动中的局部聚集。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "对每个 run_id、step，构造 contacts 中 layer='c' 的无向对去重边集且两端在 agent_states 的 A_t 中；仅保留至少一条边的连通分量 C。对每个 C，value_C=count(i∈C: infectious_i,t=true)/|C|。无 c 分量时无组级值。",
+      "observation_unit": "community-like connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "active_infectious_fraction"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无社区层分量的 run/step 分析值为缺失；分量内无感染时计 0 并参与均值。",
+        "analysis_definition": "按 run_id 和 step，对社区层连通分量的活动性感染比例取均值，得到逐步社区样分量平均感染比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "active_infectious_fraction"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是社区层连通分量内的感染比例，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "c"
+      ],
+      "python_code": "import pandas as pd\nfrom collections import defaultdict, deque\n\n\ndef compute_indicator(data, config):\n    states = data['agent_states'][['run_id', 'step', 'agent_id', 'infectious']].copy()\n    contacts = data['contacts'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n\n    states = states.dropna(subset=['run_id', 'step', 'agent_id']).copy()\n    states['infectious'] = states['infectious'].fillna(False).astype(bool)\n    states['agent_id'] = states['agent_id'].astype('int64')\n    states['step'] = states['step'].astype('int64')\n    states = states.drop_duplicates(subset=['run_id', 'step', 'agent_id'], keep='first').copy()\n\n    contacts = contacts[contacts['layer'].eq('c')].copy()\n    contacts = contacts.dropna(subset=['run_id', 'step', 'agent_id', 'partner_id']).copy()\n    contacts['agent_id'] = contacts['agent_id'].astype('int64')\n    contacts['partner_id'] = contacts['partner_id'].astype('int64')\n    contacts['step'] = contacts['step'].astype('int64')\n\n    state_lookup = {}\n    for (rid, stp), g in states.groupby(['run_id', 'step'], sort=False):\n        state_lookup[(rid, stp)] = dict(zip(g['agent_id'].to_list(), g['infectious'].to_list()))\n\n    edges_by_key = {}\n    for (rid, stp), g in contacts.groupby(['run_id', 'step'], sort=False):\n        key = (rid, stp)\n        agent_inf = state_lookup.get(key)\n        if agent_inf is None:\n            continue\n        edge_dict = {}\n        for a, b in zip(g['agent_id'].to_list(), g['partner_id'].to_list()):\n            if (a in agent_inf) and (b in agent_inf):\n                if a <= b:\n                    edge_dict[(a, b)] = True\n                else:\n                    edge_dict[(b, a)] = True\n        if edge_dict:\n            edges_by_key[key] = edge_dict\n\n    rows = []\n    for (rid, stp), edge_dict in edges_by_key.items():\n        adjacency = defaultdict(dict)\n        vertices = {}\n        for a, b in edge_dict.keys():\n            vertices[a] = True\n            vertices[b] = True\n            adjacency[a][b] = True\n            adjacency[b][a] = True\n\n        agent_inf = state_lookup[(rid, stp)]\n        visited = {}\n        component_index = 0\n        for start in vertices.keys():\n            if start in visited:\n                continue\n            queue = deque()\n            queue.append(start)\n            visited[start] = True\n            component = []\n            while queue:\n                x = queue.popleft()\n                component.append(x)\n                for y in adjacency[x].keys():\n                    if y not in visited:\n                        visited[y] = True\n                        queue.append(y)\n            component_index += 1\n            numerator = 0\n            for agent in component:\n                if bool(agent_inf[agent]):\n                    numerator += 1\n            denominator = len(component)\n            if denominator > 0:\n                fraction = float(numerator) / float(denominator)\n                group_id = str(rid) + '|' + str(stp) + '|' + str(component_index)\n                rows.append((stp, group_id, fraction))\n\n    out = pd.DataFrame(rows, columns=['step', 'group_id', 'active_infectious_fraction'])\n    if out.empty:\n        return out\n    out = out.sort_values(['step', 'group_id']).reset_index(drop=True)\n    return out",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_layer_infection_episode_count",
+      "name": "层-窗口感染事件计数",
+      "scale": "meso",
+      "phenomenon_id": "P2",
+      "description": "对每个接触层和窗口终点，构造近期该社会活动环境中的有来源感染事件集合，计数刻画层-窗口集体感染事件规模。分析对象是层-窗口事件集合，属于中间集体过程层。",
+      "mathematical_definition": "常数 W=7，配置键 layer_episode_window_steps，默认 7。对每个 run_id、窗口终点 step=t、层 L∈{h,s,w,c}，有效窗口为 [max(0,t-W+1),t]；定义 E_{L,t}={e∈events:e.run_id=run_id,e.partner_id 非空,e.layer=L,max(0,t-W+1)≤e.step≤t}。value_{L,t}=|E_{L,t}|；无事件时为 0。窗口不跨 run_id。",
+      "observation_unit": "contact-layer infection episode",
+      "time_coordinate": "step",
+      "required_data": {
+        "events": [
+          "run_id",
+          "step",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "layer"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 7,
+        "output_features": [
+          "infection_count"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 4,
+        "missing_policy": "四层 h,s,w,c 在每一步均定义；无事件层计 0；不同 run 分开。",
+        "analysis_definition": "按 run_id 和窗口终点 step，为四个固定层 h,s,w,c 各产生一个窗口感染事件计数；不跨层聚合，分析序列保留四维层向量。",
+        "mapping": {
+          "kind": "entity_vector",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "infection_count"
+          ],
+          "entity_ids": [
+            "h",
+            "s",
+            "w",
+            "c"
+          ],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "分析对象是接触层与时间窗口形成的集体感染事件集合，不是单个居民，因此是中间集体过程层变量。"
+      },
+      "contact_layers": [
+        "h",
+        "s",
+        "w",
+        "c"
+      ],
+      "python_code": "import numpy as np\nimport pandas as pd\n\ndef compute_indicator(data, config):\n    W = int(config.get('layer_episode_window_steps', 7))\n    layers = ['h', 's', 'w', 'c']\n\n    ev = data['events'][['run_id', 'step', 'partner_id', 'layer']].copy()\n    ev['step'] = pd.to_numeric(ev['step'], errors='coerce')\n    ev = ev[ev['run_id'].notna() & ev['step'].notna()].copy()\n    if ev.empty:\n        return pd.DataFrame(columns=['run_id', 'step', 'layer', 'value'])\n    ev['step'] = ev['step'].astype(np.int64)\n    ev = ev[ev['step'] >= 0].copy()\n    if ev.empty:\n        return pd.DataFrame(columns=['run_id', 'step', 'layer', 'value'])\n\n    valid = ev[ev['partner_id'].notna() & ev['layer'].isin(layers)].copy()\n    run_ids = ev['run_id'].drop_duplicates().tolist()\n    frames = []\n    for rid in run_ids:\n        run_all = ev[ev['run_id'] == rid]\n        max_step = int(run_all['step'].max())\n        if max_step < 0:\n            continue\n        steps_out = np.arange(0, max_step + 1, dtype=np.int64)\n        run_valid = valid[valid['run_id'] == rid]\n        for L in layers:\n            counts = run_valid[run_valid['layer'] == L].groupby('step').size()\n            counts = counts.reindex(steps_out, fill_value=0).astype(np.int64)\n            cum = counts.cumsum()\n            shifted = cum.shift(W).fillna(0).astype(np.int64)\n            windowed = cum - shifted\n            vals = windowed.to_numpy().astype(np.int64)\n            frames.append(pd.DataFrame({'run_id': rid, 'step': steps_out, 'layer': L, 'value': vals}))\n    if len(frames) == 0:\n        return pd.DataFrame(columns=['run_id', 'step', 'layer', 'value'])\n    out = pd.concat(frames, ignore_index=True)\n    layer_order = {'h': 0, 's': 1, 'w': 2, 'c': 3}\n    out['_layer_order'] = [layer_order[x] for x in out['layer'].tolist()]\n    out = out.sort_values(['run_id', 'step', '_layer_order']).drop(columns=['_layer_order']).reset_index(drop=True)\n    return out[['run_id', 'step', 'layer', 'value']]",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_all_layer_component_infectious_fraction",
+      "name": "跨场所连通分量活动性感染比例",
+      "scale": "meso",
+      "phenomenon_id": "P8",
+      "description": "在每个采样步，用全部接触层构造跨场所无向连通分量，作为当步接触社区；分量内活动性感染比例刻画跨场所局部负担。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的集合；E_all,t 为 contacts 中 layer∈{h,s,w,c} 的行按无向对去重、同一无向对跨层只保留一次、且两端在 A_t 的边集。仅保留至少一条边的连通分量 C，不加入孤立未参与者。对每个 C，value_C=count(i∈C: infectious_i,t=true)/|C|。若 E_all,t 为空则无组级值。组内标识 group_id='all:'+min(C)，仅在该 run/step 内定义，不跨步匹配。",
+      "observation_unit": "cross-setting connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "active_infectious_fraction"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无跨场所分量的 run/step 分析值为缺失；分量内无感染时计 0 并参与均值。",
+        "analysis_definition": "按 run_id 和 step，对跨场所连通分量的活动性感染比例取均值，得到逐步跨场所接触社区平均感染比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "active_infectious_fraction"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "分析对象是由多个接触层连接形成的中间接触社区分量，不是单个居民，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "h",
+        "s",
+        "w",
+        "c"
+      ],
+      "python_code": "import pandas as pd\n\ndef compute_indicator(data, config):\n    state = data['agent_states'][['run_id', 'step', 'agent_id', 'infectious']].copy()\n    contacts = data['contacts'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n\n    state = state[state['run_id'].notna() & state['step'].notna() & state['agent_id'].notna()].copy()\n    contacts = contacts[contacts['run_id'].notna() & contacts['step'].notna()].copy()\n    contacts = contacts[contacts['layer'].isin(['h', 's', 'w', 'c'])].copy()\n    contacts = contacts[contacts['agent_id'].notna() & contacts['partner_id'].notna()].copy()\n\n    active_by_step = {}\n    infectious_by_step = {}\n    for row in state.itertuples(index=False, name=None):\n        run_id = row[0]\n        step = row[1]\n        agent = row[2]\n        inf = row[3]\n        key = (run_id, step)\n        if key not in active_by_step:\n            active_by_step[key] = set()\n        active_by_step[key].add(agent)\n        if key not in infectious_by_step:\n            infectious_by_step[key] = {}\n        if pd.notna(inf) and inf:\n            infectious_by_step[key][agent] = True\n        else:\n            if agent not in infectious_by_step[key]:\n                infectious_by_step[key][agent] = False\n\n    records = []\n    if len(contacts) > 0:\n        grouped = contacts.groupby(['run_id', 'step'], sort=False)\n        for key, group in grouped:\n            run_id = key[0]\n            step = key[1]\n            active = active_by_step.get((run_id, step), set())\n            if len(active) == 0:\n                continue\n            edges = set()\n            for row in group.itertuples(index=False, name=None):\n                a = row[2]\n                b = row[3]\n                if a not in active or b not in active:\n                    continue\n                if a <= b:\n                    edges.add((a, b))\n                else:\n                    edges.add((b, a))\n            if len(edges) == 0:\n                continue\n            adj = {}\n            for a, b in edges:\n                if a not in adj:\n                    adj[a] = set()\n                if b not in adj:\n                    adj[b] = set()\n                adj[a].add(b)\n                adj[b].add(a)\n            visited = set()\n            inf_map = infectious_by_step.get((run_id, step), {})\n            for start in adj:\n                if start in visited:\n                    continue\n                comp = []\n                stack = [start]\n                visited.add(start)\n                while len(stack) > 0:\n                    node = stack.pop()\n                    comp.append(node)\n                    for neighbor in adj[node]:\n                        if neighbor not in visited:\n                            visited.add(neighbor)\n                            stack.append(neighbor)\n                size = len(comp)\n                infected = 0\n                for node in comp:\n                    if inf_map.get(node, False):\n                        infected += 1\n                value = infected / size\n                group_id = 'all:' + str(min(comp))\n                records.append({'run_id': run_id, 'step': step, 'group_id': group_id, 'value': value})\n\n    if len(records) == 0:\n        return pd.DataFrame(columns=['step', 'group_id', 'value'])\n    out = pd.DataFrame(records)\n    out = out.sort_values(['run_id', 'step', 'group_id']).reset_index(drop=True)\n    out = out[['step', 'group_id', 'value']].copy()\n    return out\n",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_cumulative_infection_fraction",
+      "name": "累计感染比例",
+      "scale": "macro",
+      "phenomenon_id": "P1",
+      "description": "全市居民中曾经感染的比例，反映城市疫情累计规模。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合。对 i∈A_t，ever_infected_i,t=1 若 exposed、infectious、symptomatic、severe、critical、recovered、dead 任一为 true，否则 0。value_t=sum_{i∈A_t} ever_infected_i,t/|A_t|；若 |A_t|=0 则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "exposed",
+          "infectious",
+          "symptomatic",
+          "severe",
+          "critical",
+          "recovered",
+          "dead"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "cumulative_infection_fraction"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无人口快照时该 run/step 的分析值为缺失；不填补、不插值。",
+        "analysis_definition": "对每个 run_id 和 step 直接取得按全市居民计算的累计感染比例，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "cumulative_infection_fraction"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市人口累计感染占比，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "python_code": "import numpy as np\nimport pandas as pd\n\ndef compute_indicator(data, config):\n    df = data['agent_states'][['run_id', 'step', 'agent_id', 'exposed', 'infectious', 'symptomatic', 'severe', 'critical', 'recovered', 'dead']].copy()\n    df['ever_infected'] = (\n        df['exposed'].fillna(False).astype(bool)\n        | df['infectious'].fillna(False).astype(bool)\n        | df['symptomatic'].fillna(False).astype(bool)\n        | df['severe'].fillna(False).astype(bool)\n        | df['critical'].fillna(False).astype(bool)\n        | df['recovered'].fillna(False).astype(bool)\n        | df['dead'].fillna(False).astype(bool)\n    ).astype(int)\n    agents = df[df['agent_id'].notna()].copy()\n    if agents.empty:\n        per_agent = pd.DataFrame(columns=['run_id', 'step', 'agent_id', 'ever_infected'])\n    else:\n        per_agent = (\n            agents.groupby(['run_id', 'step', 'agent_id'], dropna=False)['ever_infected']\n            .max()\n            .reset_index()\n        )\n    if per_agent.empty:\n        counts = pd.DataFrame(columns=['run_id', 'step', 'total_infected', 'population'])\n    else:\n        total_infected = (\n            per_agent.groupby(['run_id', 'step'], dropna=False)['ever_infected']\n            .sum()\n            .reset_index()\n            .rename(columns={'ever_infected': 'total_infected'})\n        )\n        population = (\n            per_agent.groupby(['run_id', 'step'], dropna=False)\n            .size()\n            .to_frame('population')\n            .reset_index()\n        )\n        counts = total_infected.merge(population, on=['run_id', 'step'], how='outer')\n    all_groups = df[['run_id', 'step']].drop_duplicates()\n    result = all_groups.merge(counts, on=['run_id', 'step'], how='left')\n    result['population'] = result['population'].fillna(0)\n    result['total_infected'] = result['total_infected'].fillna(0)\n    result['cumulative_infection_fraction'] = np.nan\n    mask = result['population'] > 0\n    result.loc[mask, 'cumulative_infection_fraction'] = (\n        result.loc[mask, 'total_infected'] / result.loc[mask, 'population']\n    )\n    result = result.sort_values(['run_id', 'step']).reset_index(drop=True)\n    out = result[['step', 'cumulative_infection_fraction']].copy()\n    return out",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_new_infection_growth_rate",
+      "name": "有来源新增感染增长率",
+      "scale": "macro",
+      "phenomenon_id": "P1",
+      "description": "全市有来源新增感染数在 7 步回看窗口上的平均每步相对变化，用于表征疫情上升、平台或下降阶段。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "常数 W=7，配置键 growth_lookback_steps，默认 7。对每个 run_id、step t，令 N_t=count(e∈events:e.run_id=run_id,e.step=t,e.partner_id 非空)。若 t<W 或 N_{t-W}=0，则 value_t 缺失；否则 value_t=(N_t-N_{t-W})/(W*N_{t-W})。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "events": [
+          "run_id",
+          "step",
+          "partner_id"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 7,
+        "output_features": [
+          "per_step_growth_rate"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "回看窗口不足或分母为零时保留为缺失；不将早期缺失补零。",
+        "analysis_definition": "对每个 run_id 和 step 直接取得按公式计算的平均每步增长率，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "per_step_growth_rate"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市新增感染事件的时间变化，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "python_code": "import numpy as np\nimport pandas as pd\n\ndef compute_indicator(data, config):\n    events = data[\"events\"][[\"run_id\", \"step\", \"partner_id\"]].copy()\n    W = int(config.get(\"growth_lookback_steps\", 7))\n    events[\"step\"] = pd.to_numeric(events[\"step\"], errors=\"coerce\")\n    events = events.dropna(subset=[\"run_id\", \"step\"]).copy()\n    events[\"step\"] = events[\"step\"].astype(\"int64\")\n    sourced = events.loc[events[\"partner_id\"].notna(), [\"run_id\", \"step\"]].copy()\n    counts = sourced.groupby([\"run_id\", \"step\"], sort=True).size().reset_index(name=\"n_t\")\n    run_bounds = events.groupby(\"run_id\", sort=True).agg(step_min=(\"step\", \"min\"), step_max=(\"step\", \"max\")).reset_index()\n    pieces = []\n    for idx in range(len(run_bounds)):\n        run_id_value = run_bounds[\"run_id\"].iloc[idx]\n        min_step = int(run_bounds[\"step_min\"].iloc[idx])\n        max_step = int(run_bounds[\"step_max\"].iloc[idx])\n        step_values = np.arange(min_step, max_step + 1, dtype=np.int64)\n        grid = pd.DataFrame({\"step\": step_values})\n        run_counts = counts.loc[counts[\"run_id\"] == run_id_value, [\"step\", \"n_t\"]].copy()\n        grid = grid.merge(run_counts, on=\"step\", how=\"left\")\n        grid[\"n_t\"] = grid[\"n_t\"].fillna(0).astype(\"int64\")\n        values = np.full(len(grid), np.nan, dtype=float)\n        for i in range(len(grid)):\n            t = int(grid[\"step\"].iloc[i])\n            if t < W:\n                continue\n            previous_step = t - W\n            if previous_step < min_step:\n                continue\n            previous = int(grid[\"n_t\"].iloc[i - W])\n            if previous == 0:\n                continue\n            values[i] = (float(grid[\"n_t\"].iloc[i]) - float(previous)) / (float(W) * float(previous))\n        grid[\"value\"] = values\n        pieces.append(grid[[\"step\", \"value\"]].copy())\n    if len(pieces) > 0:\n        result = pd.concat(pieces, ignore_index=True)\n    else:\n        result = pd.DataFrame({\"step\": pd.Series(dtype=\"int64\"), \"value\": pd.Series(dtype=\"float64\")})\n    result = result[[\"step\", \"value\"]].copy()\n    result[\"step\"] = result[\"step\"].astype(\"int64\")\n    result[\"value\"] = pd.to_numeric(result[\"value\"], errors=\"coerce\")\n    return result\n",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_symptomatic_share",
+      "name": "有症状占感染性人群比例",
+      "scale": "macro",
+      "phenomenon_id": "P4",
+      "description": "全市当前有症状人数占当前感染性人数的比例，反映疾病过程构成。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，取 model_states 的系统行（agent_id 为空）。若 infectious>0，value=symptomatic/infectious；否则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "model_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious",
+          "symptomatic"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "symptomatic_share"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "infectious=0 或无系统行时该 run/step 的分析值为缺失；不补零。",
+        "analysis_definition": "对每个 run_id 和 step 直接取得有症状人数与感染性人数的比值，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "symptomatic_share"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市疾病状态构成，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "python_code": "import numpy as np\nimport pandas as pd\n\ndef compute_indicator(data, config):\n    states = data[\"model_states\"][[\"run_id\", \"step\", \"agent_id\", \"infectious\", \"symptomatic\"]].copy()\n    states[\"step\"] = pd.to_numeric(states[\"step\"], errors=\"coerce\")\n    states[\"infectious\"] = pd.to_numeric(states[\"infectious\"], errors=\"coerce\")\n    states[\"symptomatic\"] = pd.to_numeric(states[\"symptomatic\"], errors=\"coerce\")\n\n    keys = states[[\"run_id\", \"step\"]].drop_duplicates()\n    system = states[states[\"agent_id\"].isna()][[\"run_id\", \"step\", \"infectious\", \"symptomatic\"]].copy()\n\n    out = keys.merge(system, on=[\"run_id\", \"step\"], how=\"left\")\n    out[\"symptomatic_share\"] = np.nan\n\n    valid = out[\"infectious\"].gt(0) & out[\"infectious\"].notna() & out[\"symptomatic\"].notna()\n    out.loc[valid, \"symptomatic_share\"] = (\n        out.loc[valid, \"symptomatic\"].astype(float) /\n        out.loc[valid, \"infectious\"].astype(float)\n    )\n\n    out = out.sort_values([\"run_id\", \"step\"]).reset_index(drop=True)\n    out = out[[\"step\", \"symptomatic_share\"]].copy()\n    out[\"symptomatic_share\"] = pd.to_numeric(out[\"symptomatic_share\"], errors=\"coerce\")\n    return out",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_severe_critical_share",
+      "name": "重症/危重症占感染性人群比例",
+      "scale": "macro",
+      "phenomenon_id": "P4",
+      "description": "全市当前重症与危重症人数占当前感染性人数的比例，反映疾病严重程度负担。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，取 model_states 的系统行。若 infectious>0，value=(severe+critical)/infectious；否则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "model_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious",
+          "severe",
+          "critical"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "severe_critical_share"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "infectious=0 或无系统行时该 run/step 的分析值为缺失；不补零。",
+        "analysis_definition": "对每个 run_id 和 step 直接取得重症与危重症合计占感染性人数的比例，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "severe_critical_share"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市重症负担构成，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "python_code": "import numpy as np\nimport pandas as pd\n\ndef compute_indicator(data, config):\n    states = data['model_states'][['run_id', 'step', 'agent_id', 'infectious', 'severe', 'critical']].copy()\n    grid = states[['run_id', 'step']].drop_duplicates().copy()\n    system = states.loc[states['agent_id'].isna()].copy()\n    system = system.drop_duplicates(subset=['run_id', 'step'], keep='first').copy()\n    system['infectious_num'] = pd.to_numeric(system['infectious'], errors='coerce').astype('float64')\n    system['severe_num'] = pd.to_numeric(system['severe'], errors='coerce').astype('float64')\n    system['critical_num'] = pd.to_numeric(system['critical'], errors='coerce').astype('float64')\n    system['value'] = np.nan\n    valid = system['infectious_num'] > 0\n    system.loc[valid, 'value'] = (system.loc[valid, 'severe_num'] + system.loc[valid, 'critical_num']) / system.loc[valid, 'infectious_num']\n    values = system[['run_id', 'step', 'value']].copy()\n    merged = grid.merge(values, on=['run_id', 'step'], how='left', sort=False)\n    result = merged[['step', 'value']].copy()\n    result['severe_critical_share'] = result['value']\n    return result[['step', 'value', 'severe_critical_share']]\n",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_diagnosed_share_of_infectious",
+      "name": "感染性人群中已诊断比例",
+      "scale": "macro",
+      "phenomenon_id": "P10",
+      "description": "全市当前感染性居民中已被诊断的比例，反映识别覆盖和监测缺口。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合；D_t={i∈A_t:infectious_i,t=true}。若 |D_t|>0，value=count(i∈D_t:diagnosed_i,t=true)/|D_t|；否则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious",
+          "diagnosed"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "diagnosed_share_of_infectious"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "当前无感染性个体时该 run/step 的分析值为缺失；不补零、不插值。",
+        "analysis_definition": "对每个 run_id 和 step 直接取得感染性人群中已诊断比例，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "diagnosed_share_of_infectious"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市感染性人群的诊断覆盖，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "python_code": "import numpy as np\nimport pandas as pd\n\ndef compute_indicator(data, config):\n    df = data[\"agent_states\"][[\"run_id\", \"step\", \"agent_id\", \"infectious\", \"diagnosed\"]].copy()\n    df = df[df[\"step\"].notna()].copy()\n    df[\"_eligible\"] = df[\"agent_id\"].notna().astype(\"int64\")\n    df[\"_infectious_true\"] = df[\"infectious\"].eq(True).fillna(False).astype(\"int64\") * df[\"_eligible\"]\n    df[\"_diagnosed_true\"] = df[\"diagnosed\"].eq(True).fillna(False).astype(\"int64\")\n    df[\"_infectious_diagnosed\"] = df[\"_infectious_true\"] * df[\"_diagnosed_true\"]\n    counts = df.groupby([\"run_id\", \"step\"], dropna=False, sort=True)[[\"_infectious_true\", \"_infectious_diagnosed\"]].sum().reset_index()\n    counts = counts.rename(columns={\"_infectious_true\": \"_infectious_count\", \"_infectious_diagnosed\": \"_diagnosed_infectious_count\"})\n    denom = counts[\"_infectious_count\"].to_numpy(dtype=\"float64\")\n    num = counts[\"_diagnosed_infectious_count\"].to_numpy(dtype=\"float64\")\n    values = np.full(denom.shape, np.nan, dtype=\"float64\")\n    mask = denom > 0\n    values[mask] = num[mask] / denom[mask]\n    counts[\"diagnosed_share_of_infectious\"] = values\n    result = counts[[\"step\", \"diagnosed_share_of_infectious\"]].copy()\n    result = result.reset_index(drop=True)\n    return result",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_median_detection_delay",
+      "name": "诊断延迟中位数",
+      "scale": "macro",
+      "phenomenon_id": "P5",
+      "description": "已诊断居民从感染性开始到诊断的时间延迟中位数，反映未及时识别感染者的持续传播窗口。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合。纳入 i∈A_t 若 diagnosed_i,t=true、date_infectious 与 date_diagnosed 均非空、且 date_diagnosed≥date_infectious。delay_i=date_diagnosed-date_infectious（原生天数单位）。value_t=median({delay_i})；若无合格个体则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "diagnosed",
+          "date_infectious",
+          "date_diagnosed"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "median_detection_delay_days"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无合格诊断个体时该 run/step 的分析值为缺失；负延迟不纳入。",
+        "analysis_definition": "对每个 run_id 和 step，对当前已诊断且时间字段合格的个体计算诊断减感染性开始天数，取中位数，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "median_detection_delay_days"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市已诊断人群的延迟分布汇总，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "python_code": "import numpy as np\nimport pandas as pd\n\ndef compute_indicator(data, config):\n    states = data['agent_states'][['run_id', 'step', 'agent_id', 'diagnosed', 'date_infectious', 'date_diagnosed']].copy()\n    states['step'] = pd.to_numeric(states['step'], errors='coerce')\n    states['agent_id'] = pd.to_numeric(states['agent_id'], errors='coerce')\n    states['date_infectious'] = pd.to_numeric(states['date_infectious'], errors='coerce')\n    states['date_diagnosed'] = pd.to_numeric(states['date_diagnosed'], errors='coerce')\n    states['diagnosed'] = states['diagnosed'].fillna(False).astype(bool)\n    base = states[['run_id', 'step']].drop_duplicates().copy()\n    eligible = states[states['agent_id'].notna() & states['diagnosed'] & states['date_infectious'].notna() & states['date_diagnosed'].notna() & (states['date_diagnosed'] >= states['date_infectious'])].copy()\n    eligible = eligible.drop_duplicates(subset=['run_id', 'step', 'agent_id'])\n    eligible['delay'] = eligible['date_diagnosed'] - eligible['date_infectious']\n    if eligible.shape[0] > 0:\n        grouped = eligible.groupby(['run_id', 'step'], as_index=False)['delay'].median()\n        grouped = grouped.rename(columns={'delay': 'median_detection_delay_days'})\n        result = base.merge(grouped, on=['run_id', 'step'], how='left')\n    else:\n        result = base.copy()\n        result['median_detection_delay_days'] = np.nan\n    result = result.sort_values(['step', 'run_id']).reset_index(drop=True)\n    result = result[['step', 'median_detection_delay_days']]\n    return result",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_quarantine_coverage",
+      "name": "隔离人口覆盖率",
+      "scale": "macro",
+      "phenomenon_id": "P7",
+      "description": "全市当前被标记隔离的人数占总人口比例，反映隔离措施的总体实施强度。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，取 model_states 的系统行。若 population>0，value=quarantined/population；否则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "model_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "population",
+          "quarantined"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "quarantine_coverage"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "population=0 或无系统行时该 run/step 的分析值为缺失；不补零。",
+        "analysis_definition": "对每个 run_id 和 step 直接取得隔离人数占总人口比例，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "quarantine_coverage"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市人口的隔离覆盖，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "python_code": "import pandas as pd\n\n\ndef compute_indicator(data, config):\n    model_states = data['model_states'][['run_id', 'step', 'agent_id', 'population', 'quarantined']].copy()\n    base = model_states[['run_id', 'step']].drop_duplicates().copy()\n    system_rows = model_states[model_states['agent_id'].isna()][['run_id', 'step', 'population', 'quarantined']].copy()\n    system_rows = system_rows.drop_duplicates(subset=['run_id', 'step'], keep='first')\n    out = base.merge(system_rows, on=['run_id', 'step'], how='left')\n    population = out['population'].astype(float)\n    quarantined = out['quarantined'].astype(float)\n    out['quarantine_coverage'] = quarantined / population.where(population > 0)\n    out = out[['run_id', 'step', 'quarantine_coverage']].copy()\n    out = out.sort_values(['run_id', 'step'])\n    return out[['run_id', 'step', 'quarantine_coverage']]",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_quarantine_contact_degree_ratio",
+      "name": "隔离者与非隔离者接触度比",
+      "scale": "macro",
+      "phenomenon_id": "P7",
+      "description": "全市被隔离者平均接触层度数与非隔离者平均接触层度数之比，反映行为改变和隔离对接触机会的系统性差异。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的集合。对每个 L∈{h,s,w,c}，E_L,t 为 contacts 中 layer=L 的无向对去重且两端在 A_t。个体度数 d_i,t=sum_{L∈{h,s,w,c}} |{j:(i,j)∈E_L,t,j≠i}|，同一伙伴出现在多个层分别计入对应层。令 Q_t={i∈A_t:quarantined_i,t=true}，U_t=A_t\\Q_t。若 Q_t、U_t 均非空且 mean_{i∈U_t}d_i,t>0，value=mean_{i∈Q_t}d_i,t/mean_{i∈U_t}d_i,t；否则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "quarantined"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "quarantined_to_unquarantined_contact_ratio"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "任一比较组为空或非隔离组平均度数为 0 时该 run/step 的分析值为缺失；无接触边计 0。",
+        "analysis_definition": "对每个 run_id 和 step，计算隔离组平均接触层度数除以非隔离组平均接触层度数，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "quarantined_to_unquarantined_contact_ratio"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市隔离组与非隔离组的接触机会对比，因此是宏观系统变量。"
+      },
+      "contact_layers": [
+        "h",
+        "s",
+        "w",
+        "c"
+      ],
+      "python_code": "import numpy as np\nimport pandas as pd\n\ndef compute_indicator(data, config):\n    agent_states = data['agent_states'][['run_id', 'step', 'agent_id', 'quarantined']].copy()\n    contacts = data['contacts'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n\n    time_keys = agent_states[['run_id', 'step']].drop_duplicates().sort_values(['run_id', 'step']).reset_index(drop=True)\n\n    agents = agent_states[agent_states['agent_id'].notna()].copy()\n    agents['quarantined'] = agents['quarantined'].fillna(False).astype(bool)\n    agents = agents.groupby(['run_id', 'step', 'agent_id'], as_index=False)['quarantined'].max()\n    agents['quarantined'] = agents['quarantined'].astype(bool)\n\n    edges = contacts[contacts['layer'].isin(['h', 's', 'w', 'c'])].copy()\n    edges = edges[edges['agent_id'].notna() & edges['partner_id'].notna()].copy()\n    edges = edges[edges['agent_id'] != edges['partner_id']].copy()\n\n    edges['lo'] = edges['agent_id'].where(edges['agent_id'] <= edges['partner_id'], edges['partner_id'])\n    edges['hi'] = edges['partner_id'].where(edges['agent_id'] <= edges['partner_id'], edges['agent_id'])\n    edges = edges.drop_duplicates(subset=['run_id', 'step', 'layer', 'lo', 'hi'])\n\n    active_keys = agents[['run_id', 'step', 'agent_id']].drop_duplicates()\n    edges = edges.merge(active_keys.rename(columns={'agent_id': 'lo'}), on=['run_id', 'step', 'lo'], how='inner')\n    edges = edges.merge(active_keys.rename(columns={'agent_id': 'hi'}), on=['run_id', 'step', 'hi'], how='inner')\n\n    left_counts = edges.groupby(['run_id', 'step', 'lo', 'layer']).size().reset_index(name='degree_layer')\n    left_counts = left_counts.rename(columns={'lo': 'agent_id'})\n    right_counts = edges.groupby(['run_id', 'step', 'hi', 'layer']).size().reset_index(name='degree_layer')\n    right_counts = right_counts.rename(columns={'hi': 'agent_id'})\n\n    layer_degrees = pd.concat([left_counts, right_counts], ignore_index=True)\n    degree = layer_degrees.groupby(['run_id', 'step', 'agent_id'], as_index=False)['degree_layer'].sum()\n    degree = degree.rename(columns={'degree_layer': 'degree'})\n\n    agents_degree = agents.merge(degree, on=['run_id', 'step', 'agent_id'], how='left')\n    agents_degree['degree'] = agents_degree['degree'].fillna(0.0)\n\n    q_stats = agents_degree[agents_degree['quarantined']].groupby(['run_id', 'step'], as_index=False)['degree'].mean()\n    q_stats = q_stats.rename(columns={'degree': 'mean_q'})\n    u_stats = agents_degree[~agents_degree['quarantined']].groupby(['run_id', 'step'], as_index=False)['degree'].mean()\n    u_stats = u_stats.rename(columns={'degree': 'mean_u'})\n\n    stats = time_keys.merge(q_stats, on=['run_id', 'step'], how='left')\n    stats = stats.merge(u_stats, on=['run_id', 'step'], how='left')\n\n    stats['value'] = (stats['mean_q'] / stats['mean_u']).where(\n        (stats['mean_u'] > 0) & stats['mean_q'].notna() & stats['mean_u'].notna(),\n        np.nan,\n    )\n\n    stats = stats.sort_values(['run_id', 'step']).reset_index(drop=True)\n    out = stats[['step', 'value']].copy()\n    out = out.rename(columns={'value': 'quarantined_to_unquarantined_contact_ratio'})\n    return out",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_age_infection_dispersion",
+      "name": "年龄组感染率离散度",
+      "scale": "macro",
+      "phenomenon_id": "P4",
+      "description": "全市不同年龄组累计感染率的变异系数，反映感染负担在年龄人群间的不均衡。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "年龄分组由配置键 age_band_edges 给出，默认 [0,18,65]，形成 [0,18)、[18,65)、[65,∞)。对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空且 age 非空的个体；ever_infected_i,t 为 exposed、infectious、symptomatic、severe、critical、recovered、dead 任一为 true。对每组 b，N_b=count(i∈A_t:age_i∈b)，I_b=count(i∈A_t:age_i∈b 且 ever_infected_i,t=1)，r_b=I_b/N_b 当 N_b>0。令 B' 为 N_b>0 的组数。若 B'<2 或 mean_r=sum_b r_b/B'=0，则缺失；否则 SD=sqrt(sum_b (r_b-mean_r)^2/B')，value=SD/mean_r。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "age",
+          "exposed",
+          "infectious",
+          "symptomatic",
+          "severe",
+          "critical",
+          "recovered",
+          "dead"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "age_infection_rate_cv"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "年龄缺失者不进入任何年龄组；非空年龄组少于两个或平均感染率为 0 时该 run/step 的分析值为缺失。",
+        "analysis_definition": "对每个 run_id 和 step，按固定年龄组计算累计感染率，再在非空年龄组上计算总体标准差与均值之比，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "age_infection_rate_cv"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市年龄组之间的感染负担离散程度，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "python_code": "import numpy as np\nimport pandas as pd\nimport math\n\n\ndef compute_indicator(data, config):\n    df = data['agent_states'][['run_id', 'step', 'agent_id', 'age', 'exposed', 'infectious', 'symptomatic', 'severe', 'critical', 'recovered', 'dead']].copy()\n\n    edges = config.get('age_band_edges', [0, 18, 65])\n    if edges is None:\n        edges = [0, 18, 65]\n    edges = [float(e) for e in edges]\n    n_edges = len(edges)\n\n    if df.empty:\n        return pd.DataFrame({'step': pd.Series(dtype='int64'), 'value': pd.Series(dtype='float64')})\n\n    all_groups = df[['run_id', 'step']].drop_duplicates().copy()\n\n    valid = df['agent_id'].notna() & df['age'].notna()\n    v = df.loc[valid, ['run_id', 'step', 'age', 'exposed', 'infectious', 'symptomatic', 'severe', 'critical', 'recovered', 'dead']].copy()\n\n    if not v.empty:\n        ever = (\n            v['exposed'].fillna(False).astype(bool) |\n            v['infectious'].fillna(False).astype(bool) |\n            v['symptomatic'].fillna(False).astype(bool) |\n            v['severe'].fillna(False).astype(bool) |\n            v['critical'].fillna(False).astype(bool) |\n            v['recovered'].fillna(False).astype(bool) |\n            v['dead'].fillna(False).astype(bool)\n        )\n        v['ever_infected'] = ever.astype(int)\n    else:\n        v['ever_infected'] = pd.Series(dtype='int64')\n\n    def _band(age_value):\n        if n_edges == 0:\n            return -1\n        if age_value < edges[0]:\n            return -1\n        if n_edges == 1:\n            return 0\n        for j in range(n_edges - 1):\n            if edges[j] <= age_value < edges[j + 1]:\n                return j\n        if age_value >= edges[-1]:\n            return n_edges - 1\n        return -1\n\n    if not v.empty:\n        v['age_band'] = [_band(a) for a in v['age'].to_numpy()]\n        v = v[v['age_band'] >= 0].copy()\n\n    value_map = {}\n    if not v.empty:\n        for group_key, g in v.groupby(['run_id', 'step'], sort=False):\n            band_counts = {}\n            band_infected = {}\n            for band_value, infected_value in g[['age_band', 'ever_infected']].itertuples(index=False, name=None):\n                band_counts[band_value] = band_counts.get(band_value, 0) + 1\n                band_infected[band_value] = band_infected.get(band_value, 0) + int(infected_value)\n            rates = []\n            for band_value, count_value in band_counts.items():\n                if count_value > 0:\n                    rates.append(float(band_infected[band_value]) / float(count_value))\n            b_count = len(rates)\n            if b_count >= 2:\n                mean_r = sum(rates) / float(b_count)\n                if mean_r != 0.0:\n                    variance = sum((r - mean_r) ** 2 for r in rates) / float(b_count)\n                    value_map[group_key] = math.sqrt(variance) / mean_r\n                else:\n                    value_map[group_key] = np.nan\n            else:\n                value_map[group_key] = np.nan\n\n    steps = []\n    values = []\n    for run_id_value, step_value in all_groups[['run_id', 'step']].itertuples(index=False, name=None):\n        steps.append(step_value)\n        values.append(value_map.get((run_id_value, step_value), np.nan))\n\n    result = pd.DataFrame({'step': steps, 'value': values})\n    return result",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_secondary_infection_dispersion",
+      "name": "续发感染离散指数",
+      "scale": "macro",
+      "phenomenon_id": "P9",
+      "description": "在成熟感染源队列中，个体续发感染数的方差与均值之比，用于刻画传播过度离散和潜在超级传播。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "常数 W=14，配置键 secondary_window_steps，默认 14。对每个 run_id、step t、每个 agent i，定义 τ_i=min{e.step:e∈events,e.run_id=run_id,e.agent_id=i,e.partner_id 非空}；无此事件的 i 不进入感染源队列。成熟源集合 M_t={i:τ_i≤t-W}。对 i∈M_t，c_i(t)=count(e∈events:e.run_id=run_id,e.partner_id=i,τ_i<e.step≤τ_i+W)。令 M=|M_t|；若 M<2 或 μ=sum_{i∈M_t}c_i(t)/M=0，则缺失；否则 σ²=sum_{i∈M_t}(c_i(t)-μ)^2/M，value=σ²/μ。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "events": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 14,
+        "output_features": [
+          "secondary_infection_dispersion_index"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "成熟感染源少于两个或平均续发数 0 时该 run/step 的分析值为缺失；无续发事件的成熟源以 0 计入。",
+        "analysis_definition": "对每个 run_id 和 step，在感染后观察窗口已完成的有来源感染源队列中计算续发感染数的方差除以均值，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "secondary_infection_dispersion_index"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市感染源续发数的分布离散程度，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "unavailable",
+      "failure_reason": "03_code_macro_secondary_infection_dispersion failed: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>."
+    },
+    {
+      "node_id": "macro_cross_layer_incidence_entropy",
+      "name": "跨层新增感染熵",
+      "scale": "macro",
+      "phenomenon_id": "P2",
+      "description": "全市当步有来源新增感染事件在家庭、学校、工作场所和社区四层之间的分布熵，刻画感染事件跨社会活动环境的集中或分散。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step t，对 L∈{h,s,w,c}，N_L=count(e∈events:e.run_id=run_id,e.step=t,e.partner_id 非空,e.layer=L)。令 N=sum_L N_L。若 N=0 则缺失；否则 p_L=N_L/N，H=-sum_{L:p_L>0} p_L ln(p_L)，value=H/ln(4)。0≤value≤1，单一层集中时为 0，四层均匀时为 1。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "events": [
+          "run_id",
+          "step",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "layer_incidence_entropy"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "当步无有来源感染事件时该 run/step 的分析值为缺失；不将空分布定义为 0。",
+        "analysis_definition": "对每个 run_id 和 step，计算四层有来源新增感染事件分布的归一化 Shannon 熵，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "layer_incidence_entropy"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市感染事件跨社会活动层的分布，因此是宏观系统变量。"
+      },
+      "contact_layers": [
+        "h",
+        "s",
+        "w",
+        "c"
+      ],
+      "python_code": "import numpy as np\nimport pandas as pd\n\ndef compute_indicator(data, config):\n    events = data['events'][['run_id', 'step', 'partner_id', 'layer']].copy()\n    layers = ['h', 's', 'w', 'c']\n\n    base = events[['run_id', 'step']].dropna(subset=['run_id', 'step']).drop_duplicates().copy()\n    sourced = events.loc[\n        events['partner_id'].notna() & events['layer'].isin(layers),\n        ['run_id', 'step', 'layer']\n    ].dropna(subset=['run_id', 'step']).copy()\n\n    result = base.copy()\n    if sourced.shape[0] > 0:\n        counts = sourced.groupby(['run_id', 'step', 'layer']).size().reset_index(name='event_count')\n        for layer_name in layers:\n            layer_counts = counts.loc[\n                counts['layer'] == layer_name,\n                ['run_id', 'step', 'event_count']\n            ].rename(columns={'event_count': layer_name}).copy()\n            result = result.merge(layer_counts, on=['run_id', 'step'], how='left')\n            result[layer_name] = result[layer_name].fillna(0.0)\n    else:\n        for layer_name in layers:\n            result[layer_name] = 0.0\n\n    total = result[layers].sum(axis=1).astype(float)\n    total_values = total.to_numpy(dtype=float)\n    positive = total_values > 0.0\n\n    entropy = np.zeros(result.shape[0], dtype=float)\n    for layer_name in layers:\n        counts_layer = result[layer_name].to_numpy(dtype=float)\n        proportions = np.zeros(result.shape[0], dtype=float)\n        proportions[positive] = counts_layer[positive] / total_values[positive]\n        keep = proportions > 0.0\n        entropy[keep] -= proportions[keep] * np.log(proportions[keep])\n\n    values = np.full(result.shape[0], np.nan, dtype=float)\n    values[positive] = entropy[positive] / np.log(4.0)\n    result['value'] = values\n\n    result = result.sort_values(['run_id', 'step'], kind='mergesort').reset_index(drop=True)\n    return result[['step', 'value']].copy()",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_community_prevalence_dispersion",
+      "name": "社区分量感染比例离散度",
+      "scale": "macro",
+      "phenomenon_id": "P8",
+      "description": "全市社区层连通分量之间活动性感染比例的变异系数，反映不同社区局部负担和传播异步性。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的集合；E_c,t 为 contacts 中 layer='c' 的无向对去重且两端在 A_t。仅保留至少一条边的连通分量 C。对每个 C，p_C=count(i∈C:infectious_i,t=true)/|C|。令 B 为分量数，若 B<2 或 pbar=sum_C p_C/B=0，则缺失；否则 SD=sqrt(sum_C(p_C-pbar)^2/B)，value=SD/pbar。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "community_prevalence_cv"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "社区层分量少于两个或平均感染比例为 0 时该 run/step 的分析值为缺失；零感染分量参与计算。",
+        "analysis_definition": "对每个 run_id 和 step，在社区层连通分量上计算活动性感染比例的总体标准差与均值之比，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "community_prevalence_cv"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市社区分量之间的感染负担离散程度，因此是宏观系统变量。"
+      },
+      "contact_layers": [
+        "c"
+      ],
+      "python_code": "import pandas as pd\nfrom math import sqrt\n\ndef compute_indicator(data, config):\n    states = data['agent_states'][['run_id', 'step', 'agent_id', 'infectious']].copy()\n    contacts = data['contacts'][['run_id', 'step', 'agent_id', 'partner_id', 'layer']].copy()\n\n    state_keys = states[['run_id', 'step']].drop_duplicates().sort_values(['run_id', 'step']).reset_index(drop=True)\n\n    state_groups = {}\n    for rec in states.itertuples(index=False):\n        key = (rec[0], rec[1])\n        if key not in state_groups:\n            state_groups[key] = [set(), {}]\n        aid = rec[2]\n        if pd.notna(aid):\n            state_groups[key][0].add(aid)\n            inf = rec[3]\n            is_inf = False\n            if pd.notna(inf):\n                is_inf = bool(inf)\n            if aid in state_groups[key][1]:\n                state_groups[key][1][aid] = state_groups[key][1][aid] or is_inf\n            else:\n                state_groups[key][1][aid] = is_inf\n\n    edges_by_key = {}\n    for rec in contacts.itertuples(index=False):\n        if rec[4] != 'c':\n            continue\n        u = rec[2]\n        v = rec[3]\n        if pd.isna(u) or pd.isna(v):\n            continue\n        key = (rec[0], rec[1])\n        if key not in edges_by_key:\n            edges_by_key[key] = set()\n        if u <= v:\n            edges_by_key[key].add((u, v))\n        else:\n            edges_by_key[key].add((v, u))\n\n    result_rows = []\n    for rec in state_keys.itertuples(index=False):\n        key = (rec[0], rec[1])\n        if key in state_groups:\n            agent_set = state_groups[key][0]\n            infection_map = state_groups[key][1]\n        else:\n            agent_set = set()\n            infection_map = {}\n\n        if key in edges_by_key:\n            all_edges = edges_by_key[key]\n        else:\n            all_edges = set()\n\n        edge_set = set()\n        for edge in all_edges:\n            u = edge[0]\n            v = edge[1]\n            if u in agent_set and v in agent_set:\n                edge_set.add(edge)\n\n        if len(edge_set) == 0:\n            result_rows.append((rec[1], float('nan')))\n            continue\n\n        adjacency = {}\n        for edge in edge_set:\n            u = edge[0]\n            v = edge[1]\n            if u not in adjacency:\n                adjacency[u] = []\n            if v not in adjacency:\n                adjacency[v] = []\n            if u != v:\n                adjacency[u].append(v)\n                adjacency[v].append(u)\n\n        component_prevalences = []\n        visited = set()\n        for start in adjacency.keys():\n            if start in visited:\n                continue\n            stack = [start]\n            visited.add(start)\n            component = []\n            while stack:\n                node = stack.pop()\n                component.append(node)\n                for neighbor in adjacency[node]:\n                    if neighbor not in visited:\n                        visited.add(neighbor)\n                        stack.append(neighbor)\n            component_size = len(component)\n            infected_count = 0\n            for node in component:\n                if node in infection_map and infection_map[node]:\n                    infected_count += 1\n            component_prevalences.append(infected_count / component_size)\n\n        component_count = len(component_prevalences)\n        if component_count < 2:\n            value = float('nan')\n        else:\n            total = 0.0\n            for prevalence in component_prevalences:\n                total += prevalence\n            mean_prevalence = total / component_count\n            if mean_prevalence == 0.0:\n                value = float('nan')\n            else:\n                squared_total = 0.0\n                for prevalence in component_prevalences:\n                    diff = prevalence - mean_prevalence\n                    squared_total += diff * diff\n                sd = sqrt(squared_total / component_count)\n                value = sd / mean_prevalence\n        result_rows.append((rec[1], value))\n\n    if len(result_rows) == 0:\n        return pd.DataFrame({'step': pd.Series([], dtype='int64'), 'value': pd.Series([], dtype='float64')})\n\n    result = pd.DataFrame(result_rows, columns=['step', 'value'])\n    return result[['step', 'value']]",
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_known_contact_quarantine_share",
+      "name": "密切接触者隔离比例",
+      "scale": "macro",
+      "phenomenon_id": "P6",
+      "description": "已追踪为密切接触者的人群中实际处于隔离状态的比例，反映追踪和隔离执行差异。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的集合；D_t={i∈A_t:known_contact_i,t=true}。若 |D_t|>0，value=count(i∈D_t:quarantined_i,t=true)/|D_t|；否则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "known_contact",
+          "quarantined"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "known_contact_quarantine_share"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "当步无 known_contact=true 个体时该 run/step 的分析值为缺失；不补零。",
+        "analysis_definition": "对每个 run_id 和 step，计算 known_contact=true 个体中 quarantined=true 的比例，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "known_contact_quarantine_share"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市追踪人群的隔离执行比例，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "python_code": "import numpy as np\nimport pandas as pd\n\n\ndef compute_indicator(data, config):\n    states = data[\"agent_states\"][[\"run_id\", \"step\", \"agent_id\", \"known_contact\", \"quarantined\"]].copy()\n    states = states.dropna(subset=[\"run_id\", \"step\"]).copy()\n\n    if states.shape[0] == 0:\n        return pd.DataFrame({\n            \"step\": pd.Series(dtype=\"int64\"),\n            \"value\": pd.Series(dtype=\"float64\")\n        })\n\n    base = states[[\"run_id\", \"step\"]].drop_duplicates().copy()\n    valid = states[states[\"agent_id\"].notna()].copy()\n\n    if valid.shape[0] > 0:\n        valid[\"_known_contact\"] = valid[\"known_contact\"].fillna(False).astype(bool)\n        valid[\"_known_contact_quarantined\"] = (\n            valid[\"_known_contact\"] & valid[\"quarantined\"].fillna(False).astype(bool)\n        )\n        counts = valid.groupby([\"run_id\", \"step\"], sort=False)[\n            [\"_known_contact\", \"_known_contact_quarantined\"]\n        ].sum().reset_index()\n        out = base.merge(counts, on=[\"run_id\", \"step\"], how=\"left\")\n    else:\n        out = base.copy()\n        out[\"_known_contact\"] = 0\n        out[\"_known_contact_quarantined\"] = 0\n\n    out[\"_known_contact\"] = out[\"_known_contact\"].fillna(0).astype(\"float64\")\n    out[\"_known_contact_quarantined\"] = out[\"_known_contact_quarantined\"].fillna(0).astype(\"float64\")\n\n    denominator = out[\"_known_contact\"]\n    numerator = out[\"_known_contact_quarantined\"]\n    out[\"value\"] = numerator / denominator.where(denominator > 0.0, np.nan)\n\n    result = out[[\"step\", \"value\"]].sort_values(\"step\").reset_index(drop=True)\n    return result",
+      "implementation_status": "available"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "E1",
+      "source": "micro_home_contact_degree",
+      "target": "meso_household_infectious_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "家庭接触度刻画个体在家庭层去重接触伙伴数；家庭内接触越多，易感成员与感染性成员的有效接触机会越大，家庭样分量中活动性感染比例可能上升。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.82
+    },
+    {
+      "edge_id": "E2",
+      "source": "micro_home_contact_degree",
+      "target": "meso_household_new_infection_count",
+      "scale_direction": "upward",
+      "semantic_rationale": "家庭接触度提高家庭层传播强度，使一个家庭样连通分量内部发生更多有来源续发感染事件，因此可能增加分量内家庭层新增感染计数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E3",
+      "source": "micro_school_work_contact_degree",
+      "target": "meso_school_infectious_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "学校/工作接触度反映学校层或工作层固定接触伙伴数；更高接触度增加学校样分量内易感者与感染性者的接触概率，可能抬升学校分量活动性感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.84
+    },
+    {
+      "edge_id": "E4",
+      "source": "micro_school_work_contact_degree",
+      "target": "meso_workplace_infectious_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "同一学校/工作接触机制在工作层环境中也可能提高工作场所样分量内的传播机会，使工作场所活动性感染比例上升。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.84
+    },
+    {
+      "edge_id": "E5",
+      "source": "micro_community_contact_degree",
+      "target": "meso_community_infectious_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "社区接触度刻画社区层较广泛的社会联系；社区接触伙伴越多，感染性者向社区分量内其他成员传播的机会越大，可能提高社区样分量活动性感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.82
+    },
+    {
+      "edge_id": "E6",
+      "source": "micro_relative_susceptibility",
+      "target": "meso_household_infectious_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "相对易感性高意味着同等暴露下更易被感染；家庭分量内易感成员比例较高时，家庭内传播后活动性感染比例可能更高。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E7",
+      "source": "micro_relative_transmissibility",
+      "target": "meso_household_infectious_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "相对传染性高意味着感染性成员每次接触更可能造成续发感染；在家庭分量内这会提高家庭内续发传播，推高活动性感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E8",
+      "source": "micro_relative_transmissibility",
+      "target": "meso_school_infectious_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "高相对传染性的感染者在学校分量内接触固定人群时更易产生续发感染，可能提高学校样分量活动性感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E9",
+      "source": "micro_relative_transmissibility",
+      "target": "meso_workplace_infectious_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "高相对传染性的感染者在工作场所分量内持续接触同事，可能增加工作场所内传播并提高其活动性感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E10",
+      "source": "micro_infectious_contact_exposure",
+      "target": "meso_all_layer_component_infectious_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "潜在感染性接触暴露数计数个体接触到的活动性感染者；暴露越高，跨场所连通分量内发生新感染的概率越大，随后提高分量活动性感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E11",
+      "source": "micro_quarantined_indicator",
+      "target": "meso_school_infectious_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "隔离状态改变居民社会活动，被隔离者减少学校层接触；隔离比例升高可减少学校分量内感染性者与易感者的有效接触，可能降低学校活动性感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E12",
+      "source": "micro_quarantined_indicator",
+      "target": "meso_workplace_infectious_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "隔离减少工作层接触和人员混流，可能降低工作场所样分量内的传播强度与活动性感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E13",
+      "source": "micro_quarantined_indicator",
+      "target": "meso_community_infectious_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "隔离减少社区活动参与，可能降低社区样分量内的传播机会和活动性感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E14",
+      "source": "micro_age",
+      "target": "macro_symptomatic_share",
+      "scale_direction": "upward",
+      "semantic_rationale": "年龄影响症状出现概率；当感染性人群年龄构成偏高风险年龄段时，有症状人数占感染性人数比例可能上升。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E15",
+      "source": "micro_age",
+      "target": "macro_severe_critical_share",
+      "scale_direction": "upward",
+      "semantic_rationale": "年龄与重症/危重症风险相关；感染性人群中高龄成员增多时，重症与危重症占感染性人群比例可能上升。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.86
+    },
+    {
+      "edge_id": "E16",
+      "source": "micro_age",
+      "target": "macro_age_infection_dispersion",
+      "scale_direction": "upward",
+      "semantic_rationale": "不同年龄组的接触模式、易感性和疾病进展差异会使累计感染率在年龄组间分化；年龄构成和年龄相关暴露变化可能提高年龄组感染率离散度。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.84
+    },
+    {
+      "edge_id": "E17",
+      "source": "micro_relative_susceptibility",
+      "target": "macro_cumulative_infection_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "相对易感性提高会增加每次接触后的感染概率，使更多居民最终进入曾感染状态，可能推高累计感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E18",
+      "source": "micro_relative_susceptibility",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "upward",
+      "semantic_rationale": "较高的相对易感性提高有效传播潜力，在易感人群尚多时可能加快有来源新增感染的相对增长。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E19",
+      "source": "micro_relative_transmissibility",
+      "target": "daily_new_infections",
+      "scale_direction": "upward",
+      "semantic_rationale": "相对传染性高的感染者更可能造成续发感染，增加每日有来源感染事件数量。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.82
+    },
+    {
+      "edge_id": "E20",
+      "source": "micro_relative_transmissibility",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "upward",
+      "semantic_rationale": "相对传染性提高会增强传播链增殖速度，可能提高新增感染的短期增长率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E21",
+      "source": "micro_relative_transmissibility",
+      "target": "macro_cumulative_infection_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "相对传染性提高使传播更易持续，更多居民最终被感染，可能提高累计感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E22",
+      "source": "micro_home_contact_degree",
+      "target": "macro_cross_layer_incidence_entropy",
+      "scale_direction": "upward",
+      "semantic_rationale": "家庭接触度高会使传播更集中于家庭层；当日感染事件中家庭层占比上升时，四层分布更集中，跨层新增感染熵可能下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E23",
+      "source": "micro_school_work_contact_degree",
+      "target": "macro_cross_layer_incidence_entropy",
+      "scale_direction": "upward",
+      "semantic_rationale": "学校/工作接触度高会使传播机会更多落在学校或工作层，使新增感染事件分布相对集中于这些层，可能降低跨层新增感染熵。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E24",
+      "source": "micro_community_contact_degree",
+      "target": "macro_cross_layer_incidence_entropy",
+      "scale_direction": "upward",
+      "semantic_rationale": "社区接触度高会增加社区层传播事件占比，使事件分布从家庭、学校和工作层向社区层分散，可能提高跨层新增感染熵。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.68
+    },
+    {
+      "edge_id": "E25",
+      "source": "micro_infectious_contact_exposure",
+      "target": "daily_new_infections",
+      "scale_direction": "upward",
+      "semantic_rationale": "暴露于更多活动性感染者会提高个体感染概率，进而在城市层面产生更多有来源新感染事件。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.86
+    },
+    {
+      "edge_id": "E26",
+      "source": "micro_infectious_contact_exposure",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "upward",
+      "semantic_rationale": "感染性接触暴露增加会推动传播链扩张，可能提高有来源新增感染的短期增长率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E27",
+      "source": "micro_new_infection_indicator",
+      "target": "active_infectious_load",
+      "scale_direction": "upward",
+      "semantic_rationale": "个体新感染指示标记新发生的感染事件；这些新感染者经过疾病进展后可进入感染性状态，补充并维持城市活动性感染负荷。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.82
+    },
+    {
+      "edge_id": "E28",
+      "source": "micro_diagnosed_indicator",
+      "target": "macro_quarantine_coverage",
+      "scale_direction": "upward",
+      "semantic_rationale": "已诊断个体更可能触发隔离和接触者管理；诊断比例升高可扩大隔离人口覆盖，推高隔离覆盖率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E29",
+      "source": "micro_diagnosed_indicator",
+      "target": "macro_known_contact_quarantine_share",
+      "scale_direction": "upward",
+      "semantic_rationale": "诊断发现指示病例是追踪密切接触者的前提；诊断比例升高可使更多密切接触者被识别并隔离，提高密切接触者隔离比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E30",
+      "source": "micro_quarantined_indicator",
+      "target": "daily_new_infections",
+      "scale_direction": "upward",
+      "semantic_rationale": "被隔离者减少社会接触，降低感染性者向他人传播的机会；隔离比例升高可能减少每日有来源新感染。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.84
+    },
+    {
+      "edge_id": "E31",
+      "source": "micro_quarantined_indicator",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "upward",
+      "semantic_rationale": "隔离通过减少有效接触抑制传播链增长，可能降低新增感染的短期增长率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E32",
+      "source": "micro_quarantined_indicator",
+      "target": "macro_quarantine_contact_degree_ratio",
+      "scale_direction": "upward",
+      "semantic_rationale": "隔离状态与行为改变会降低被隔离者相对非隔离者的接触层度数；隔离覆盖和执行增强时，隔离者与非隔离者接触度比可能下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E33",
+      "source": "meso_household_size",
+      "target": "daily_new_infections",
+      "scale_direction": "upward",
+      "semantic_rationale": "较大的家庭样连通分量提供更多家庭内接触机会；一旦有感染源进入，分量内续发感染更多，可能增加城市每日新感染。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E34",
+      "source": "meso_household_size",
+      "target": "macro_cumulative_infection_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "大家庭分量可通过持续家庭传播扩大累计感染人群，可能提高城市累计感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E35",
+      "source": "meso_household_infectious_fraction",
+      "target": "daily_new_infections",
+      "scale_direction": "upward",
+      "semantic_rationale": "家庭分量活动性感染比例高意味着家庭内感染源占比高，家庭内传播更容易发生，可能增加城市每日新感染。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.82
+    },
+    {
+      "edge_id": "E36",
+      "source": "meso_household_infectious_fraction",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "upward",
+      "semantic_rationale": "家庭内持续传播可在外部接触减少时维持传播链，可能支撑新增感染的增长率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E37",
+      "source": "meso_household_infectious_fraction",
+      "target": "macro_community_prevalence_dispersion",
+      "scale_direction": "upward",
+      "semantic_rationale": "家庭内感染比例较高且在不同社区间分布不均时，家庭热点会向所在社区输入感染，可能扩大社区分量间感染比例差异。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.66
+    },
+    {
+      "edge_id": "E38",
+      "source": "meso_household_new_infection_count",
+      "target": "active_infectious_load",
+      "scale_direction": "upward",
+      "semantic_rationale": "家庭分量内新增感染事件会在后续步进展为感染性状态，可能增加城市活动性感染负荷。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E39",
+      "source": "meso_school_infectious_fraction",
+      "target": "daily_new_infections",
+      "scale_direction": "upward",
+      "semantic_rationale": "学校分量活动性感染比例高意味着学校环境内感染源较多，学校接触可产生较多续发感染，可能增加城市每日新感染。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.84
+    },
+    {
+      "edge_id": "E40",
+      "source": "meso_school_infectious_fraction",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "upward",
+      "semantic_rationale": "学校内传播可在儿童和青少年及其家庭间形成传播链，可能加快城市新增感染增长。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E41",
+      "source": "meso_school_infectious_fraction",
+      "target": "macro_age_infection_dispersion",
+      "scale_direction": "upward",
+      "semantic_rationale": "学校传播更集中影响较年轻年龄组，可能扩大不同年龄组累计感染率差异。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E42",
+      "source": "meso_school_infectious_fraction",
+      "target": "macro_cross_layer_incidence_entropy",
+      "scale_direction": "upward",
+      "semantic_rationale": "学校感染比例升高会使新增感染事件更多集中于学校层，降低四层分布的均匀性，可能降低跨层新增感染熵。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E43",
+      "source": "meso_workplace_infectious_fraction",
+      "target": "daily_new_infections",
+      "scale_direction": "upward",
+      "semantic_rationale": "工作场所分量活动性感染比例高会增加同事间传播，可能增加城市每日新感染。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.82
+    },
+    {
+      "edge_id": "E44",
+      "source": "meso_workplace_infectious_fraction",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "upward",
+      "semantic_rationale": "工作场所持续接触使感染链在成年劳动人群中延续，可能支撑新增感染增长率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E45",
+      "source": "meso_workplace_infectious_fraction",
+      "target": "macro_age_infection_dispersion",
+      "scale_direction": "upward",
+      "semantic_rationale": "工作场所传播主要影响劳动年龄人群，可能加大其与其他年龄组的感染负担差异。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E46",
+      "source": "meso_workplace_infectious_fraction",
+      "target": "macro_cross_layer_incidence_entropy",
+      "scale_direction": "upward",
+      "semantic_rationale": "工作场所感染比例升高会使新增事件相对集中于工作层，可能降低跨层新增感染熵。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E47",
+      "source": "meso_community_infectious_fraction",
+      "target": "daily_new_infections",
+      "scale_direction": "upward",
+      "semantic_rationale": "社区分量活动性感染比例高反映社区活动中的感染源较多，社区混流会把感染带回家庭和工作场所，可能增加每日新感染。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E48",
+      "source": "meso_community_infectious_fraction",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "upward",
+      "semantic_rationale": "社区传播连接不同场所和人群，可维持或放大传播链，可能提高新增感染增长率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E49",
+      "source": "meso_community_infectious_fraction",
+      "target": "macro_median_detection_delay",
+      "scale_direction": "upward",
+      "semantic_rationale": "社区传播升高会增加检测和追踪工作量，有限检测能力下从感染性开始到诊断的时间可能延长，推高诊断延迟中位数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E50",
+      "source": "meso_community_infectious_fraction",
+      "target": "macro_diagnosed_share_of_infectious",
+      "scale_direction": "upward",
+      "semantic_rationale": "社区感染负担高时，检测与追踪覆盖可能不足，感染性人群中未被诊断的比例上升，已诊断比例可能下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.68
+    },
+    {
+      "edge_id": "E51",
+      "source": "meso_all_layer_component_infectious_fraction",
+      "target": "daily_new_infections",
+      "scale_direction": "upward",
+      "semantic_rationale": "跨场所连通分量活动性感染比例高意味着家庭、学校、工作和社区联系中有较多感染源，跨场景传播会放大城市新感染，可能增加每日新感染。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.82
+    },
+    {
+      "edge_id": "E52",
+      "source": "meso_all_layer_component_infectious_fraction",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "upward",
+      "semantic_rationale": "跨场所连通分量内高感染比例可使传播绕过单一场所限制，可能加快城市新增感染增长。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E53",
+      "source": "meso_all_layer_component_infectious_fraction",
+      "target": "macro_cumulative_infection_fraction",
+      "scale_direction": "upward",
+      "semantic_rationale": "跨场所连通分量内传播使感染可沿多重社会联系扩散，可能扩大累计感染人群比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E54",
+      "source": "meso_all_layer_component_infectious_fraction",
+      "target": "macro_cross_layer_incidence_entropy",
+      "scale_direction": "upward",
+      "semantic_rationale": "跨场所连通性强时感染事件可在多个接触层间分散发生，使四层新增感染分布更均匀，可能提高跨层新增感染熵。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E55",
+      "source": "meso_layer_infection_episode_count",
+      "target": "active_infectious_load",
+      "scale_direction": "upward",
+      "semantic_rationale": "层-窗口感染事件计数反映近期各社会活动环境中的感染事件；近期事件多意味着更多感染者进入感染性状态，可能增加城市活动性感染负荷。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E56",
+      "source": "meso_layer_infection_episode_count",
+      "target": "daily_new_infections",
+      "scale_direction": "upward",
+      "semantic_rationale": "层-窗口感染事件计数上升表示近期传播活跃，这些感染者后续接触会继续产生新感染，可能增加每日新感染。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E57",
+      "source": "macro_median_detection_delay",
+      "target": "meso_layer_infection_episode_count",
+      "scale_direction": "downward",
+      "semantic_rationale": "诊断延迟中位数较长时，感染者在被识别和隔离前可能继续在家庭、学校、工作场所和社区活动，增加这些接触层发生续发感染事件的机会，从而可能提高层-窗口感染事件计数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E58",
+      "source": "macro_median_detection_delay",
+      "target": "meso_household_infectious_fraction",
+      "scale_direction": "downward",
+      "semantic_rationale": "诊断延迟较长意味着家庭内感染性成员更晚被识别，家庭内持续接触的时间延长，可能促进家庭成员间传播，使家庭样连通分量的活动性感染比例上升。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E59",
+      "source": "macro_quarantine_coverage",
+      "target": "meso_layer_infection_episode_count",
+      "scale_direction": "downward",
+      "semantic_rationale": "隔离人口覆盖率较高时，更多感染者和密切接触者减少社会活动，学校、工作场所和社区等环境中的有效接触机会下降，近期跨层续发感染事件总数可能受到下行压力。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E60",
+      "source": "macro_known_contact_quarantine_share",
+      "target": "meso_layer_infection_episode_count",
+      "scale_direction": "downward",
+      "semantic_rationale": "密切接触者中实际隔离比例较高时，暴露后仍参与社会活动的人数减少，接触者追踪能更有效地阻断学校、工作场所和社区中的续发传播，可能降低近期层-窗口感染事件计数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E61",
+      "source": "macro_diagnosed_share_of_infectious",
+      "target": "meso_layer_infection_episode_count",
+      "scale_direction": "downward",
+      "semantic_rationale": "感染性人群中已诊断比例较高意味着更多感染源被识别并进入隔离或治疗流程，减少其在学校、工作场所和社区中的传播机会，可能降低近期各层续发感染事件计数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E62",
+      "source": "macro_cumulative_infection_fraction",
+      "target": "meso_household_new_infection_count",
+      "scale_direction": "downward",
+      "semantic_rationale": "累计感染比例上升使更多家庭成员已感染并获得免疫，家庭内易感者减少，家庭传播链更易饱和，可能降低家庭样连通分量内的新增感染事件数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E63",
+      "source": "macro_cumulative_infection_fraction",
+      "target": "meso_layer_infection_episode_count",
+      "scale_direction": "downward",
+      "semantic_rationale": "随着累计感染比例提高，各年龄和社会活动人群中的易感者减少，跨接触层的传播潜力下降，可能减少近期家庭、学校、工作场所和社区中的续发感染事件计数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E64",
+      "source": "active_infectious_load",
+      "target": "meso_layer_infection_episode_count",
+      "scale_direction": "downward",
+      "semantic_rationale": "城市活动性感染负荷较高时，社会中处于传染期的感染源更多，任何一个接触层发生感染者与易感者有效接触并产生续发事件的机会增加，可能提高近期层-窗口感染事件计数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.75
+    },
+    {
+      "edge_id": "E65",
+      "source": "active_infectious_load",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "downward",
+      "semantic_rationale": "城市活动性感染负荷越高，个体在家庭、学校、工作场所和社区接触网络中遇到活动性感染者的概率越大，可能增加其潜在感染性接触暴露数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E66",
+      "source": "active_infectious_load",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "较高的城市活动性感染负荷提高环境中感染源的密度和传播压力，使易感个体在接触中发生新感染的概率上升，可能增加个体新感染指示。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E67",
+      "source": "macro_cumulative_infection_fraction",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "累计感染比例较高意味着人群中已有感染史和免疫的比例更大，易感接触者减少；即使暴露机会相似，个体发生新感染的概率也可能下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E68",
+      "source": "macro_quarantine_coverage",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "downward",
+      "semantic_rationale": "隔离人口覆盖率提高会减少感染者或密切接触者在社会活动中的混流，使个体接触网络中活动性感染者的数量下降，可能降低个体潜在感染性接触暴露数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E69",
+      "source": "macro_quarantine_coverage",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "较高隔离覆盖率通过减少有效接触和社会混流，降低个体暴露于感染源的机会，可能降低个体新感染的发生概率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E70",
+      "source": "macro_symptomatic_share",
+      "target": "micro_diagnosed_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "感染性人群中有症状比例较高时，病例更可能因症状寻求检测并被诊断，检测和诊疗系统也更容易识别感染者，可能提高个体已诊断状态的发生概率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E71",
+      "source": "macro_diagnosed_share_of_infectious",
+      "target": "micro_quarantined_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "感染性人群中已诊断比例较高通常伴随更强的病例发现和接触者追踪，更多暴露者可能被纳入隔离管理，从而提高个体处于隔离状态的概率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.68
+    },
+    {
+      "edge_id": "E72",
+      "source": "macro_known_contact_quarantine_share",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "密切接触者隔离比例较高时，更多潜在感染源被及时移出社会活动，减少其向他人传播的机会，可能降低个体发生新感染的风险。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E73",
+      "source": "meso_household_infectious_fraction",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "家庭样连通分量内活动性感染比例越高，家庭成员在家庭内遇到感染性同住者的机会越大，易感个体发生新感染的概率可能上升。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.86
+    },
+    {
+      "edge_id": "E74",
+      "source": "meso_household_size",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "家庭样连通分量规模较大意味着家庭内接触伙伴更多；在有感染源存在时，易感个体暴露于同住感染者的机会增加，可能提高个体新感染概率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.68
+    },
+    {
+      "edge_id": "E75",
+      "source": "meso_school_infectious_fraction",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "学校样连通分量内活动性感染比例较高时，学生和教职员工在固定学校接触网络中遇到感染性同伴的机会增加，易感个体发生新感染的概率可能上升。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.84
+    },
+    {
+      "edge_id": "E76",
+      "source": "meso_workplace_infectious_fraction",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "工作场所样连通分量内活动性感染比例较高时，同事间持续接触使易感个体更可能暴露于感染性同事，可能提高个体新感染概率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.84
+    },
+    {
+      "edge_id": "E77",
+      "source": "meso_community_infectious_fraction",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "社区样连通分量内活动性感染比例较高时，社区活动中的广泛接触会增加易感个体与感染性居民相遇的机会，可能提高个体新感染概率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.82
+    },
+    {
+      "edge_id": "E78",
+      "source": "meso_all_layer_component_infectious_fraction",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "跨场所连通分量活动性感染比例较高意味着个体所在的社会联系网络中，家庭、学校、工作场所和社区之间存在较多感染源，跨场景传播可能提高个体新感染概率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E79",
+      "source": "meso_layer_infection_episode_count",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "downward",
+      "semantic_rationale": "近期各接触层感染事件计数较高表明个体周围社会环境中传播活跃，当前存在较多处于传染期的接触者，可能增加个体潜在感染性接触暴露数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E80",
+      "source": "meso_school_infectious_fraction",
+      "target": "micro_school_work_contact_degree",
+      "scale_direction": "downward",
+      "semantic_rationale": "学校样连通分量活动性感染比例升高可能触发学校停课、减少到校或加强防护，使学生和教职员工在学校/工作层的实际接触伙伴数下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E81",
+      "source": "meso_workplace_infectious_fraction",
+      "target": "micro_school_work_contact_degree",
+      "scale_direction": "downward",
+      "semantic_rationale": "工作场所样连通分量活动性感染比例升高可能促使远程办公、轮班或减少到岗，从而降低个体在学校/工作层的接触度。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E82",
+      "source": "meso_community_infectious_fraction",
+      "target": "micro_community_contact_degree",
+      "scale_direction": "downward",
+      "semantic_rationale": "社区样连通分量活动性感染比例升高可能引发居民减少社区活动或地方性限制，使个体在社区层的接触伙伴数下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E83",
+      "source": "meso_school_infectious_fraction",
+      "target": "micro_quarantined_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "学校样连通分量出现较高活动性感染比例时，学校相关聚集会促使公共卫生部门追踪校内密切接触者并实施隔离，可能提高个体处于隔离状态的概率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E84",
+      "source": "meso_workplace_infectious_fraction",
+      "target": "micro_quarantined_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "工作场所样连通分量活动性感染比例较高时，工作场所聚集可能触发同事追踪和隔离管理，从而提高个体被隔离的概率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E85",
+      "source": "meso_household_infectious_fraction",
+      "target": "micro_quarantined_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "家庭样连通分量活动性感染比例较高时，家庭内已出现较多感染源，密切接触的家庭成员更可能被识别并纳入隔离，可能提高个体隔离状态概率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.68
+    },
+    {
+      "edge_id": "E86",
+      "source": "meso_household_infectious_fraction",
+      "target": "micro_diagnosed_indicator",
+      "scale_direction": "downward",
+      "semantic_rationale": "家庭样连通分量内活动性感染比例较高会提示家庭聚集性传播，公共卫生部门可能对该家庭开展检测和筛查，从而提高家庭成员被诊断的概率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E87",
+      "source": "micro_age",
+      "target": "micro_relative_susceptibility",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "年龄相关的免疫与健康状态差异可能改变个体对感染的相对易感性；年龄较大或健康较弱的居民更容易表现为较高的相对易感性。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.62
+    },
+    {
+      "edge_id": "E88",
+      "source": "micro_age",
+      "target": "micro_school_work_contact_degree",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "年龄决定居民是否处于学龄或劳动年龄，从而影响其在学校或工作场所的固定接触伙伴数；不同年龄角色的到校或到岗模式会造成学校/工作接触度差异。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E89",
+      "source": "micro_age",
+      "target": "micro_community_contact_degree",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "不同年龄居民的日常活动范围和社会角色不同，可能影响其在社区层的接触伙伴数；年轻或社会活动更活跃的人群社区接触度可能更高。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.68
+    },
+    {
+      "edge_id": "E90",
+      "source": "micro_relative_susceptibility",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "相对易感性越高，个体在与感染性接触者接触后发生感染的概率越大，因此更可能被标记为有来源新感染。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.82
+    },
+    {
+      "edge_id": "E91",
+      "source": "micro_relative_transmissibility",
+      "target": "micro_cumulative_secondary_infections",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "相对传染性越高，感染源每次接触造成续发感染的可能性越大，其累计续发感染数可能更多，支撑个体传播贡献的过度离散。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.86
+    },
+    {
+      "edge_id": "E92",
+      "source": "micro_home_contact_degree",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "家庭接触伙伴数越多，个体接触到家庭内活动性感染者的机会越大，潜在感染性接触暴露数可能上升。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.82
+    },
+    {
+      "edge_id": "E93",
+      "source": "micro_school_work_contact_degree",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "学校/工作接触伙伴数越多，个体在固定场所接触到活动性感染者的机会越大，潜在感染性接触暴露数可能上升。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.84
+    },
+    {
+      "edge_id": "E94",
+      "source": "micro_community_contact_degree",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "社区接触伙伴数越多，个体在较广泛的社区活动中遇到活动性感染者的机会越大，潜在感染性接触暴露数可能上升。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E95",
+      "source": "micro_infectious_contact_exposure",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "接触到的活动性感染者越多，易感个体发生传播事件的概率越高，因此更可能在新感染指示上取 1。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.86
+    },
+    {
+      "edge_id": "E96",
+      "source": "micro_new_infection_indicator",
+      "target": "micro_diagnosed_indicator",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "发生新感染后，个体可能经过症状出现、就医或筛查而被诊断；新感染事件增加了后续已诊断状态出现的可能性。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E97",
+      "source": "micro_diagnosed_indicator",
+      "target": "micro_quarantined_indicator",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "已诊断个体更可能进入隔离管理流程，因此诊断状态会提高其处于隔离状态的概率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E98",
+      "source": "micro_quarantined_indicator",
+      "target": "micro_school_work_contact_degree",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "隔离会减少到校或到岗及与他人接触，使学校/工作层的实际接触伙伴数下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E99",
+      "source": "micro_quarantined_indicator",
+      "target": "micro_community_contact_degree",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "隔离减少社区活动参与和人员混流，使个体在社区层的接触伙伴数下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E100",
+      "source": "micro_quarantined_indicator",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "隔离减少日常社会接触，使个体接触到活动性感染者的机会下降，从而降低潜在感染性接触暴露数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E101",
+      "source": "micro_quarantined_indicator",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "隔离通过减少有效接触降低易感个体与感染源相遇的机会，从而降低发生新感染的概率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E102",
+      "source": "micro_home_contact_degree",
+      "target": "micro_cumulative_secondary_infections",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "作为感染源时，家庭接触伙伴越多，向家庭成员传播并产生续发感染的机会越多，累计续发感染数可能增加。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E103",
+      "source": "micro_school_work_contact_degree",
+      "target": "micro_cumulative_secondary_infections",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "学校/工作接触伙伴越多，感染源在固定场所向同事或同学传播的机会越多，累计续发感染数可能增加。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E104",
+      "source": "micro_community_contact_degree",
+      "target": "micro_cumulative_secondary_infections",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "社区接触伙伴越多，感染源在社区活动中接触并感染他人的机会越多，累计续发感染数可能增加。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E105",
+      "source": "micro_diagnosed_indicator",
+      "target": "micro_cumulative_secondary_infections",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "已诊断个体更可能减少社会活动或进入隔离，降低其作为感染源继续传播的机会，因此累计续发感染数可能较少。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E106",
+      "source": "micro_quarantined_indicator",
+      "target": "micro_cumulative_secondary_infections",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "隔离减少感染源与他人的有效接触，抑制其继续产生续发感染，因此累计续发感染数可能下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E107",
+      "source": "meso_household_size",
+      "target": "meso_household_infectious_fraction",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "家庭样连通分量越大，成员间家庭层接触机会越多；在有感染源进入时，较大的分量更可能形成持续传播，使活动性感染比例上升。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.68
+    },
+    {
+      "edge_id": "E108",
+      "source": "meso_household_size",
+      "target": "meso_household_new_infection_count",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "较大的家庭样分量包含更多易感成员和同住接触对，家庭内传播事件的发生机会更多，可能增加分量内新增感染数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E109",
+      "source": "meso_household_infectious_fraction",
+      "target": "meso_household_new_infection_count",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "家庭样分量活动性感染比例越高，感染源在家庭内占比越大，易感成员与感染源接触并发生新增感染的机会越大。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.84
+    },
+    {
+      "edge_id": "E110",
+      "source": "meso_household_new_infection_count",
+      "target": "meso_household_infectious_fraction",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "家庭内新增感染经过疾病进展会补充活动性感染成员，使家庭样分量的活动性感染比例可能上升。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E111",
+      "source": "meso_school_infectious_fraction",
+      "target": "meso_household_infectious_fraction",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "学校样分量出现较多活动性感染者时，学生或教职员工可能把感染带回家庭，增加家庭分量的感染源和家庭内传播。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E112",
+      "source": "meso_workplace_infectious_fraction",
+      "target": "meso_household_infectious_fraction",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "工作场所样分量活动性感染比例较高时，劳动年龄居民可能把感染带回家庭，提升家庭分量的活动性感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E113",
+      "source": "meso_community_infectious_fraction",
+      "target": "meso_household_infectious_fraction",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "社区样分量活动性感染比例较高时，社区活动中的传播可把感染带入家庭，增加家庭内感染源。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E114",
+      "source": "meso_school_infectious_fraction",
+      "target": "meso_all_layer_component_infectious_fraction",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "学校样分量活动性感染比例高，会增加学校网络中的传播事件；这些感染者又嵌入跨场所接触分量，可能推高跨场所分量的活动性感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E115",
+      "source": "meso_workplace_infectious_fraction",
+      "target": "meso_all_layer_component_infectious_fraction",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "工作场所样分量内感染比例上升会增加同事间传播事件，并通过跨场所联系补充跨场所连通分量的感染源。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E116",
+      "source": "meso_community_infectious_fraction",
+      "target": "meso_all_layer_component_infectious_fraction",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "社区样分量内感染比例上升意味着社区活动网络中传播活跃，可增加跨场所连通分量中的感染成员比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E117",
+      "source": "meso_household_infectious_fraction",
+      "target": "meso_all_layer_component_infectious_fraction",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "家庭样分量内活动性感染比例高，会通过家庭成员在其他场所的联系把感染带入跨场所分量，推高其活动性感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E118",
+      "source": "meso_layer_infection_episode_count",
+      "target": "meso_all_layer_component_infectious_fraction",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "层-窗口感染事件计数上升表明近期家庭、学校、工作场所和社区中的传播事件更活跃，更多感染者进入跨场所接触网络，可能提高跨场所分量活动性感染比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E119",
+      "source": "daily_new_infections",
+      "target": "active_infectious_load",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "当日有来源新感染事件经过疾病进展会补充感染性人群，使城市活动性感染负荷可能上升。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E120",
+      "source": "active_infectious_load",
+      "target": "daily_new_infections",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "城市活动性感染负荷越高，环境中感染源越多，易感者与感染源发生有效接触的机会越大，每日有来源新感染可能增加。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.86
+    },
+    {
+      "edge_id": "E121",
+      "source": "active_infectious_load",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "较高的活动性感染负荷提供更多传播源，可能维持或抬高有来源新增感染的增长率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E122",
+      "source": "active_infectious_load",
+      "target": "macro_median_detection_delay",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "活动性感染负荷高会增加检测、追踪和诊疗需求，检测资源紧张时从感染性开始到诊断的时间可能变长。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E123",
+      "source": "active_infectious_load",
+      "target": "macro_diagnosed_share_of_infectious",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "当活动性感染负荷超过检测和追踪能力时，部分感染性居民可能未被及时识别，使感染性人群中已诊断比例下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E124",
+      "source": "daily_new_infections",
+      "target": "macro_median_detection_delay",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "每日新增感染事件激增会增加检测和追踪工作量，可能拉长诊断等待，抬高诊断延迟中位数。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E125",
+      "source": "daily_new_infections",
+      "target": "macro_diagnosed_share_of_infectious",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "每日新增感染较多时，检测资源可能被挤占，部分感染性居民未被及时诊断，使已诊断比例下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E126",
+      "source": "macro_cumulative_infection_fraction",
+      "target": "daily_new_infections",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "累计感染比例升高意味着更多居民已有感染史和免疫，易感人群减少，每日有来源新感染可能下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E127",
+      "source": "macro_cumulative_infection_fraction",
+      "target": "active_infectious_load",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "累计感染比例较高时，易感者补充减少，现有传播链更难维持，活动性感染负荷可能下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E128",
+      "source": "macro_cumulative_infection_fraction",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "累计感染比例上升带来的群体免疫和易感者耗尽会压缩传播空间，使新增感染增长率下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E129",
+      "source": "macro_quarantine_coverage",
+      "target": "daily_new_infections",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "隔离覆盖率提高减少感染者或密切接触者的社会混流，降低传播事件，从而可能减少每日新感染。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E130",
+      "source": "macro_quarantine_coverage",
+      "target": "active_infectious_load",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "隔离覆盖率提高减少有效接触和新感染补充，进而可能降低城市活动性感染负荷。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.8
+    },
+    {
+      "edge_id": "E131",
+      "source": "macro_quarantine_coverage",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "隔离覆盖率提高通过减少传播链增长，可能降低有来源新增感染的增长率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.78
+    },
+    {
+      "edge_id": "E132",
+      "source": "macro_quarantine_coverage",
+      "target": "macro_quarantine_contact_degree_ratio",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "隔离覆盖和执行增强时，被隔离者相对非隔离者的社会接触减少更明显，隔离者与非隔离者接触度比可能下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E133",
+      "source": "macro_quarantine_coverage",
+      "target": "macro_cross_layer_incidence_entropy",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "隔离覆盖率提高会压缩学校、工作场所和社区等非家庭接触，使传播更集中于家庭层，新增感染跨层分布更集中，跨层新增感染熵可能下降。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.64
+    },
+    {
+      "edge_id": "E134",
+      "source": "macro_known_contact_quarantine_share",
+      "target": "daily_new_infections",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "密切接触者隔离比例提高可更早阻断暴露后的传播，减少每日有来源新感染。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E135",
+      "source": "macro_known_contact_quarantine_share",
+      "target": "active_infectious_load",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "密切接触者隔离比例提高减少暴露者进入感染性状态，可能降低城市活动性感染负荷。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E136",
+      "source": "macro_known_contact_quarantine_share",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "密切接触者隔离比例提高阻断传播链，可能降低新增感染增长率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E137",
+      "source": "macro_known_contact_quarantine_share",
+      "target": "macro_quarantine_contact_degree_ratio",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "密切接触者隔离比例提高意味着更多被追踪者实际减少社会接触，隔离者相对接触度可能下降，隔离者与非隔离者接触度比可能降低。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.68
+    },
+    {
+      "edge_id": "E138",
+      "source": "macro_diagnosed_share_of_infectious",
+      "target": "daily_new_infections",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "感染性人群中已诊断比例提高意味着更多感染源被识别并进入隔离或治疗流程，减少其继续传播，可能降低每日新感染。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E139",
+      "source": "macro_diagnosed_share_of_infectious",
+      "target": "active_infectious_load",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "已诊断比例提高使更多感染性居民被纳入管理，减少社区传播和新感染补充，可能降低活动性感染负荷。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E140",
+      "source": "macro_diagnosed_share_of_infectious",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "已诊断比例提高通过更早隔离感染源，可能降低有来源新增感染增长率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E141",
+      "source": "macro_diagnosed_share_of_infectious",
+      "target": "macro_quarantine_coverage",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "感染性人群中已诊断比例提高会增加可被隔离管理的病例数，从而可能提高隔离人口覆盖率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E142",
+      "source": "macro_median_detection_delay",
+      "target": "daily_new_infections",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "诊断延迟中位数较长意味着感染者在被识别前保持社会接触的时间更久，可能增加每日有来源新感染。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.72
+    },
+    {
+      "edge_id": "E143",
+      "source": "macro_median_detection_delay",
+      "target": "macro_diagnosed_share_of_infectious",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "诊断延迟较长时，当前感染性人群中已诊断者占比可能较低，因为更多感染者在等待或尚未被识别。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E144",
+      "source": "macro_symptomatic_share",
+      "target": "macro_diagnosed_share_of_infectious",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "感染性人群中有症状比例较高时，居民更可能因症状就医或检测，从而提高感染性人群中的已诊断比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.74
+    },
+    {
+      "edge_id": "E145",
+      "source": "macro_symptomatic_share",
+      "target": "macro_quarantine_coverage",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "有症状比例较高会促使病例发现和隔离管理，可能提高隔离人口覆盖率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.68
+    },
+    {
+      "edge_id": "E146",
+      "source": "macro_severe_critical_share",
+      "target": "macro_diagnosed_share_of_infectious",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "重症/危重症占感染性人群比例较高时，重症病例更可能进入检测和诊疗流程，从而提高已诊断比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.7
+    },
+    {
+      "edge_id": "E147",
+      "source": "macro_symptomatic_share",
+      "target": "macro_severe_critical_share",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "有症状感染者在疾病进展中可能转为重症或危重症，因此有症状比例较高可能抬高重症/危重症占感染性人群比例。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.76
+    },
+    {
+      "edge_id": "E148",
+      "source": "macro_quarantine_contact_degree_ratio",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "same_scale",
+      "semantic_rationale": "隔离者与非隔离者接触度比偏高意味着被隔离者仍保持相对较多的社会接触，隔离对传播的抑制作用较弱，可能支撑较高的新增感染增长率。",
+      "relation_type": "semantic_candidate",
+      "semantic_confidence": 0.68
+    }
+  ],
+  "macro_node_map": {
+    "daily_new_infections": "daily_new_infections",
+    "active_infectious_load": "active_infectious_load"
+  },
+  "profile": "deepseek",
+  "repeat_idx": 0
+}

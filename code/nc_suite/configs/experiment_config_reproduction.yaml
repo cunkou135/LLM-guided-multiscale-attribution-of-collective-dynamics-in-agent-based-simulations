@@ -1,0 +1,27 @@
+base_experiment: nc_suite/configs/experiment_config.yaml
+results_dir: nc_suite/results/reproduction
+models: [fish, covasim]
+require_stage1_approval: false
+fish:
+  config_path: configs/fish_capture.yaml
+  steps: 800
+  discovery_seeds: [201, 202, 203, 204, 205, 206, 207, 208]
+  heldout_test_seeds: [301, 302, 303, 304, 305, 306, 307, 308]
+  regime_contrast: {enabled: false}
+covasim:
+  config_path: configs/covasim_pop3000.yaml
+  steps: 200
+  covasim_python: auto
+  discovery_seeds: [201, 202, 203, 204, 205, 206, 207, 208]
+  heldout_test_seeds: [301, 302, 303, 304, 305, 306, 307, 308]
+  regime_contrast: {enabled: false}
+parallel:
+  stage0: {fish: 4, covasim: 3}
+stage2_execution: {workers: 6}
+causal_discovery:
+  protocol_version: protocol_v3
+  decision: {correction: bh, alpha: 0.05}
+  v3:
+    backend: cpu
+    cpu_workers: 6
+forecast: {seed_stability_resamples: 4}

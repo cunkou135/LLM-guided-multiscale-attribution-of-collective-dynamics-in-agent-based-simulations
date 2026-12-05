@@ -1,0 +1,120 @@
+{
+  "discovery_runs": [
+    {
+      "seed": 201,
+      "run_id": "77e8ae56bd724fcda0112d60890e7561",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/2822ea00fb8d20834a6045df/77e8ae56bd724fcda0112d60890e7561",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 202,
+      "run_id": "5e8522222e5146928ddfe6681e9a64c1",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/d985915fa8390abe02c9afdc/5e8522222e5146928ddfe6681e9a64c1",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 203,
+      "run_id": "70a272440f954c5cb936ae277aa08813",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/ee3bb2d28bbd25664ab3bafe/70a272440f954c5cb936ae277aa08813",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 204,
+      "run_id": "be54bd803a37492597b5237334911e4c",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/97113d01e3dbc2899d746e94/be54bd803a37492597b5237334911e4c",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 205,
+      "run_id": "7d4ea634127445a8bc115fcd2dfb0614",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/0c7ff85a2386cc62f2eec3fc/7d4ea634127445a8bc115fcd2dfb0614",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 206,
+      "run_id": "f9a15e95f5db4290b0fab6b562c2498d",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/fbc040b43b28bc24a097289d/f9a15e95f5db4290b0fab6b562c2498d",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 207,
+      "run_id": "74e751e762724ca1a017d1d57a778edf",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/91cf42e68fd66fed8185df39/74e751e762724ca1a017d1d57a778edf",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 208,
+      "run_id": "dd3aecea327f47a3b133e5632cbdbb16",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/58109beb730b16268178ed3f/dd3aecea327f47a3b133e5632cbdbb16",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    }
+  ],
+  "test_runs": [
+    {
+      "seed": 301,
+      "run_id": "94f98602da2d45e0980b5097ea69db6e",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/324bb80c906a31d64b4b96f5/94f98602da2d45e0980b5097ea69db6e",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 302,
+      "run_id": "83e7e966bf72445498b009421f74972f",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/22807d80d0e1a2c577ab8f53/83e7e966bf72445498b009421f74972f",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 303,
+      "run_id": "71e9a40ae7e54847b3ab937b01259819",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/ee1bfa9881e16a7575ab471d/71e9a40ae7e54847b3ab937b01259819",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 304,
+      "run_id": "a41956a668b8463cba841c8b1ad5f48b",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/ace3038d09a91575ab3a8e0d/a41956a668b8463cba841c8b1ad5f48b",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 305,
+      "run_id": "16b57ef8cbe342c6b7f0223642c1e4f8",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/d790f396ec92073ecaf9528e/16b57ef8cbe342c6b7f0223642c1e4f8",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 306,
+      "run_id": "335f88c6d4eb4585a135b1eb83cabd53",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/05922c013cf93b510812dbfb/335f88c6d4eb4585a135b1eb83cabd53",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 307,
+      "run_id": "b08116e0a4c046eda761bdfd1869925f",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/8a80444a5abcde93554f7d2c/b08116e0a4c046eda761bdfd1869925f",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 308,
+      "run_id": "8807d83db9674c1a96a0d34af2188840",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/covasim/trajectories/noise_1/80e81713794783ff321bb3f4/8807d83db9674c1a96a0d34af2188840",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    }
+  ],
+  "contrast_runs": [],
+  "exp3_baseline_runs": []
+}

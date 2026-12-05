@@ -1,0 +1,275 @@
+{
+  "edges": [
+    {
+      "source": "alarm_contact_comp_size",
+      "target": "alarm_contact_rate",
+      "lag": 1,
+      "weight": 0.04798971848036829,
+      "relation_type": "directed"
+    },
+    {
+      "source": "alarm_contact_comp_size",
+      "target": "fish_social_startle",
+      "lag": 1,
+      "weight": 0.03170399603357371,
+      "relation_type": "directed"
+    },
+    {
+      "source": "alarm_contact_comp_size",
+      "target": "social_startle_share",
+      "lag": 4,
+      "weight": 0.024808459594200763,
+      "relation_type": "directed"
+    },
+    {
+      "source": "alarm_contact_comp_social_yield",
+      "target": "mean_remaining_startled",
+      "lag": 2,
+      "weight": 0.02499602149593943,
+      "relation_type": "directed"
+    },
+    {
+      "source": "alarm_contact_rate",
+      "target": "startled_fraction",
+      "lag": 1,
+      "weight": 0.04732333487925865,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_alarm_contact_degree",
+      "target": "fish_social_startle",
+      "lag": 3,
+      "weight": 0.03905922890341486,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_alarm_contact_degree",
+      "target": "social_startle_share",
+      "lag": 3,
+      "weight": 0.034403168461114936,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_alarm_contact_degree",
+      "target": "startled_fraction",
+      "lag": 1,
+      "weight": 0.029966652143031805,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_direct_startle",
+      "target": "fish_abs_turn_step",
+      "lag": 3,
+      "weight": 0.036598903714120334,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_direct_startle",
+      "target": "fish_social_startle",
+      "lag": 1,
+      "weight": 0.23030278485007577,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_direct_startle",
+      "target": "fish_social_startle",
+      "lag": 2,
+      "weight": 0.08259600849400564,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_direct_startle",
+      "target": "fish_social_startle",
+      "lag": 3,
+      "weight": 0.07336294561364352,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_knn_alignment",
+      "target": "spatial_comp_polarization",
+      "lag": 1,
+      "weight": 0.12164875596183868,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_knn_alignment",
+      "target": "spatial_comp_polarization",
+      "lag": 4,
+      "weight": 0.025023543179221806,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_nn_fish_dist",
+      "target": "fish_alarm_contact_degree",
+      "lag": 1,
+      "weight": 0.09696616610161167,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_nn_fish_dist",
+      "target": "spatial_comp_size",
+      "lag": 1,
+      "weight": 0.14991582388238128,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_nn_fish_dist",
+      "target": "spatial_comp_size",
+      "lag": 4,
+      "weight": 0.04743527897914484,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_nn_shark_dist",
+      "target": "effective_spatial_comp_count",
+      "lag": 1,
+      "weight": 0.05190104790927594,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_nn_shark_dist",
+      "target": "escape_heading_alignment",
+      "lag": 3,
+      "weight": 0.03057054737949793,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_nn_shark_dist",
+      "target": "fish_direct_startle",
+      "lag": 4,
+      "weight": 0.03689827013178491,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_nn_shark_dist",
+      "target": "global_polarization",
+      "lag": 3,
+      "weight": 0.029731475492178916,
+      "relation_type": "directed"
+    },
+    {
+      "source": "fish_nn_shark_dist",
+      "target": "global_position_elongation",
+      "lag": 1,
+      "weight": 0.033180124215228084,
+      "relation_type": "directed"
+    },
+    {
+      "source": "global_polarization",
+      "target": "spatial_comp_pair_continuity",
+      "lag": 1,
+      "weight": 0.04921609674499268,
+      "relation_type": "directed"
+    },
+    {
+      "source": "mean_remaining_startled",
+      "target": "startled_fraction",
+      "lag": 1,
+      "weight": 0.09409232678883582,
+      "relation_type": "directed"
+    },
+    {
+      "source": "social_startle_share",
+      "target": "escape_heading_alignment",
+      "lag": 1,
+      "weight": 0.0358920375777468,
+      "relation_type": "directed"
+    },
+    {
+      "source": "social_startle_share",
+      "target": "escape_heading_alignment",
+      "lag": 4,
+      "weight": 0.03453381082694034,
+      "relation_type": "directed"
+    },
+    {
+      "source": "spatial_comp_pair_continuity",
+      "target": "fish_knn_alignment",
+      "lag": 1,
+      "weight": 0.09099111367423696,
+      "relation_type": "directed"
+    },
+    {
+      "source": "spatial_comp_polarization",
+      "target": "spatial_comp_pair_continuity",
+      "lag": 1,
+      "weight": 0.03348593500452479,
+      "relation_type": "directed"
+    },
+    {
+      "source": "spatial_comp_polarization",
+      "target": "spatial_comp_pair_continuity",
+      "lag": 4,
+      "weight": 0.044599083222474724,
+      "relation_type": "directed"
+    },
+    {
+      "source": "spatial_comp_shark_centroid_dist",
+      "target": "global_polarization",
+      "lag": 4,
+      "weight": 0.0268375476386866,
+      "relation_type": "directed"
+    },
+    {
+      "source": "spatial_comp_size",
+      "target": "effective_spatial_comp_count",
+      "lag": 1,
+      "weight": 0.07049593112826065,
+      "relation_type": "directed"
+    },
+    {
+      "source": "spatial_comp_size",
+      "target": "effective_spatial_comp_count",
+      "lag": 4,
+      "weight": 0.043287318647593886,
+      "relation_type": "directed"
+    },
+    {
+      "source": "spatial_comp_size",
+      "target": "singleton_comp_fraction",
+      "lag": 1,
+      "weight": 0.09034117075759561,
+      "relation_type": "directed"
+    },
+    {
+      "source": "spatial_comp_size",
+      "target": "singleton_comp_fraction",
+      "lag": 4,
+      "weight": 0.03201402146068246,
+      "relation_type": "directed"
+    },
+    {
+      "source": "spatial_comp_spacing_cv",
+      "target": "singleton_comp_fraction",
+      "lag": 1,
+      "weight": 0.059257037170486616,
+      "relation_type": "directed"
+    },
+    {
+      "source": "spatial_comp_spacing_cv",
+      "target": "singleton_comp_fraction",
+      "lag": 2,
+      "weight": 0.04251792595953116,
+      "relation_type": "directed"
+    },
+    {
+      "source": "startled_fraction",
+      "target": "fish_social_startle",
+      "lag": 1,
+      "weight": 0.2709514910810477,
+      "relation_type": "directed"
+    },
+    {
+      "source": "startled_fraction",
+      "target": "fish_social_startle",
+      "lag": 2,
+      "weight": 0.038164847093879795,
+      "relation_type": "directed"
+    }
+  ],
+  "backend": "tigramite_pcmciplus_parcorr",
+  "unoriented_contemporaneous_pairs": 0,
+  "atoms": [],
+  "joint": [],
+  "Noise_Scale": 1.0
+}

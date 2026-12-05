@@ -1,0 +1,226 @@
+{
+  "edges": [
+    {
+      "source": "active_infectious_load",
+      "target": "raw_mean_exposed",
+      "lag": 0,
+      "weight": 0.23658836678493247,
+      "relation_type": "directed"
+    },
+    {
+      "source": "active_infectious_load",
+      "target": "raw_mean_exposed",
+      "lag": 2,
+      "weight": 0.06414950508911041,
+      "relation_type": "directed"
+    },
+    {
+      "source": "daily_new_infections",
+      "target": "raw_mean_exposed",
+      "lag": 0,
+      "weight": 0.4715090147551156,
+      "relation_type": "directed"
+    },
+    {
+      "source": "daily_new_infections",
+      "target": "raw_mean_exposed",
+      "lag": 1,
+      "weight": 0.3126824939617995,
+      "relation_type": "directed"
+    },
+    {
+      "source": "daily_new_infections",
+      "target": "raw_mean_exposed",
+      "lag": 2,
+      "weight": 0.3056380686086806,
+      "relation_type": "directed"
+    },
+    {
+      "source": "daily_new_infections",
+      "target": "raw_mean_exposed",
+      "lag": 3,
+      "weight": 0.2287401359212511,
+      "relation_type": "directed"
+    },
+    {
+      "source": "daily_new_infections",
+      "target": "raw_mean_exposed",
+      "lag": 4,
+      "weight": 0.22057180325381875,
+      "relation_type": "directed"
+    },
+    {
+      "source": "daily_new_infections",
+      "target": "raw_mean_quarantined",
+      "lag": 4,
+      "weight": 0.06159113492204965,
+      "relation_type": "directed"
+    },
+    {
+      "source": "daily_new_infections",
+      "target": "raw_mean_tested",
+      "lag": 1,
+      "weight": 0.06371814799031242,
+      "relation_type": "directed"
+    },
+    {
+      "source": "daily_new_infections",
+      "target": "raw_sd_exposed",
+      "lag": 1,
+      "weight": 0.074761002570228,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_event_count",
+      "target": "raw_mean_diagnosed",
+      "lag": 1,
+      "weight": 0.06909462988255974,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_event_count",
+      "target": "raw_mean_quarantined",
+      "lag": 1,
+      "weight": 0.08755169929069992,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_event_count",
+      "target": "raw_mean_quarantined",
+      "lag": 2,
+      "weight": 0.0927116927728288,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_event_count",
+      "target": "raw_mean_tested",
+      "lag": 1,
+      "weight": 0.0696621424954089,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_diagnosed",
+      "target": "raw_mean_tested",
+      "lag": 1,
+      "weight": 0.11153635957346145,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_diagnosed",
+      "target": "raw_mean_tested",
+      "lag": 2,
+      "weight": 0.16939191041048085,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_exposed",
+      "target": "active_infectious_load",
+      "lag": 1,
+      "weight": 0.07291835520371862,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_exposed",
+      "target": "raw_event_count",
+      "lag": 1,
+      "weight": 0.075485807399616,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_symptomatic",
+      "target": "raw_mean_exposed",
+      "lag": 0,
+      "weight": 0.10163185622855414,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_symptomatic",
+      "target": "raw_sd_exposed",
+      "lag": 2,
+      "weight": 0.0638812935286245,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_symptomatic",
+      "target": "raw_sd_symptomatic",
+      "lag": 0,
+      "weight": 0.36109511584388576,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_tested",
+      "target": "raw_mean_diagnosed",
+      "lag": 0,
+      "weight": 0.14434028969302098,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_tested",
+      "target": "raw_mean_diagnosed",
+      "lag": 1,
+      "weight": 0.11377186664911254,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_tested",
+      "target": "raw_mean_diagnosed",
+      "lag": 2,
+      "weight": 0.07835868931167819,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_tested",
+      "target": "raw_mean_diagnosed",
+      "lag": 3,
+      "weight": 0.10262982147016259,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_tested",
+      "target": "raw_mean_recovered",
+      "lag": 2,
+      "weight": 0.06589825887639562,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_tested",
+      "target": "raw_mean_recovered",
+      "lag": 4,
+      "weight": 0.05929946065264386,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_sd_exposed",
+      "target": "raw_mean_recovered",
+      "lag": 0,
+      "weight": 0.05448919236203319,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_sd_exposed",
+      "target": "raw_mean_tested",
+      "lag": 1,
+      "weight": 0.0585859499949769,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_sd_exposed",
+      "target": "raw_sd_symptomatic",
+      "lag": 1,
+      "weight": 0.07911720553696841,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_sd_symptomatic",
+      "target": "raw_sd_exposed",
+      "lag": 0,
+      "weight": 0.18110732059108087,
+      "relation_type": "directed"
+    }
+  ],
+  "backend": "tigramite_pcmciplus_parcorr",
+  "unoriented_contemporaneous_pairs": 0,
+  "atoms": [],
+  "joint": [],
+  "Noise_Scale": 1.0
+}

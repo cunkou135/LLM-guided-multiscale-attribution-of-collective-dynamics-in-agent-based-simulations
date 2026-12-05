@@ -1,0 +1,383 @@
+{
+  "description": "Fish 3.1 捕获与消化冷却版原生轨迹。每条轨迹独立处理，鱼的数量和主体 ID 随捕获变化。",
+  "source": [
+    "simulations/common/trajectory_api.py:_definitions(fish, fish-3.1)",
+    "simulations/fish/adapter.py:FishSimulation",
+    "scenarios/v2/fish.md"
+  ],
+  "tables": {
+    "agent_states": {
+      "description": "每个仍在模型中的主体在每个记录步有一条更新后快照。该步记录的鱼行数可变，不能按固定鱼数重塑。",
+      "fields": {
+        "scenario_id": {
+          "type": "string",
+          "description": "固定想定标识；未提供时可为空。"
+        },
+        "scenario_version": {
+          "type": "string",
+          "description": "固定想定文本版本；未提供时可为空。"
+        },
+        "scenario_sha256": {
+          "type": "string",
+          "description": "原生轨迹记录中的想定文本摘要元数据；本程序不计算摘要。"
+        },
+        "run_id": {
+          "type": "string",
+          "description": "运行唯一标识；不同运行必须分组计算，不可直接拼接时间序列。"
+        },
+        "model_name": {
+          "type": "string",
+          "description": "原生模型标识。"
+        },
+        "model_version": {
+          "type": "string",
+          "description": "模型实现版本。"
+        },
+        "seed": {
+          "type": "int64",
+          "description": "该运行使用的随机种子。"
+        },
+        "step": {
+          "type": "int64",
+          "description": "离散采样步；初始状态为 0，后续记录对应已完成更新的采样步。"
+        },
+        "event_index": {
+          "type": "int64",
+          "description": "本次运行中累计尝试事件的计数；不是各表独立的行号。"
+        },
+        "timestamp_or_sim_time": {
+          "type": "int64",
+          "description": "离散采样步，与 step 同义；不是物理时间或墙钟时间。"
+        },
+        "agent_id": {
+          "type": "int64",
+          "description": "主体的稳定标识。鱼被捕获后从该步的更新后快照起不再有记录，按标识对齐各步的存活个体。"
+        },
+        "event_type": {
+          "type": "string",
+          "description": "记录类型；原生快照使用表名，事件为 movement，接触为 alarm_contact。"
+        },
+        "role": {
+          "type": "string",
+          "description": "主体角色：fish 或 shark。"
+        },
+        "x": {
+          "type": "double",
+          "description": "更新后二维位置 x，模型距离单位。"
+        },
+        "y": {
+          "type": "double",
+          "description": "更新后二维位置 y，模型距离单位。"
+        },
+        "heading": {
+          "type": "double",
+          "description": "采样或运动更新完成后的朝向，单位为弧度。"
+        },
+        "vx": {
+          "type": "double",
+          "description": "鱼在刚完成一步的实际 x 位移除以 dt，包含位置扰动；初始化为 0；鲨鱼为空。"
+        },
+        "vy": {
+          "type": "double",
+          "description": "鱼在刚完成一步的实际 y 位移除以 dt，包含位置扰动；初始化为 0；鲨鱼为空。"
+        },
+        "fright": {
+          "type": "int64",
+          "description": "鱼的本步行动类型：0 普通、1 直接受惊、2 社会性受惊；初始化为 0；鲨鱼为空。此字段不是更新后 remaining>0 的同义量，剩余计数归零的最后一步仍可能为受惊行动。"
+        },
+        "remaining": {
+          "type": "int64",
+          "description": "鱼在本步运动及递减完成后剩余的受惊步数；初始化为 0；鲨鱼为空。"
+        },
+        "target_id": {
+          "type": "int64",
+          "description": "鲨鱼在更新后保留的追逐目标标识。冷却中、无目标或该目标已被移除时为 -1。鱼为 null。"
+        },
+        "handling_steps_left": {
+          "type": "int64",
+          "description": "鲨鱼步末剩余的消化冷却步数。捕获当步设置为配置值，随后的完整冷却步逐步递减。鱼为 null。"
+        }
+      }
+    },
+    "events": {
+      "description": "移动与捕获事件。先记录该步运动，再记录捕获。某一步可以没有 capture 事件。",
+      "fields": {
+        "scenario_id": {
+          "type": "string",
+          "description": "固定想定标识；未提供时可为空。"
+        },
+        "scenario_version": {
+          "type": "string",
+          "description": "固定想定文本版本；未提供时可为空。"
+        },
+        "scenario_sha256": {
+          "type": "string",
+          "description": "原生轨迹记录中的想定文本摘要元数据；本程序不计算摘要。"
+        },
+        "run_id": {
+          "type": "string",
+          "description": "运行唯一标识；不同运行必须分组计算，不可直接拼接时间序列。"
+        },
+        "model_name": {
+          "type": "string",
+          "description": "原生模型标识。"
+        },
+        "model_version": {
+          "type": "string",
+          "description": "模型实现版本。"
+        },
+        "seed": {
+          "type": "int64",
+          "description": "该运行使用的随机种子。"
+        },
+        "step": {
+          "type": "int64",
+          "description": "离散采样步；初始状态为 0，后续记录对应已完成更新的采样步。"
+        },
+        "event_index": {
+          "type": "int64",
+          "description": "本次运行中累计尝试事件的计数；不是各表独立的行号。"
+        },
+        "timestamp_or_sim_time": {
+          "type": "int64",
+          "description": "离散采样步，与 step 同义；不是物理时间或墙钟时间。"
+        },
+        "agent_id": {
+          "type": "int64",
+          "description": "事件主体标识。capture 记录执行捕获的鲨鱼标识，鱼标识使用 captured_fish_id。"
+        },
+        "event_type": {
+          "type": "string",
+          "description": "movement 是移动记录，capture 是捕获事件。计算捕获数时筛选 capture。"
+        },
+        "role": {
+          "type": "string",
+          "description": "主体角色：fish 或 shark。"
+        },
+        "x_before": {
+          "type": "double",
+          "description": "刚完成一步的步初位置 x，模型距离单位。"
+        },
+        "y_before": {
+          "type": "double",
+          "description": "刚完成一步的步初位置 y，模型距离单位。"
+        },
+        "x_after": {
+          "type": "double",
+          "description": "刚完成一步的更新后位置 x，模型距离单位。"
+        },
+        "y_after": {
+          "type": "double",
+          "description": "刚完成一步的更新后位置 y，模型距离单位。"
+        },
+        "heading": {
+          "type": "double",
+          "description": "采样或运动更新完成后的朝向，单位为弧度。"
+        },
+        "decision_json": {
+          "type": "string",
+          "description": "movement 保存该步决策，鲨鱼的 handling 表示该步处于消化冷却。capture 保存鲨鱼、鱼、当步最近距离和最近点的步内比例。"
+        },
+        "captured_fish_id": {
+          "type": "int64",
+          "description": "capture 事件中被移除鱼的标识。movement 事件为空。"
+        },
+        "capture_distance": {
+          "type": "double",
+          "description": "capture 事件中鲨鱼和该目标当步运动的最近距离。movement 事件为空。"
+        }
+      }
+    },
+    "contacts": {
+      "description": "决策时点的受惊接触记录，可以包含该步结束时被捕获的鱼。",
+      "fields": {
+        "scenario_id": {
+          "type": "string",
+          "description": "固定想定标识；未提供时可为空。"
+        },
+        "scenario_version": {
+          "type": "string",
+          "description": "固定想定文本版本；未提供时可为空。"
+        },
+        "scenario_sha256": {
+          "type": "string",
+          "description": "原生轨迹记录中的想定文本摘要元数据；本程序不计算摘要。"
+        },
+        "run_id": {
+          "type": "string",
+          "description": "运行唯一标识；不同运行必须分组计算，不可直接拼接时间序列。"
+        },
+        "model_name": {
+          "type": "string",
+          "description": "原生模型标识。"
+        },
+        "model_version": {
+          "type": "string",
+          "description": "模型实现版本。"
+        },
+        "seed": {
+          "type": "int64",
+          "description": "该运行使用的随机种子。"
+        },
+        "step": {
+          "type": "int64",
+          "description": "离散采样步；初始状态为 0，后续记录对应已完成更新的采样步。"
+        },
+        "event_index": {
+          "type": "int64",
+          "description": "本次运行中累计尝试事件的计数；不是各表独立的行号。"
+        },
+        "timestamp_or_sim_time": {
+          "type": "int64",
+          "description": "离散采样步，与 step 同义；不是物理时间或墙钟时间。"
+        },
+        "agent_id": {
+          "type": "int64",
+          "description": "决策时点接受受惊信号的鱼标识。该鱼可能在同一步结束前被捕获。"
+        },
+        "event_type": {
+          "type": "string",
+          "description": "记录类型；原生快照使用表名，事件为 movement，接触为 alarm_contact。"
+        },
+        "partner_id": {
+          "type": "int64",
+          "description": "决策时点传播受惊信号的鱼标识。该鱼可能在同一步结束前被捕获。"
+        },
+        "source_episode": {
+          "type": "int64",
+          "description": "来源同伴在步初决策时的受惊类型编码：1 直接、2 社会性；不代表该接触必然导致接收者受惊。"
+        }
+      }
+    },
+    "raw_frames": {
+      "description": "每个采样步一个无损原生帧，包括初始化帧；未将内部量展开为列。",
+      "fields": {
+        "scenario_id": {
+          "type": "string",
+          "description": "固定想定标识；未提供时可为空。"
+        },
+        "scenario_version": {
+          "type": "string",
+          "description": "固定想定文本版本；未提供时可为空。"
+        },
+        "scenario_sha256": {
+          "type": "string",
+          "description": "原生轨迹记录中的想定文本摘要元数据；本程序不计算摘要。"
+        },
+        "run_id": {
+          "type": "string",
+          "description": "运行唯一标识；不同运行必须分组计算，不可直接拼接时间序列。"
+        },
+        "model_name": {
+          "type": "string",
+          "description": "原生模型标识。"
+        },
+        "model_version": {
+          "type": "string",
+          "description": "模型实现版本。"
+        },
+        "seed": {
+          "type": "int64",
+          "description": "该运行使用的随机种子。"
+        },
+        "step": {
+          "type": "int64",
+          "description": "离散采样步；初始状态为 0，后续记录对应已完成更新的采样步。"
+        },
+        "event_index": {
+          "type": "int64",
+          "description": "本次运行中累计尝试事件的计数；不是各表独立的行号。"
+        },
+        "timestamp_or_sim_time": {
+          "type": "int64",
+          "description": "离散采样步，与 step 同义；不是物理时间或墙钟时间。"
+        },
+        "agent_id": {
+          "type": "int64",
+          "description": "行为主体 UID；contacts 中为受惊信息接收者；模型状态与原始帧中为空。"
+        },
+        "event_type": {
+          "type": "string",
+          "description": "记录类型；原生快照使用表名，事件为 movement，接触为 alarm_contact。"
+        },
+        "frame_json": {
+          "type": "string",
+          "description": "按记录步保存的 Fish 3.1 原始帧 JSON，含存活鱼、捕获事件和每条鲨鱼的冷却计数。"
+        }
+      }
+    },
+    "model_states": {
+      "description": "每个记录步一行，含存活鱼数、捕食者数和捕获计数。",
+      "fields": {
+        "scenario_id": {
+          "type": "string",
+          "description": "固定想定标识；未提供时可为空。"
+        },
+        "scenario_version": {
+          "type": "string",
+          "description": "固定想定文本版本；未提供时可为空。"
+        },
+        "scenario_sha256": {
+          "type": "string",
+          "description": "原生轨迹记录中的想定文本摘要元数据；本程序不计算摘要。"
+        },
+        "run_id": {
+          "type": "string",
+          "description": "运行唯一标识；不同运行必须分组计算，不可直接拼接时间序列。"
+        },
+        "model_name": {
+          "type": "string",
+          "description": "原生模型标识。"
+        },
+        "model_version": {
+          "type": "string",
+          "description": "模型实现版本。"
+        },
+        "seed": {
+          "type": "int64",
+          "description": "该运行使用的随机种子。"
+        },
+        "step": {
+          "type": "int64",
+          "description": "离散采样步；初始状态为 0，后续记录对应已完成更新的采样步。"
+        },
+        "event_index": {
+          "type": "int64",
+          "description": "本次运行中累计尝试事件的计数；不是各表独立的行号。"
+        },
+        "timestamp_or_sim_time": {
+          "type": "int64",
+          "description": "离散采样步，与 step 同义；不是物理时间或墙钟时间。"
+        },
+        "agent_id": {
+          "type": "int64",
+          "description": "行为主体 UID；contacts 中为受惊信息接收者；模型状态与原始帧中为空。"
+        },
+        "event_type": {
+          "type": "string",
+          "description": "记录类型；原生快照使用表名，事件为 movement，接触为 alarm_contact。"
+        },
+        "population": {
+          "type": "int64",
+          "description": "更新后仍存活的鱼数，可以逐步减少。比例指标分母使用该步存活数，空鱼群的极化等指标保持缺失。"
+        },
+        "predators": {
+          "type": "int64",
+          "description": "该步鲨鱼数量；一次运行中保持不变。"
+        },
+        "elapsed": {
+          "type": "double",
+          "description": "原生模型累计时间，初始为 0，按实际仿真 dt 增长；不同于离散 step。"
+        },
+        "captured_this_step": {
+          "type": "int64",
+          "description": "记录该仿真步的捕获数，无捕获时为 0。"
+        },
+        "captured_total": {
+          "type": "int64",
+          "description": "截至该步累计被捕获并移除的鱼数。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2461 @@
+{
+  "nodes": [
+    {
+      "node_id": "daily_new_infections",
+      "name": "daily new infections",
+      "scale": "macro",
+      "phenomenon_id": "P1",
+      "description": "System count of native infection events with a source, by step.",
+      "mathematical_definition": "System count of native infection events with a source, by step.",
+      "required_data": {
+        "events": [
+          "step",
+          "event_type",
+          "partner_id"
+        ]
+      },
+      "observation_unit": "system",
+      "time_coordinate": "step",
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "Keep missing observations explicit; use observed entities for a mean.",
+        "analysis_definition": "Measured quantity at each recorded step.",
+        "mechanism_scale_rationale": "Defined from the organizational unit measured by the indicator.",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        }
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "active_infectious_load",
+      "name": "active infectious load",
+      "scale": "macro",
+      "phenomenon_id": "P1",
+      "description": "System count of people flagged infectious in the native snapshot.",
+      "mathematical_definition": "System count of people flagged infectious in the native snapshot.",
+      "required_data": {
+        "model_states": [
+          "step",
+          "infectious"
+        ]
+      },
+      "observation_unit": "system",
+      "time_coordinate": "step",
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "Keep missing observations explicit; use observed entities for a mean.",
+        "analysis_definition": "Measured quantity at each recorded step.",
+        "mechanism_scale_rationale": "Defined from the organizational unit measured by the indicator.",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        }
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_age",
+      "name": "个体年龄",
+      "scale": "micro",
+      "phenomenon_id": "P4",
+      "description": "每个居民在采样步的年龄，用于刻画不同年龄人群的感染负担和疾病过程差异。观测单位是单个居民/代理，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step，在 agent_states 中取 agent_id 非空的一行；value_i,t = age（岁）。若 age 缺失，该个体该步不进入分析。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "age"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "age_years"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "缺失年龄不填补；某 run/step 没有观测到年龄时该分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对 agent_states 中观测到的个体年龄取中位数，得到每个 run 的逐步年龄中位数序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "median",
+          "aggregation_missing": "observed",
+          "features": [
+            "age_years"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的属性，因此是微观变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_relative_susceptibility",
+      "name": "个体相对易感性",
+      "scale": "micro",
+      "phenomenon_id": "P4",
+      "description": "个体相对易感性参数，反映健康状态等造成的感染风险异质性。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step、agent_id 非空的 agent_states 行，value_i,t = rel_sus；rel_sus 缺失的个体不进入分析。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "rel_sus"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "relative_susceptibility"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "缺失 rel_sus 的个体不填补；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对观测到的个体 rel_sus 取均值，得到每个 run 的逐步平均相对易感性序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "relative_susceptibility"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的感染风险属性，因此是微观变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_relative_transmissibility",
+      "name": "个体相对传染性",
+      "scale": "micro",
+      "phenomenon_id": "P9",
+      "description": "个体相对传染性参数，反映感染者传播能力差异和潜在过度离散。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step、agent_id 非空的 agent_states 行，value_i,t = rel_trans；rel_trans 缺失的个体不进入分析。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "rel_trans"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "relative_transmissibility"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "缺失 rel_trans 的个体不填补；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对观测到的个体 rel_trans 取均值，得到每个 run 的逐步平均相对传染性序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "relative_transmissibility"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的传播能力属性，因此是微观变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_home_contact_degree",
+      "name": "个体家庭接触度",
+      "scale": "micro",
+      "phenomenon_id": "P3",
+      "description": "每个居民在家庭层 h 中的独立接触伙伴数，反映家庭内持续接触机会。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合；令 E_h,t 为 contacts 中 layer='h' 的行按无向对 (min(agent_id,partner_id),max(agent_id,partner_id)) 去重后的边集，且两端均在 A_t。对 i∈A_t，d_i,t^h = |{j:(i,j)∈E_h,t, j≠i}|；若该步无 h 边则 d=0。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "home_contact_degree"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无家庭接触边的个体计为 0；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对每个观测个体的家庭层独立接触伙伴数取中位数，得到逐步家庭接触度中位数序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "median",
+          "aggregation_missing": "observed",
+          "features": [
+            "home_contact_degree"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的家庭接触伙伴数，因此是微观变量。"
+      },
+      "contact_layers": [
+        "h"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_school_work_contact_degree",
+      "name": "个体学校/工作接触度",
+      "scale": "micro",
+      "phenomenon_id": "P2",
+      "description": "每个居民在学校层 s 或工作层 w 中的去重接触伙伴数，反映相对固定的学校或工作接触机会。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合；E_L,t 为 contacts 中 layer=L 的无向对去重且两端在 A_t。对 i∈A_t，d_i,t^sw=|{j≠i: 存在 L∈{s,w} 使 (i,j)∈E_L,t}|；同一伙伴若同时出现在 s 和 w 只计一次。无相关边时计 0。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "school_work_contact_degree"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无学校或工作接触边的个体计为 0；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对每个观测个体的学校/工作去重接触伙伴数取均值，得到逐步平均学校/工作接触度序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "school_work_contact_degree"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民在学校或工作环境中的接触伙伴数，因此是微观变量。"
+      },
+      "contact_layers": [
+        "s",
+        "w"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_community_contact_degree",
+      "name": "个体社区接触度",
+      "scale": "micro",
+      "phenomenon_id": "P2",
+      "description": "每个居民在社区层 c 中的独立接触伙伴数，反映较广泛的社会活动联系。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合；E_c,t 为 contacts 中 layer='c' 的无向对去重且两端在 A_t。对 i∈A_t，d_i,t^c=|{j:(i,j)∈E_c,t,j≠i}|；无 c 边时计 0。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "community_contact_degree"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无社区接触边的个体计为 0；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对每个观测个体的社区层独立接触伙伴数取均值，得到逐步平均社区接触度序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "community_contact_degree"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民在社区环境中的接触伙伴数，因此是微观变量。"
+      },
+      "contact_layers": [
+        "c"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_infectious_contact_exposure",
+      "name": "个体潜在感染性接触暴露数",
+      "scale": "micro",
+      "phenomenon_id": "P5",
+      "description": "每个居民在当前步通过任意接触层接触到的活动性感染者数量，反映未被识别感染者的潜在暴露机会。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合；I_t={j∈A_t: infectious_j,t=true}。令 E_t 为 contacts 同 run/step 中 layer∈{h,s,w,c} 的无向对去重且两端在 A_t。对 i∈A_t，x_i,t=|{j∈I_t:(i,j)∈E_t,j≠i}|；无接触或接触者均非 infectious 时计 0。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "infectious_contact_exposure"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无感染性接触者时计为 0；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对每个观测个体的潜在感染性接触伙伴数取均值，得到逐步平均暴露数序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "infectious_contact_exposure"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民接触到的感染性伙伴数，因此是微观变量。"
+      },
+      "contact_layers": [
+        "h",
+        "s",
+        "w",
+        "c"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_new_infection_indicator",
+      "name": "个体新感染指示",
+      "scale": "micro",
+      "phenomenon_id": "P1",
+      "description": "每个居民在当前步是否发生有来源的新感染事件，用于连接个体感染事件与城市疫情波动。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合。令 B_t={agent_id: events 中 run_id 相同、step 相同、partner_id 非空}。对 i∈A_t，y_i,t=1 若 i∈B_t，否则 0；同一步同一 agent 多条事件仍取 1。partner_id 为空的种子/非来源感染不计入 B_t。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "events": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "new_infection_indicator"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无事件时个体取 0；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对观测个体的新感染指示取均值，得到每个 run 的逐步人均有来源新感染比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "new_infection_indicator"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民是否经历感染事件，因此是微观变量；聚合后的人均感染比例不是固定系统计数本身。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_diagnosed_indicator",
+      "name": "个体已诊断状态",
+      "scale": "micro",
+      "phenomenon_id": "P10",
+      "description": "每个居民在当前快照中是否已诊断，用于刻画识别覆盖和监测缺口在个体层面的分布。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step、agent_id 非空的 agent_states 行，value_i,t=1 若 diagnosed=true，否则 0。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "diagnosed"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "diagnosed_indicator"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "每个观测个体均有 0/1 值；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对个体已诊断指示取均值，得到逐步已诊断人口比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "diagnosed_indicator"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的诊断状态，因此是微观变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_quarantined_indicator",
+      "name": "个体隔离状态",
+      "scale": "micro",
+      "phenomenon_id": "P7",
+      "description": "每个居民在当前快照中是否处于隔离状态，用于刻画隔离行为在个体层面的实施。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step、agent_id 非空的 agent_states 行，value_i,t=1 若 quarantined=true，否则 0。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "quarantined"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "quarantined_indicator"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "每个观测个体均有 0/1 值；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对个体隔离指示取均值，得到逐步隔离人口比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "quarantined_indicator"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的隔离状态，因此是微观变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "micro_cumulative_secondary_infections",
+      "name": "个体累计续发感染数",
+      "scale": "micro",
+      "phenomenon_id": "P9",
+      "description": "每个居民截至当前步作为感染源产生的有来源续发感染事件累计数，用于刻画个体传播贡献的过度离散。观测单位是单个居民，属于微观个体层。",
+      "mathematical_definition": "对每个 run_id、step t，令 A_t 为 agent_states 中 agent_id 非空的个体集合。对 i∈A_t，C_i,t=|{e∈events:e.run_id=run_id,e.partner_id=i,e.step≤t}|。所有 i∈A_t 均定义，C=0 保留。",
+      "observation_unit": "individual resident",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "events": [
+          "run_id",
+          "step",
+          "partner_id"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "cumulative_secondary_infections"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无续发事件时个体计为 0；无观测个体时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step 分组，对观测个体的累计续发感染数取均值，得到逐步人均累计续发感染数序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "cumulative_secondary_infections"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是单个居民的累计传播贡献，因此是微观变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_household_size",
+      "name": "家庭样连通分量规模",
+      "scale": "meso",
+      "phenomenon_id": "P3",
+      "description": "在每个采样步，以家庭层 h 的潜在接触边构造无向连通分量，作为当步家庭样群体；分量规模刻画家庭聚集结构。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的集合；E_h,t 为 contacts 中 layer='h' 的行按无向对去重且两端在 A_t 的边集。仅保留由 E_h,t 连通的、至少含一条边的分量 C，不加入孤立未参与者；成员为边的端点并集。对每个 C，value_C=|C|。若 E_h,t 为空则无分量，该 run/step 的组级序列为空。组内标识 group_id='h:'+min(C) 的十进制字符串，仅在该 run/step 内定义，不做跨步匹配。",
+      "observation_unit": "household-like connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "household_size"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "只对当步实际存在的家庭层连通分量计算；无分量时该 run/step 的分析值为缺失。",
+        "analysis_definition": "按 run_id 和 step，对各家庭层连通分量的成员数取中位数，得到逐步典型家庭样分量规模序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "median",
+          "aggregation_missing": "observed",
+          "features": [
+            "household_size"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "分析对象是当步构造的家庭层连通分量，而不是单个居民，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "h"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_household_infectious_fraction",
+      "name": "家庭样连通分量活动性感染比例",
+      "scale": "meso",
+      "phenomenon_id": "P3",
+      "description": "在每个采样步，对每个家庭层连通分量计算当前感染性成员占比，刻画家庭内持续传播与聚集性感染。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "按 meso_household_size 的规则在每个 run_id、step 构造家庭层无向连通分量 C；对每个 C，value_C=count(i∈C: infectious_i,t=true)/|C|，其中 |C|>0。若该 run/step 无分量则无组级值。",
+      "observation_unit": "household-like connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "active_infectious_fraction"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无分量的 run/step 分析值为缺失；分量内无人感染时该分量值为 0 并参与均值。",
+        "analysis_definition": "按 run_id 和 step，对家庭层连通分量的活动性感染比例取均值，得到逐步家庭样分量平均感染比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "active_infectious_fraction"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是家庭层连通分量内的感染比例，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "h"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_household_new_infection_count",
+      "name": "家庭样连通分量新增感染数",
+      "scale": "meso",
+      "phenomenon_id": "P3",
+      "description": "在每个采样步，对每个家庭层连通分量统计该步发生在分量内部的家庭层有来源感染事件数，刻画家庭内续发感染。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "按 meso_household_size 的规则在每个 run_id、step 构造家庭层无向连通分量 C。对每个 C，value_C=|{e∈events:e.run_id=run_id,e.step=step,e.partner_id 非空,e.layer='h',e.agent_id∈C,e.partner_id∈C}|。无相关事件时计 0。",
+      "observation_unit": "household-like connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ],
+        "events": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "new_infection_count"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无分量的 run/step 分析值为缺失；分量内无相关事件时计 0 并参与均值。",
+        "analysis_definition": "按 run_id 和 step，对家庭层连通分量的分量内家庭层新增感染数取均值，得到逐步家庭样分量平均新增感染数序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "new_infection_count"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是家庭层连通分量内部的事件计数，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "h"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_school_infectious_fraction",
+      "name": "学校样连通分量活动性感染比例",
+      "scale": "meso",
+      "phenomenon_id": "P2",
+      "description": "在每个采样步，以学校层 s 的潜在接触边构造连通分量，并计算分量内活动性感染比例，刻画学校环境中的局部聚集。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "对每个 run_id、step，构造 contacts 中 layer='s' 的无向对去重边集且两端在 agent_states 的 A_t 中；仅保留至少一条边的连通分量 C。对每个 C，value_C=count(i∈C: infectious_i,t=true)/|C|。无 s 分量时无组级值。",
+      "observation_unit": "school-like connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "active_infectious_fraction"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无学校层分量的 run/step 分析值为缺失；分量内无感染时计 0 并参与均值。",
+        "analysis_definition": "按 run_id 和 step，对学校层连通分量的活动性感染比例取均值，得到逐步学校样分量平均感染比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "active_infectious_fraction"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是学校层连通分量内的感染比例，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "s"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_workplace_infectious_fraction",
+      "name": "工作场所样连通分量活动性感染比例",
+      "scale": "meso",
+      "phenomenon_id": "P2",
+      "description": "在每个采样步，以工作层 w 的潜在接触边构造连通分量，并计算分量内活动性感染比例，刻画工作场所中的局部聚集。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "对每个 run_id、step，构造 contacts 中 layer='w' 的无向对去重边集且两端在 agent_states 的 A_t 中；仅保留至少一条边的连通分量 C。对每个 C，value_C=count(i∈C: infectious_i,t=true)/|C|。无 w 分量时无组级值。",
+      "observation_unit": "workplace-like connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "active_infectious_fraction"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无工作层分量的 run/step 分析值为缺失；分量内无感染时计 0 并参与均值。",
+        "analysis_definition": "按 run_id 和 step，对工作层连通分量的活动性感染比例取均值，得到逐步工作场所样分量平均感染比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "active_infectious_fraction"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是工作层连通分量内的感染比例，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "w"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_community_infectious_fraction",
+      "name": "社区样连通分量活动性感染比例",
+      "scale": "meso",
+      "phenomenon_id": "P2",
+      "description": "在每个采样步，以社区层 c 的潜在接触边构造连通分量，并计算分量内活动性感染比例，刻画社区活动中的局部聚集。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "对每个 run_id、step，构造 contacts 中 layer='c' 的无向对去重边集且两端在 agent_states 的 A_t 中；仅保留至少一条边的连通分量 C。对每个 C，value_C=count(i∈C: infectious_i,t=true)/|C|。无 c 分量时无组级值。",
+      "observation_unit": "community-like connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "active_infectious_fraction"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无社区层分量的 run/step 分析值为缺失；分量内无感染时计 0 并参与均值。",
+        "analysis_definition": "按 run_id 和 step，对社区层连通分量的活动性感染比例取均值，得到逐步社区样分量平均感染比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "active_infectious_fraction"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是社区层连通分量内的感染比例，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "c"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_layer_infection_episode_count",
+      "name": "层-窗口感染事件计数",
+      "scale": "meso",
+      "phenomenon_id": "P2",
+      "description": "对每个接触层和窗口终点，构造近期该社会活动环境中的有来源感染事件集合，计数刻画层-窗口集体感染事件规模。分析对象是层-窗口事件集合，属于中间集体过程层。",
+      "mathematical_definition": "常数 W=7，配置键 layer_episode_window_steps，默认 7。对每个 run_id、窗口终点 step=t、层 L∈{h,s,w,c}，有效窗口为 [max(0,t-W+1),t]；定义 E_{L,t}={e∈events:e.run_id=run_id,e.partner_id 非空,e.layer=L,max(0,t-W+1)≤e.step≤t}。value_{L,t}=|E_{L,t}|；无事件时为 0。窗口不跨 run_id。",
+      "observation_unit": "contact-layer infection episode",
+      "time_coordinate": "step",
+      "required_data": {
+        "events": [
+          "run_id",
+          "step",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "layer"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 7,
+        "output_features": [
+          "infection_count"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 4,
+        "missing_policy": "四层 h,s,w,c 在每一步均定义；无事件层计 0；不同 run 分开。",
+        "analysis_definition": "按 run_id 和窗口终点 step，为四个固定层 h,s,w,c 各产生一个窗口感染事件计数；不跨层聚合，分析序列保留四维层向量。",
+        "mapping": {
+          "kind": "entity_vector",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "infection_count"
+          ],
+          "entity_ids": [
+            "h",
+            "s",
+            "w",
+            "c"
+          ],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "分析对象是接触层与时间窗口形成的集体感染事件集合，不是单个居民，因此是中间集体过程层变量。"
+      },
+      "contact_layers": [
+        "h",
+        "s",
+        "w",
+        "c"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "meso_all_layer_component_infectious_fraction",
+      "name": "跨场所连通分量活动性感染比例",
+      "scale": "meso",
+      "phenomenon_id": "P8",
+      "description": "在每个采样步，用全部接触层构造跨场所无向连通分量，作为当步接触社区；分量内活动性感染比例刻画跨场所局部负担。分析对象是连通分量，属于中间群体层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的集合；E_all,t 为 contacts 中 layer∈{h,s,w,c} 的行按无向对去重、同一无向对跨层只保留一次、且两端在 A_t 的边集。仅保留至少一条边的连通分量 C，不加入孤立未参与者。对每个 C，value_C=count(i∈C: infectious_i,t=true)/|C|。若 E_all,t 为空则无组级值。组内标识 group_id='all:'+min(C)，仅在该 run/step 内定义，不跨步匹配。",
+      "observation_unit": "cross-setting connected component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "group_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "active_infectious_fraction"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无跨场所分量的 run/step 分析值为缺失；分量内无感染时计 0 并参与均值。",
+        "analysis_definition": "按 run_id 和 step，对跨场所连通分量的活动性感染比例取均值，得到逐步跨场所接触社区平均感染比例序列。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "active_infectious_fraction"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "分析对象是由多个接触层连接形成的中间接触社区分量，不是单个居民，因此是中间群体层变量。"
+      },
+      "contact_layers": [
+        "h",
+        "s",
+        "w",
+        "c"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_cumulative_infection_fraction",
+      "name": "累计感染比例",
+      "scale": "macro",
+      "phenomenon_id": "P1",
+      "description": "全市居民中曾经感染的比例，反映城市疫情累计规模。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合。对 i∈A_t，ever_infected_i,t=1 若 exposed、infectious、symptomatic、severe、critical、recovered、dead 任一为 true，否则 0。value_t=sum_{i∈A_t} ever_infected_i,t/|A_t|；若 |A_t|=0 则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "exposed",
+          "infectious",
+          "symptomatic",
+          "severe",
+          "critical",
+          "recovered",
+          "dead"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "cumulative_infection_fraction"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无人口快照时该 run/step 的分析值为缺失；不填补、不插值。",
+        "analysis_definition": "对每个 run_id 和 step 直接取得按全市居民计算的累计感染比例，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "cumulative_infection_fraction"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市人口累计感染占比，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_new_infection_growth_rate",
+      "name": "有来源新增感染增长率",
+      "scale": "macro",
+      "phenomenon_id": "P1",
+      "description": "全市有来源新增感染数在 7 步回看窗口上的平均每步相对变化，用于表征疫情上升、平台或下降阶段。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "常数 W=7，配置键 growth_lookback_steps，默认 7。对每个 run_id、step t，令 N_t=count(e∈events:e.run_id=run_id,e.step=t,e.partner_id 非空)。若 t<W 或 N_{t-W}=0，则 value_t 缺失；否则 value_t=(N_t-N_{t-W})/(W*N_{t-W})。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "events": [
+          "run_id",
+          "step",
+          "partner_id"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 7,
+        "output_features": [
+          "per_step_growth_rate"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "回看窗口不足或分母为零时保留为缺失；不将早期缺失补零。",
+        "analysis_definition": "对每个 run_id 和 step 直接取得按公式计算的平均每步增长率，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "per_step_growth_rate"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市新增感染事件的时间变化，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_symptomatic_share",
+      "name": "有症状占感染性人群比例",
+      "scale": "macro",
+      "phenomenon_id": "P4",
+      "description": "全市当前有症状人数占当前感染性人数的比例，反映疾病过程构成。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，取 model_states 的系统行（agent_id 为空）。若 infectious>0，value=symptomatic/infectious；否则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "model_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious",
+          "symptomatic"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "symptomatic_share"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "infectious=0 或无系统行时该 run/step 的分析值为缺失；不补零。",
+        "analysis_definition": "对每个 run_id 和 step 直接取得有症状人数与感染性人数的比值，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "symptomatic_share"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市疾病状态构成，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_severe_critical_share",
+      "name": "重症/危重症占感染性人群比例",
+      "scale": "macro",
+      "phenomenon_id": "P4",
+      "description": "全市当前重症与危重症人数占当前感染性人数的比例，反映疾病严重程度负担。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，取 model_states 的系统行。若 infectious>0，value=(severe+critical)/infectious；否则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "model_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious",
+          "severe",
+          "critical"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "severe_critical_share"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "infectious=0 或无系统行时该 run/step 的分析值为缺失；不补零。",
+        "analysis_definition": "对每个 run_id 和 step 直接取得重症与危重症合计占感染性人数的比例，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "severe_critical_share"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市重症负担构成，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_diagnosed_share_of_infectious",
+      "name": "感染性人群中已诊断比例",
+      "scale": "macro",
+      "phenomenon_id": "P10",
+      "description": "全市当前感染性居民中已被诊断的比例，反映识别覆盖和监测缺口。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合；D_t={i∈A_t:infectious_i,t=true}。若 |D_t|>0，value=count(i∈D_t:diagnosed_i,t=true)/|D_t|；否则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious",
+          "diagnosed"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "diagnosed_share_of_infectious"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "当前无感染性个体时该 run/step 的分析值为缺失；不补零、不插值。",
+        "analysis_definition": "对每个 run_id 和 step 直接取得感染性人群中已诊断比例，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "diagnosed_share_of_infectious"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市感染性人群的诊断覆盖，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_median_detection_delay",
+      "name": "诊断延迟中位数",
+      "scale": "macro",
+      "phenomenon_id": "P5",
+      "description": "已诊断居民从感染性开始到诊断的时间延迟中位数，反映未及时识别感染者的持续传播窗口。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的个体集合。纳入 i∈A_t 若 diagnosed_i,t=true、date_infectious 与 date_diagnosed 均非空、且 date_diagnosed≥date_infectious。delay_i=date_diagnosed-date_infectious（原生天数单位）。value_t=median({delay_i})；若无合格个体则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "diagnosed",
+          "date_infectious",
+          "date_diagnosed"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "median_detection_delay_days"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无合格诊断个体时该 run/step 的分析值为缺失；负延迟不纳入。",
+        "analysis_definition": "对每个 run_id 和 step，对当前已诊断且时间字段合格的个体计算诊断减感染性开始天数，取中位数，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "median_detection_delay_days"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市已诊断人群的延迟分布汇总，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_quarantine_coverage",
+      "name": "隔离人口覆盖率",
+      "scale": "macro",
+      "phenomenon_id": "P7",
+      "description": "全市当前被标记隔离的人数占总人口比例，反映隔离措施的总体实施强度。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，取 model_states 的系统行。若 population>0，value=quarantined/population；否则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "model_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "population",
+          "quarantined"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "quarantine_coverage"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "population=0 或无系统行时该 run/step 的分析值为缺失；不补零。",
+        "analysis_definition": "对每个 run_id 和 step 直接取得隔离人数占总人口比例，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "quarantine_coverage"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市人口的隔离覆盖，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_quarantine_contact_degree_ratio",
+      "name": "隔离者与非隔离者接触度比",
+      "scale": "macro",
+      "phenomenon_id": "P7",
+      "description": "全市被隔离者平均接触层度数与非隔离者平均接触层度数之比，反映行为改变和隔离对接触机会的系统性差异。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的集合。对每个 L∈{h,s,w,c}，E_L,t 为 contacts 中 layer=L 的无向对去重且两端在 A_t。个体度数 d_i,t=sum_{L∈{h,s,w,c}} |{j:(i,j)∈E_L,t,j≠i}|，同一伙伴出现在多个层分别计入对应层。令 Q_t={i∈A_t:quarantined_i,t=true}，U_t=A_t\\Q_t。若 Q_t、U_t 均非空且 mean_{i∈U_t}d_i,t>0，value=mean_{i∈Q_t}d_i,t/mean_{i∈U_t}d_i,t；否则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "quarantined"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "quarantined_to_unquarantined_contact_ratio"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "任一比较组为空或非隔离组平均度数为 0 时该 run/step 的分析值为缺失；无接触边计 0。",
+        "analysis_definition": "对每个 run_id 和 step，计算隔离组平均接触层度数除以非隔离组平均接触层度数，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "quarantined_to_unquarantined_contact_ratio"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市隔离组与非隔离组的接触机会对比，因此是宏观系统变量。"
+      },
+      "contact_layers": [
+        "h",
+        "s",
+        "w",
+        "c"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_age_infection_dispersion",
+      "name": "年龄组感染率离散度",
+      "scale": "macro",
+      "phenomenon_id": "P4",
+      "description": "全市不同年龄组累计感染率的变异系数，反映感染负担在年龄人群间的不均衡。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "年龄分组由配置键 age_band_edges 给出，默认 [0,18,65]，形成 [0,18)、[18,65)、[65,∞)。对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空且 age 非空的个体；ever_infected_i,t 为 exposed、infectious、symptomatic、severe、critical、recovered、dead 任一为 true。对每组 b，N_b=count(i∈A_t:age_i∈b)，I_b=count(i∈A_t:age_i∈b 且 ever_infected_i,t=1)，r_b=I_b/N_b 当 N_b>0。令 B' 为 N_b>0 的组数。若 B'<2 或 mean_r=sum_b r_b/B'=0，则缺失；否则 SD=sqrt(sum_b (r_b-mean_r)^2/B')，value=SD/mean_r。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "age",
+          "exposed",
+          "infectious",
+          "symptomatic",
+          "severe",
+          "critical",
+          "recovered",
+          "dead"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "age_infection_rate_cv"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "年龄缺失者不进入任何年龄组；非空年龄组少于两个或平均感染率为 0 时该 run/step 的分析值为缺失。",
+        "analysis_definition": "对每个 run_id 和 step，按固定年龄组计算累计感染率，再在非空年龄组上计算总体标准差与均值之比，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "age_infection_rate_cv"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市年龄组之间的感染负担离散程度，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_secondary_infection_dispersion",
+      "name": "续发感染离散指数",
+      "scale": "macro",
+      "phenomenon_id": "P9",
+      "description": "在成熟感染源队列中，个体续发感染数的方差与均值之比，用于刻画传播过度离散和潜在超级传播。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "常数 W=14，配置键 secondary_window_steps，默认 14。对每个 run_id、step t、每个 agent i，定义 τ_i=min{e.step:e∈events,e.run_id=run_id,e.agent_id=i,e.partner_id 非空}；无此事件的 i 不进入感染源队列。成熟源集合 M_t={i:τ_i≤t-W}。对 i∈M_t，c_i(t)=count(e∈events:e.run_id=run_id,e.partner_id=i,τ_i<e.step≤τ_i+W)。令 M=|M_t|；若 M<2 或 μ=sum_{i∈M_t}c_i(t)/M=0，则缺失；否则 σ²=sum_{i∈M_t}(c_i(t)-μ)^2/M，value=σ²/μ。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "events": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 14,
+        "output_features": [
+          "secondary_infection_dispersion_index"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "成熟感染源少于两个或平均续发数 0 时该 run/step 的分析值为缺失；无续发事件的成熟源以 0 计入。",
+        "analysis_definition": "对每个 run_id 和 step，在感染后观察窗口已完成的有来源感染源队列中计算续发感染数的方差除以均值，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "secondary_infection_dispersion_index"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市感染源续发数的分布离散程度，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "unavailable",
+      "failure_reason": "Historical excluded node. The original worker diagnostic is preserved in the private frozen archive."
+    },
+    {
+      "node_id": "macro_cross_layer_incidence_entropy",
+      "name": "跨层新增感染熵",
+      "scale": "macro",
+      "phenomenon_id": "P2",
+      "description": "全市当步有来源新增感染事件在家庭、学校、工作场所和社区四层之间的分布熵，刻画感染事件跨社会活动环境的集中或分散。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step t，对 L∈{h,s,w,c}，N_L=count(e∈events:e.run_id=run_id,e.step=t,e.partner_id 非空,e.layer=L)。令 N=sum_L N_L。若 N=0 则缺失；否则 p_L=N_L/N，H=-sum_{L:p_L>0} p_L ln(p_L)，value=H/ln(4)。0≤value≤1，单一层集中时为 0，四层均匀时为 1。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "events": [
+          "run_id",
+          "step",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "layer_incidence_entropy"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "当步无有来源感染事件时该 run/step 的分析值为缺失；不将空分布定义为 0。",
+        "analysis_definition": "对每个 run_id 和 step，计算四层有来源新增感染事件分布的归一化 Shannon 熵，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "layer_incidence_entropy"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市感染事件跨社会活动层的分布，因此是宏观系统变量。"
+      },
+      "contact_layers": [
+        "h",
+        "s",
+        "w",
+        "c"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_community_prevalence_dispersion",
+      "name": "社区分量感染比例离散度",
+      "scale": "macro",
+      "phenomenon_id": "P8",
+      "description": "全市社区层连通分量之间活动性感染比例的变异系数，反映不同社区局部负担和传播异步性。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的集合；E_c,t 为 contacts 中 layer='c' 的无向对去重且两端在 A_t。仅保留至少一条边的连通分量 C。对每个 C，p_C=count(i∈C:infectious_i,t=true)/|C|。令 B 为分量数，若 B<2 或 pbar=sum_C p_C/B=0，则缺失；否则 SD=sqrt(sum_C(p_C-pbar)^2/B)，value=SD/pbar。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "infectious"
+        ],
+        "contacts": [
+          "run_id",
+          "step",
+          "agent_id",
+          "partner_id",
+          "layer"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "community_prevalence_cv"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "社区层分量少于两个或平均感染比例为 0 时该 run/step 的分析值为缺失；零感染分量参与计算。",
+        "analysis_definition": "对每个 run_id 和 step，在社区层连通分量上计算活动性感染比例的总体标准差与均值之比，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "community_prevalence_cv"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市社区分量之间的感染负担离散程度，因此是宏观系统变量。"
+      },
+      "contact_layers": [
+        "c"
+      ],
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "macro_known_contact_quarantine_share",
+      "name": "密切接触者隔离比例",
+      "scale": "macro",
+      "phenomenon_id": "P6",
+      "description": "已追踪为密切接触者的人群中实际处于隔离状态的比例，反映追踪和隔离执行差异。观测单位是全市系统，属于宏观系统层。",
+      "mathematical_definition": "对每个 run_id、step，令 A_t 为 agent_states 中 agent_id 非空的集合；D_t={i∈A_t:known_contact_i,t=true}。若 |D_t|>0，value=count(i∈D_t:quarantined_i,t=true)/|D_t|；否则缺失。",
+      "observation_unit": "city population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "known_contact",
+          "quarantined"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "known_contact_quarantine_share"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "当步无 known_contact=true 个体时该 run/step 的分析值为缺失；不补零。",
+        "analysis_definition": "对每个 run_id 和 step，计算 known_contact=true 个体中 quarantined=true 的比例，形成系统级逐步序列。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "known_contact_quarantine_share"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "测量对象是全市追踪人群的隔离执行比例，因此是宏观系统变量。"
+      },
+      "contact_layers": [],
+      "implementation_status": "available"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "active_infectious_load->daily_new_infections",
+      "source": "active_infectious_load",
+      "target": "daily_new_infections",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "活动性感染者构成传播源，其规模上升会提高下一步通过接触产生的新感染事件数。"
+    },
+    {
+      "edge_id": "daily_new_infections->active_infectious_load",
+      "source": "daily_new_infections",
+      "target": "active_infectious_load",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "新感染者经过潜伏和疾病进展后转为感染性状态，后续抬升活动性感染载量。"
+    },
+    {
+      "edge_id": "active_infectious_load->micro_infectious_contact_exposure",
+      "source": "active_infectious_load",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "城市活动性感染人数增加会提高个体在接触网络中遇到感染性伙伴的概率。"
+    },
+    {
+      "edge_id": "micro_infectious_contact_exposure->micro_new_infection_indicator",
+      "source": "micro_infectious_contact_exposure",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "个体暴露于更多活动性感染者会提高下一步发生有来源新感染的概率。"
+    },
+    {
+      "edge_id": "micro_new_infection_indicator->daily_new_infections",
+      "source": "micro_new_infection_indicator",
+      "target": "daily_new_infections",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "个体新感染事件汇总为系统每日新增感染，微观事件增加会推高系统计数。"
+    },
+    {
+      "edge_id": "micro_new_infection_indicator->active_infectious_load",
+      "source": "micro_new_infection_indicator",
+      "target": "active_infectious_load",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "个体新感染后经疾病进展转为感染性，后续增加活动性感染载量。"
+    },
+    {
+      "edge_id": "micro_new_infection_indicator->macro_cumulative_infection_fraction",
+      "source": "micro_new_infection_indicator",
+      "target": "macro_cumulative_infection_fraction",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "每个新感染事件都会累积到城市曾感染比例中。"
+    },
+    {
+      "edge_id": "daily_new_infections->macro_cumulative_infection_fraction",
+      "source": "daily_new_infections",
+      "target": "macro_cumulative_infection_fraction",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "每日新增感染持续累积，推高城市累计感染比例。"
+    },
+    {
+      "edge_id": "daily_new_infections->macro_new_infection_growth_rate",
+      "source": "daily_new_infections",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "新增感染计数的变化进入增长率计算，并塑造后续增长趋势。"
+    },
+    {
+      "edge_id": "active_infectious_load->macro_new_infection_growth_rate",
+      "source": "active_infectious_load",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "活动性感染池通过驱动后续新增感染改变增长率。"
+    },
+    {
+      "edge_id": "macro_new_infection_growth_rate->active_infectious_load",
+      "source": "macro_new_infection_growth_rate",
+      "target": "active_infectious_load",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "增长率上升意味着传播加速，后续活动性感染池扩大。"
+    },
+    {
+      "edge_id": "macro_cumulative_infection_fraction->daily_new_infections",
+      "source": "macro_cumulative_infection_fraction",
+      "target": "daily_new_infections",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "累计感染比例升高导致易感者耗竭，后续新增感染受到抑制。"
+    },
+    {
+      "edge_id": "macro_cumulative_infection_fraction->active_infectious_load",
+      "source": "macro_cumulative_infection_fraction",
+      "target": "active_infectious_load",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "易感池耗竭降低传播，后续活动性感染载量下降。"
+    },
+    {
+      "edge_id": "macro_cumulative_infection_fraction->macro_new_infection_growth_rate",
+      "source": "macro_cumulative_infection_fraction",
+      "target": "macro_new_infection_growth_rate",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "累计感染比例改变易感者比例，从而约束新增感染的相对增长。"
+    },
+    {
+      "edge_id": "micro_home_contact_degree->micro_infectious_contact_exposure",
+      "source": "micro_home_contact_degree",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "家庭内持续接触伙伴增加，使个体更可能暴露于家庭中的活动性感染者。"
+    },
+    {
+      "edge_id": "micro_school_work_contact_degree->micro_infectious_contact_exposure",
+      "source": "micro_school_work_contact_degree",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "学校和工作场所接触伙伴越多，遇到感染性同学或同事的机会越高。"
+    },
+    {
+      "edge_id": "micro_community_contact_degree->micro_infectious_contact_exposure",
+      "source": "micro_community_contact_degree",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "社区活动接触越广，潜在感染性接触暴露越多。"
+    },
+    {
+      "edge_id": "micro_home_contact_degree->meso_household_infectious_fraction",
+      "source": "micro_home_contact_degree",
+      "target": "meso_household_infectious_fraction",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "家庭内接触度提高促进家庭内传播，后续抬高家庭样分量感染比例。"
+    },
+    {
+      "edge_id": "micro_school_work_contact_degree->meso_school_infectious_fraction",
+      "source": "micro_school_work_contact_degree",
+      "target": "meso_school_infectious_fraction",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "学校接触度增加促进学校内传播，后续提高学校样分量感染比例。"
+    },
+    {
+      "edge_id": "micro_school_work_contact_degree->meso_workplace_infectious_fraction",
+      "source": "micro_school_work_contact_degree",
+      "target": "meso_workplace_infectious_fraction",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "工作场所接触度增加促进工作场所内传播，后续提高工作场所样分量感染比例。"
+    },
+    {
+      "edge_id": "micro_community_contact_degree->meso_community_infectious_fraction",
+      "source": "micro_community_contact_degree",
+      "target": "meso_community_infectious_fraction",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "社区接触度增加促进社区内传播，后续提高社区样分量感染比例。"
+    },
+    {
+      "edge_id": "meso_household_infectious_fraction->micro_infectious_contact_exposure",
+      "source": "meso_household_infectious_fraction",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "家庭样分量感染比例越高，个体在家庭环境内暴露于感染性成员的概率越大。"
+    },
+    {
+      "edge_id": "meso_school_infectious_fraction->micro_infectious_contact_exposure",
+      "source": "meso_school_infectious_fraction",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "学校样分量感染比例越高，学校环境中的潜在暴露越大。"
+    },
+    {
+      "edge_id": "meso_workplace_infectious_fraction->micro_infectious_contact_exposure",
+      "source": "meso_workplace_infectious_fraction",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "工作场所样分量感染比例越高，工作环境中的潜在暴露越大。"
+    },
+    {
+      "edge_id": "meso_community_infectious_fraction->micro_infectious_contact_exposure",
+      "source": "meso_community_infectious_fraction",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "社区样分量感染比例越高，社区活动中的潜在暴露越大。"
+    },
+    {
+      "edge_id": "meso_all_layer_component_infectious_fraction->micro_infectious_contact_exposure",
+      "source": "meso_all_layer_component_infectious_fraction",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "跨场所连通分量整体感染比例越高，个体在多环境接触中遇到感染性伙伴的机会越大。"
+    },
+    {
+      "edge_id": "meso_household_size->meso_household_infectious_fraction",
+      "source": "meso_household_size",
+      "target": "meso_household_infectious_fraction",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "家庭样分量规模越大，成员间接触机会越多，感染比例更易上升。"
+    },
+    {
+      "edge_id": "meso_household_size->meso_household_new_infection_count",
+      "source": "meso_household_size",
+      "target": "meso_household_new_infection_count",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "家庭规模越大，单位时间内可发生的家庭内续发感染事件越多。"
+    },
+    {
+      "edge_id": "meso_household_infectious_fraction->meso_household_new_infection_count",
+      "source": "meso_household_infectious_fraction",
+      "target": "meso_household_new_infection_count",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "家庭内现有感染性成员越多，下一步家庭内续发感染事件越多。"
+    },
+    {
+      "edge_id": "meso_household_new_infection_count->meso_household_infectious_fraction",
+      "source": "meso_household_new_infection_count",
+      "target": "meso_household_infectious_fraction",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "家庭内新增感染经疾病进展转为感染性，后续抬高家庭分量感染比例。"
+    },
+    {
+      "edge_id": "meso_household_new_infection_count->daily_new_infections",
+      "source": "meso_household_new_infection_count",
+      "target": "daily_new_infections",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "家庭内新增感染事件汇总进入城市每日新增感染。"
+    },
+    {
+      "edge_id": "meso_school_infectious_fraction->daily_new_infections",
+      "source": "meso_school_infectious_fraction",
+      "target": "daily_new_infections",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "学校环境局部传播产生的新感染汇入城市每日新增。"
+    },
+    {
+      "edge_id": "meso_workplace_infectious_fraction->daily_new_infections",
+      "source": "meso_workplace_infectious_fraction",
+      "target": "daily_new_infections",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "工作场所局部传播产生的新感染汇入城市每日新增。"
+    },
+    {
+      "edge_id": "meso_community_infectious_fraction->daily_new_infections",
+      "source": "meso_community_infectious_fraction",
+      "target": "daily_new_infections",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "社区活动局部传播产生的新感染汇入城市每日新增。"
+    },
+    {
+      "edge_id": "meso_all_layer_component_infectious_fraction->daily_new_infections",
+      "source": "meso_all_layer_component_infectious_fraction",
+      "target": "daily_new_infections",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "跨场所接触社区感染比例越高，多环境传播产生的新感染越多。"
+    },
+    {
+      "edge_id": "meso_layer_infection_episode_count->daily_new_infections",
+      "source": "meso_layer_infection_episode_count",
+      "target": "daily_new_infections",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "近7步各接触层累积感染事件越多，表示局部传播活跃，后续产生新感染的风险更高。"
+    },
+    {
+      "edge_id": "meso_layer_infection_episode_count->macro_cross_layer_incidence_entropy",
+      "source": "meso_layer_infection_episode_count",
+      "target": "macro_cross_layer_incidence_entropy",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "近期各层事件构成影响当前新增感染在四层之间的分布，改变跨层新增感染熵。"
+    },
+    {
+      "edge_id": "micro_diagnosed_indicator->micro_quarantined_indicator",
+      "source": "micro_diagnosed_indicator",
+      "target": "micro_quarantined_indicator",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "个体被诊断后更可能在下一步进入隔离状态。"
+    },
+    {
+      "edge_id": "micro_quarantined_indicator->micro_school_work_contact_degree",
+      "source": "micro_quarantined_indicator",
+      "target": "micro_school_work_contact_degree",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "隔离减少学校和工作场所活动，下一步该环境接触度下降。"
+    },
+    {
+      "edge_id": "micro_quarantined_indicator->micro_community_contact_degree",
+      "source": "micro_quarantined_indicator",
+      "target": "micro_community_contact_degree",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "隔离减少社区活动，下一步社区接触度下降。"
+    },
+    {
+      "edge_id": "micro_quarantined_indicator->micro_infectious_contact_exposure",
+      "source": "micro_quarantined_indicator",
+      "target": "micro_infectious_contact_exposure",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "隔离减少与感染性伙伴接触，降低个体潜在暴露。"
+    },
+    {
+      "edge_id": "micro_diagnosed_indicator->macro_diagnosed_share_of_infectious",
+      "source": "micro_diagnosed_indicator",
+      "target": "macro_diagnosed_share_of_infectious",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "个体诊断状态汇总为感染性人群中的已诊断比例。"
+    },
+    {
+      "edge_id": "micro_quarantined_indicator->macro_quarantine_coverage",
+      "source": "micro_quarantined_indicator",
+      "target": "macro_quarantine_coverage",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "个体隔离状态汇总为城市隔离人口覆盖率。"
+    },
+    {
+      "edge_id": "macro_diagnosed_share_of_infectious->macro_quarantine_coverage",
+      "source": "macro_diagnosed_share_of_infectious",
+      "target": "macro_quarantine_coverage",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "感染性人群诊断比例提高会推动更多隔离措施落实，扩大隔离覆盖。"
+    },
+    {
+      "edge_id": "macro_diagnosed_share_of_infectious->macro_known_contact_quarantine_share",
+      "source": "macro_diagnosed_share_of_infectious",
+      "target": "macro_known_contact_quarantine_share",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "识别出的感染者增加会促进密切接触者追踪和密接隔离比例。"
+    },
+    {
+      "edge_id": "macro_quarantine_coverage->macro_quarantine_contact_degree_ratio",
+      "source": "macro_quarantine_coverage",
+      "target": "macro_quarantine_contact_degree_ratio",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "隔离覆盖扩大改变隔离者与非隔离者的平均接触度对比。"
+    },
+    {
+      "edge_id": "macro_quarantine_coverage->daily_new_infections",
+      "source": "macro_quarantine_coverage",
+      "target": "daily_new_infections",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "隔离覆盖提高减少有效接触，后续新增感染下降。"
+    },
+    {
+      "edge_id": "macro_quarantine_contact_degree_ratio->daily_new_infections",
+      "source": "macro_quarantine_contact_degree_ratio",
+      "target": "daily_new_infections",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "隔离者相对接触度越低，隔离对传播的抑制越强，后续新增感染减少。"
+    },
+    {
+      "edge_id": "macro_known_contact_quarantine_share->daily_new_infections",
+      "source": "macro_known_contact_quarantine_share",
+      "target": "daily_new_infections",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "密接者隔离比例提高缩短潜在传播链，后续新增感染下降。"
+    },
+    {
+      "edge_id": "macro_median_detection_delay->daily_new_infections",
+      "source": "macro_median_detection_delay",
+      "target": "daily_new_infections",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "诊断延迟越长，感染者在未被识别期继续接触传播，后续新增感染增加。"
+    },
+    {
+      "edge_id": "macro_median_detection_delay->macro_quarantine_coverage",
+      "source": "macro_median_detection_delay",
+      "target": "macro_quarantine_coverage",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "诊断延迟推迟隔离启动，降低及时隔离覆盖。"
+    },
+    {
+      "edge_id": "active_infectious_load->macro_median_detection_delay",
+      "source": "active_infectious_load",
+      "target": "macro_median_detection_delay",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "活动性感染人数增加挤占检测和诊断资源，导致诊断延迟上升。"
+    },
+    {
+      "edge_id": "active_infectious_load->macro_quarantine_coverage",
+      "source": "active_infectious_load",
+      "target": "macro_quarantine_coverage",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "感染负担上升促使公共卫生部门扩大隔离和防控覆盖。"
+    },
+    {
+      "edge_id": "macro_new_infection_growth_rate->macro_quarantine_coverage",
+      "source": "macro_new_infection_growth_rate",
+      "target": "macro_quarantine_coverage",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "新增感染增长加快触发更强公共卫生响应，提高隔离覆盖。"
+    },
+    {
+      "edge_id": "macro_quarantine_coverage->micro_quarantined_indicator",
+      "source": "macro_quarantine_coverage",
+      "target": "micro_quarantined_indicator",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "城市隔离措施覆盖扩大提高个体进入隔离状态的概率。"
+    },
+    {
+      "edge_id": "micro_age->micro_relative_susceptibility",
+      "source": "micro_age",
+      "target": "micro_relative_susceptibility",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "年龄通过健康状态差异影响个体相对易感性。"
+    },
+    {
+      "edge_id": "micro_age->micro_school_work_contact_degree",
+      "source": "micro_age",
+      "target": "micro_school_work_contact_degree",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "年龄决定学校和工作参与结构，影响学校与工作接触机会。"
+    },
+    {
+      "edge_id": "micro_age->micro_community_contact_degree",
+      "source": "micro_age",
+      "target": "micro_community_contact_degree",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "年龄相关的社会活动方式影响社区接触度。"
+    },
+    {
+      "edge_id": "micro_age->macro_symptomatic_share",
+      "source": "micro_age",
+      "target": "macro_symptomatic_share",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "年龄结构改变有症状感染在感染性人群中的构成。"
+    },
+    {
+      "edge_id": "micro_age->macro_severe_critical_share",
+      "source": "micro_age",
+      "target": "macro_severe_critical_share",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "较高年龄人群重症风险更高，经疾病进展后抬高重症和危重症占感染性人群比例。"
+    },
+    {
+      "edge_id": "micro_age->macro_age_infection_dispersion",
+      "source": "micro_age",
+      "target": "macro_age_infection_dispersion",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "年龄构成和年龄特异性风险造成不同年龄组感染率差异，影响年龄组感染率离散度。"
+    },
+    {
+      "edge_id": "micro_relative_susceptibility->micro_new_infection_indicator",
+      "source": "micro_relative_susceptibility",
+      "target": "micro_new_infection_indicator",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "相对易感性越高，暴露后发生新感染的概率越大。"
+    },
+    {
+      "edge_id": "micro_relative_susceptibility->macro_age_infection_dispersion",
+      "source": "micro_relative_susceptibility",
+      "target": "macro_age_infection_dispersion",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "易感性在人群中的差异会放大年龄组感染负担不均衡。"
+    },
+    {
+      "edge_id": "micro_relative_transmissibility->micro_cumulative_secondary_infections",
+      "source": "micro_relative_transmissibility",
+      "target": "micro_cumulative_secondary_infections",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "感染者相对传染性越高，后续累计产生的续发感染越多。"
+    },
+    {
+      "edge_id": "micro_relative_transmissibility->daily_new_infections",
+      "source": "micro_relative_transmissibility",
+      "target": "daily_new_infections",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "人群平均相对传染性提高会增加每个感染源产生的续发感染，推高每日新增。"
+    },
+    {
+      "edge_id": "active_infectious_load->macro_severe_critical_share",
+      "source": "active_infectious_load",
+      "target": "macro_severe_critical_share",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 2,
+      "semantic_rationale": "感染池扩大后重症和危重症人数经病程进展增加，抬高其占感染性人群比例。"
+    },
+    {
+      "edge_id": "macro_symptomatic_share->macro_diagnosed_share_of_infectious",
+      "source": "macro_symptomatic_share",
+      "target": "macro_diagnosed_share_of_infectious",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "有症状比例越高越容易就医和检测，感染性人群中诊断比例上升。"
+    },
+    {
+      "edge_id": "macro_severe_critical_share->macro_diagnosed_share_of_infectious",
+      "source": "macro_severe_critical_share",
+      "target": "macro_diagnosed_share_of_infectious",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "重症和危重症更容易被发现和诊断，提高感染性人群诊断比例。"
+    },
+    {
+      "edge_id": "meso_community_infectious_fraction->macro_community_prevalence_dispersion",
+      "source": "meso_community_infectious_fraction",
+      "target": "macro_community_prevalence_dispersion",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "社区分量感染比例上升并出现局部暴发差异时，社区间感染比例离散度提高。"
+    },
+    {
+      "edge_id": "meso_community_infectious_fraction->meso_all_layer_component_infectious_fraction",
+      "source": "meso_community_infectious_fraction",
+      "target": "meso_all_layer_component_infectious_fraction",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "社区层感染比例升高通过跨层接触抬升跨场所连通分量感染比例。"
+    },
+    {
+      "edge_id": "meso_household_infectious_fraction->meso_all_layer_component_infectious_fraction",
+      "source": "meso_household_infectious_fraction",
+      "target": "meso_all_layer_component_infectious_fraction",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "家庭内感染比例上升贡献跨场所连通分量的整体感染负担。"
+    },
+    {
+      "edge_id": "meso_school_infectious_fraction->meso_all_layer_component_infectious_fraction",
+      "source": "meso_school_infectious_fraction",
+      "target": "meso_all_layer_component_infectious_fraction",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "学校内感染比例上升通过跨层接触抬升跨场所连通分量感染比例。"
+    },
+    {
+      "edge_id": "meso_workplace_infectious_fraction->meso_all_layer_component_infectious_fraction",
+      "source": "meso_workplace_infectious_fraction",
+      "target": "meso_all_layer_component_infectious_fraction",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "工作场所内感染比例上升通过跨层接触抬升跨场所连通分量感染比例。"
+    }
+  ]
+}

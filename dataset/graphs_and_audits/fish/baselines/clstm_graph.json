@@ -1,0 +1,183 @@
+{
+  "edges": [
+    {
+      "source": "raw_mean_fright",
+      "target": "cluster_count",
+      "lag": 1,
+      "weight": 0.014178378507494926,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_vx",
+      "target": "global_polarization",
+      "lag": 1,
+      "weight": 0.02479596622288227,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_remaining",
+      "target": "raw_mean_fright",
+      "lag": 1,
+      "weight": 0.013441253453493118,
+      "relation_type": "directed"
+    },
+    {
+      "source": "startled_fraction",
+      "target": "raw_mean_fright",
+      "lag": 1,
+      "weight": 0.03956199437379837,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_vy",
+      "target": "raw_mean_heading",
+      "lag": 1,
+      "weight": 0.02595493756234646,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_sd_y",
+      "target": "raw_mean_heading",
+      "lag": 1,
+      "weight": 0.005744192749261856,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_fright",
+      "target": "raw_mean_remaining",
+      "lag": 1,
+      "weight": 0.03131192736327648,
+      "relation_type": "directed"
+    },
+    {
+      "source": "startled_fraction",
+      "target": "raw_mean_remaining",
+      "lag": 1,
+      "weight": 0.04993184842169285,
+      "relation_type": "directed"
+    },
+    {
+      "source": "global_polarization",
+      "target": "raw_mean_vx",
+      "lag": 1,
+      "weight": 0.082667276263237,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_fright",
+      "target": "raw_mean_vx",
+      "lag": 1,
+      "weight": 0.00811433419585228,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_x",
+      "target": "raw_mean_vx",
+      "lag": 1,
+      "weight": 0.007862076163291931,
+      "relation_type": "directed"
+    },
+    {
+      "source": "global_polarization",
+      "target": "raw_mean_vy",
+      "lag": 1,
+      "weight": 0.017146866768598557,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_fright",
+      "target": "raw_mean_x",
+      "lag": 1,
+      "weight": 0.006595395505428314,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_heading",
+      "target": "raw_mean_x",
+      "lag": 4,
+      "weight": 0.005633600056171417,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_vx",
+      "target": "raw_mean_x",
+      "lag": 4,
+      "weight": 0.022344596683979034,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_y",
+      "target": "raw_mean_x",
+      "lag": 1,
+      "weight": 0.014694951474666595,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_sd_y",
+      "target": "raw_mean_x",
+      "lag": 1,
+      "weight": 0.10778743773698807,
+      "relation_type": "directed"
+    },
+    {
+      "source": "cluster_count",
+      "target": "raw_sd_x",
+      "lag": 1,
+      "weight": 0.012878388166427612,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_fright",
+      "target": "raw_sd_x",
+      "lag": 2,
+      "weight": 0.005450069904327393,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_y",
+      "target": "raw_sd_x",
+      "lag": 1,
+      "weight": 0.04075464606285095,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_sd_y",
+      "target": "raw_sd_x",
+      "lag": 1,
+      "weight": 0.07169538736343384,
+      "relation_type": "directed"
+    },
+    {
+      "source": "global_polarization",
+      "target": "raw_sd_y",
+      "lag": 1,
+      "weight": 0.006527513265609741,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_heading",
+      "target": "raw_sd_y",
+      "lag": 1,
+      "weight": 0.005949333310127258,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_fright",
+      "target": "startled_fraction",
+      "lag": 1,
+      "weight": 0.028836351819336414,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_remaining",
+      "target": "startled_fraction",
+      "lag": 1,
+      "weight": 0.03055346105247736,
+      "relation_type": "directed"
+    }
+  ],
+  "backend": "component_lstm_group_proximal",
+  "atoms": [],
+  "joint": [],
+  "Noise_Scale": 1.0
+}

@@ -1,0 +1,162 @@
+{
+  "edges": [
+    {
+      "source": "macro_quarantine_coverage",
+      "target": "active_infectious_load",
+      "lag": 1,
+      "weight": 0.14885489117150347,
+      "relation_type": "directed"
+    },
+    {
+      "source": "meso_all_layer_component_infectious_fraction",
+      "target": "macro_cumulative_infection_fraction",
+      "lag": 4,
+      "weight": 0.05895027503120071,
+      "relation_type": "directed"
+    },
+    {
+      "source": "macro_symptomatic_share",
+      "target": "macro_diagnosed_share_of_infectious",
+      "lag": 1,
+      "weight": 0.11134300683882209,
+      "relation_type": "directed"
+    },
+    {
+      "source": "micro_diagnosed_indicator",
+      "target": "macro_known_contact_quarantine_share",
+      "lag": 4,
+      "weight": 0.15059468978507046,
+      "relation_type": "directed"
+    },
+    {
+      "source": "micro_diagnosed_indicator",
+      "target": "macro_quarantine_coverage",
+      "lag": 2,
+      "weight": 0.04985340544991531,
+      "relation_type": "directed"
+    },
+    {
+      "source": "macro_symptomatic_share",
+      "target": "macro_severe_critical_share",
+      "lag": 1,
+      "weight": 0.04366467915171355,
+      "relation_type": "directed"
+    },
+    {
+      "source": "meso_community_infectious_fraction",
+      "target": "meso_all_layer_component_infectious_fraction",
+      "lag": 1,
+      "weight": 0.25304407722012734,
+      "relation_type": "directed"
+    },
+    {
+      "source": "meso_workplace_infectious_fraction",
+      "target": "meso_all_layer_component_infectious_fraction",
+      "lag": 1,
+      "weight": 0.24136313559718675,
+      "relation_type": "directed"
+    },
+    {
+      "source": "micro_infectious_contact_exposure",
+      "target": "meso_all_layer_component_infectious_fraction",
+      "lag": 1,
+      "weight": 0.19974854050332091,
+      "relation_type": "directed"
+    },
+    {
+      "source": "micro_quarantined_indicator",
+      "target": "meso_community_infectious_fraction",
+      "lag": 4,
+      "weight": 0.1653207835464467,
+      "relation_type": "directed"
+    },
+    {
+      "source": "meso_community_infectious_fraction",
+      "target": "meso_household_infectious_fraction",
+      "lag": 1,
+      "weight": 0.19372711996255396,
+      "relation_type": "directed"
+    },
+    {
+      "source": "meso_household_new_infection_count",
+      "target": "meso_household_infectious_fraction",
+      "lag": 2,
+      "weight": 0.014297004661941906,
+      "relation_type": "directed"
+    },
+    {
+      "source": "meso_workplace_infectious_fraction",
+      "target": "meso_household_infectious_fraction",
+      "lag": 1,
+      "weight": 0.225920167128459,
+      "relation_type": "directed"
+    },
+    {
+      "source": "macro_cumulative_infection_fraction",
+      "target": "meso_household_new_infection_count",
+      "lag": 4,
+      "weight": 0.8425193776182109,
+      "relation_type": "directed"
+    },
+    {
+      "source": "meso_household_infectious_fraction",
+      "target": "meso_household_new_infection_count",
+      "lag": 4,
+      "weight": 0.7846667223694175,
+      "relation_type": "directed"
+    },
+    {
+      "source": "micro_quarantined_indicator",
+      "target": "meso_school_infectious_fraction",
+      "lag": 2,
+      "weight": 0.20942720285379984,
+      "relation_type": "directed"
+    },
+    {
+      "source": "micro_quarantined_indicator",
+      "target": "meso_workplace_infectious_fraction",
+      "lag": 4,
+      "weight": 0.23491051873568913,
+      "relation_type": "directed"
+    },
+    {
+      "source": "micro_quarantined_indicator",
+      "target": "micro_cumulative_secondary_infections",
+      "lag": 2,
+      "weight": 0.06463960543545244,
+      "relation_type": "directed"
+    },
+    {
+      "source": "meso_household_infectious_fraction",
+      "target": "micro_diagnosed_indicator",
+      "lag": 1,
+      "weight": 0.038882516947538866,
+      "relation_type": "directed"
+    },
+    {
+      "source": "active_infectious_load",
+      "target": "micro_infectious_contact_exposure",
+      "lag": 1,
+      "weight": 0.4449033739235685,
+      "relation_type": "directed"
+    },
+    {
+      "source": "meso_workplace_infectious_fraction",
+      "target": "micro_quarantined_indicator",
+      "lag": 1,
+      "weight": 0.11559220241647664,
+      "relation_type": "directed"
+    },
+    {
+      "source": "micro_diagnosed_indicator",
+      "target": "micro_quarantined_indicator",
+      "lag": 2,
+      "weight": 0.11538046515202142,
+      "relation_type": "directed"
+    }
+  ],
+  "backend": "linear_var_f_test",
+  "atoms": [],
+  "joint": [],
+  "Noise_Scale": 1.0
+}

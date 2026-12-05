@@ -1,0 +1,23 @@
+{
+  "edges": [
+    {
+      "source": "raw_mean_remaining",
+      "target": "startled_fraction",
+      "lag": 0,
+      "weight": 0.12947244661017399,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_remaining",
+      "target": "startled_fraction",
+      "lag": 4,
+      "weight": 0.11347903215030244,
+      "relation_type": "directed"
+    }
+  ],
+  "backend": "smooth_dynamic_notears",
+  "acyclicity_before_threshold": 0.0,
+  "atoms": [],
+  "joint": [],
+  "Noise_Scale": 1.0
+}

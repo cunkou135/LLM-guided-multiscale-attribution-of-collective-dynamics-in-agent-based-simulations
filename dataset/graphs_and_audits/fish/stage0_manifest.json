@@ -1,0 +1,120 @@
+{
+  "discovery_runs": [
+    {
+      "seed": 201,
+      "run_id": "e5cc2ad06fb3407ca3bca801b1f9478f",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/3abb338d9859a8afb3d3b5b2/e5cc2ad06fb3407ca3bca801b1f9478f",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 202,
+      "run_id": "f0b2b22c301f46f18de0182740184184",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/87d31ce354a2b34ca3353874/f0b2b22c301f46f18de0182740184184",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 203,
+      "run_id": "94f87306d4b34cba9d1abb4d2eff93d2",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/652400193cbe75eee5525bd9/94f87306d4b34cba9d1abb4d2eff93d2",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 204,
+      "run_id": "cf45bb9b4e114eadbe520122150c48dd",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/745b60deb8ac45b63ccd33e6/cf45bb9b4e114eadbe520122150c48dd",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 205,
+      "run_id": "911b50e8571546068d004931e34f4ba0",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/0173d34dd13f3a31c2576deb/911b50e8571546068d004931e34f4ba0",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 206,
+      "run_id": "60bdf8c98f3242b294dfe80b2ecaf695",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/d0c16cbd05124d9199fdbb79/60bdf8c98f3242b294dfe80b2ecaf695",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 207,
+      "run_id": "8b610e4506364042be93162573bac335",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/dde0ee520f832112478336a5/8b610e4506364042be93162573bac335",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 208,
+      "run_id": "dda770738180476ba82f108e3a0cc2e1",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/26e4e45de51b155bc1e95928/dda770738180476ba82f108e3a0cc2e1",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    }
+  ],
+  "test_runs": [
+    {
+      "seed": 301,
+      "run_id": "48d4fd246e37469e935e6ed2cd272745",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/33ab1b823754aa0262998765/48d4fd246e37469e935e6ed2cd272745",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 302,
+      "run_id": "3192e8a7331e467caba27c22a2615479",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/c37d5df400cb257c11ad9e2d/3192e8a7331e467caba27c22a2615479",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 303,
+      "run_id": "d7b2a76677ec457a8b52fa2923688fa5",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/caedcfaad3ff5abbc66b5bed/d7b2a76677ec457a8b52fa2923688fa5",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 304,
+      "run_id": "178194120fa242a2bb7b063b7b85f7fd",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/50fae805d055d37ffda39a86/178194120fa242a2bb7b063b7b85f7fd",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 305,
+      "run_id": "ace6e02f4c32474ca45d38cdd4d4de74",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/1b19654aa249ae84effc3dee/ace6e02f4c32474ca45d38cdd4d4de74",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 306,
+      "run_id": "33605bc86c2e4c208b73dbe7057685e5",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/0b9135b1181e278b240e0688/33605bc86c2e4c208b73dbe7057685e5",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 307,
+      "run_id": "d1ecd903db8244ffbd7c522351dff187",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/1c6622ef458f10cc595052a0/d1ecd903db8244ffbd7c522351dff187",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    },
+    {
+      "seed": 308,
+      "run_id": "f453e5fba0e740668515cacdb89ad640",
+      "directory": "abms_lab/nc_suite/results/step4_final/full/fish/trajectories/noise_1/f859f7d581c55938a49a02eb/f453e5fba0e740668515cacdb89ad640",
+      "contrast": false,
+      "Noise_Scale": 1.0
+    }
+  ],
+  "contrast_runs": [],
+  "exp3_baseline_runs": []
+}

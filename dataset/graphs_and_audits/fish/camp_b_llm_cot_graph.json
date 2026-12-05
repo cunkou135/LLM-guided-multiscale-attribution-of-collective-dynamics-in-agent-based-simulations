@@ -1,0 +1,1904 @@
+{
+  "nodes": [
+    {
+      "node_id": "global_polarization",
+      "name": "global polarization",
+      "scale": "macro",
+      "phenomenon_id": "school_fission",
+      "description": "Magnitude of the mean unit heading vector of all fish.",
+      "mathematical_definition": "Magnitude of the mean unit heading vector of all fish.",
+      "required_data": {
+        "agent_states": [
+          "step",
+          "role",
+          "heading"
+        ]
+      },
+      "observation_unit": "system",
+      "time_coordinate": "step",
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "Keep missing observations explicit; use observed entities for a mean.",
+        "analysis_definition": "Measured quantity at each recorded step.",
+        "mechanism_scale_rationale": "Defined from the organizational unit measured by the indicator.",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        }
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "startled_fraction",
+      "name": "startled fraction",
+      "scale": "macro",
+      "phenomenon_id": "school_fission",
+      "description": "Fraction of fish whose recorded action fright is positive.",
+      "mathematical_definition": "Fraction of fish whose recorded action fright is positive.",
+      "required_data": {
+        "agent_states": [
+          "step",
+          "role",
+          "fright"
+        ]
+      },
+      "observation_unit": "system",
+      "time_coordinate": "step",
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "Keep missing observations explicit; use observed entities for a mean.",
+        "analysis_definition": "Measured quantity at each recorded step.",
+        "mechanism_scale_rationale": "Defined from the organizational unit measured by the indicator.",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        }
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "cluster_count",
+      "name": "cluster count",
+      "scale": "macro",
+      "phenomenon_id": "school_fission",
+      "description": "Count of position-graph components at the configured Fish R_s radius.",
+      "mathematical_definition": "Count of position-graph components at the configured Fish R_s radius.",
+      "required_data": {
+        "agent_states": [
+          "step",
+          "role",
+          "x",
+          "y"
+        ]
+      },
+      "observation_unit": "system",
+      "time_coordinate": "step",
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "Keep missing observations explicit; use observed entities for a mean.",
+        "analysis_definition": "Measured quantity at each recorded step.",
+        "mechanism_scale_rationale": "Defined from the organizational unit measured by the indicator.",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        }
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "fish_nn_shark_dist",
+      "name": "最近鲨鱼距离",
+      "scale": "micro",
+      "phenomenon_id": "startle_wave",
+      "description": "微观：在给定运行与步上度量每条鱼到最近鲨鱼的个体威胁暴露，是直接受惊触发前的局部位置关系，观察单位是单条鱼而非群体。",
+      "mathematical_definition": "按 run_id=r 与 step=t 分组，对每条 role='fish' 的鱼 i，令 S 为同一 r,t 中 role='shark' 的主体集合；若 S 为空则该鱼-step 缺失，否则 d_i,t=min_{s∈S} sqrt((x_i-x_s)^2+(y_i-y_s)^2)。距离并列时按最小 shark agent_id 取一个最近鲨鱼；单位为模型距离单位。",
+      "observation_unit": "fish-step",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "原始鱼-step在无鲨鱼或该鱼无记录时缺失，不插补、不把缺失距离设为0；按 run-step 求均值时只使用具有有效 d_i,t 的鱼，若没有有效鱼则该分析值缺失。不同运行不合并。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有有效 d_i,t 的鱼 i 的 d_i,t 的算术平均，得到该步平均最近鲨鱼距离；d_i,t=min_s sqrt((x_i-x_s)^2+(y_i-y_s)^2)，保持模型距离单位。无有效鱼时分析值缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量是单条鱼到最近鲨鱼的局部威胁距离，观察单位是鱼-step，属于微观。为形成每 run-step 分析序列，对可观测鱼取均值，保留个体暴露的平均尺度与距离单位；缺失鱼不补0。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "fish_nn_fish_dist",
+      "name": "最近同类距离",
+      "scale": "micro",
+      "phenomenon_id": "density_redistribution",
+      "description": "微观：度量每条鱼与最近其他鱼的间距，刻画个体所处局部稀疏或拥挤程度；它是单鱼邻域统计，不构成介观群体。",
+      "mathematical_definition": "按 run_id=r 与 step=t 分组，对每条 role='fish' 的鱼 i，令 J 为同一 r,t 中 role='fish' 且 agent_id≠i 的鱼集合；若 J 为空则该鱼-step 缺失，否则 d_i,t=min_{j∈J} sqrt((x_i-x_j)^2+(y_i-y_j)^2)。距离并列时按最小 agent_id 选一个；单位为模型距离单位。",
+      "observation_unit": "fish-step",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "原始鱼-step在无其他鱼或该鱼无记录时缺失；按 run-step 求均值时只使用具有有效 d_i,t 的鱼，若没有有效鱼则该分析值缺失；不跨运行合并。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有有效 d_i,t 的鱼 i 的 d_i,t 的算术平均，得到该步平均最近同类距离；d_i,t=min_{j≠i, role='fish'} sqrt((x_i-x_j)^2+(y_i-y_j)^2)，保持模型距离单位。无有效鱼时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量针对单条鱼与最近其他鱼的局部间距，观察单位是鱼-step，属于微观。对可观测鱼取均值得到每 run-step 的平均局部间距，保留距离单位和稀疏或拥挤的个体邻域含义；不把无邻居当作距离0。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "fish_knn_alignment",
+      "name": "局部k近邻朝向一致度",
+      "scale": "micro",
+      "phenomenon_id": "directional_polarization",
+      "description": "微观：以每条鱼为中心，度量其k个最近同伴的平均朝向一致度，是个体局部社会信息，不把它重新标记为介观群体。",
+      "mathematical_definition": "令 k=config['analysis_knn_k']，默认8。按 run_id=r 与 step=t 分组，对每条 fish i，按欧氏距离选择其他鱼中最近的 n_i=min(k,N_fish-1) 条，距离并列按 agent_id 升序。令 u_j=(cos heading_j, sin heading_j)。若 n_i=0 则缺失；否则 a_i,t=sqrt((Σ_{j∈N_i} u_jx/n_i)^2+(Σ_{j∈N_i} u_jy/n_i)^2)，取值[0,1]。",
+      "observation_unit": "fish-step",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y",
+          "heading"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "原始鱼-step在没有其他鱼、该鱼 heading 缺失或该鱼无记录时缺失；k大于可用邻居数时使用全部可用邻居；按 run-step 求均值只使用具有有效 a_i,t 的鱼，若没有有效鱼则分析值缺失。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有有效 a_i,t 的鱼 i 的 a_i,t 的算术平均，得到该步平均局部k近邻朝向一致度；a_i,t=||(1/n_i)Σ_{j∈N_i} u_j||，保持[0,1]尺度。无有效鱼时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量是中心鱼自身k个最近同伴的平均朝向一致度，观察单位是鱼-step，属于微观局部社会信息。对可观测鱼取均值得到每 run-step 的平均局部对齐水平，保持[0,1]有界尺度；不把它重新标记为介观群体极化。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "fish_alarm_contact_degree",
+      "name": "受惊接触入度",
+      "scale": "micro",
+      "phenomenon_id": "startle_wave",
+      "description": "微观：统计步步初决策中被记录的受惊来源接触行数，刻画单条鱼接收到的局部受惊信号数量；contacts不是完整社会图，因此该量不是介观社区结构。",
+      "mathematical_definition": "按 run_id=r 与 step=t 分组，对每条鱼 i，c_i,t=Σ_{row∈contacts} 1[event_type='alarm_contact' 且 agent_id=i]。无接触记录时输出0；同一接收者同一步多个来源按行分别计数。单位：接触行/鱼-step。",
+      "observation_unit": "fish-step",
+      "time_coordinate": "step",
+      "required_data": {
+        "contacts": [
+          "run_id",
+          "step",
+          "event_type",
+          "agent_id"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "原始鱼-step计数 c_i,t 在同 run-step 的 contacts 可判定时保留，无 alarm_contact 行时该鱼计数为0；contacts 缺失或无法匹配时该鱼-step缺失；不跨运行插补。按 run-step 对有效 c_i,t 求和；无 alarm_contact 行时总和为0，contacts 整体缺失时分析值缺失。",
+        "analysis_definition": "对每个 run_id-step，将同一运行同一步所有有效接收鱼 i 的 c_i,t 相加，得到该步 alarm_contact 接触行总数；c_i,t=Σ_{row∈contacts} 1[event_type='alarm_contact' 且 agent_id=i]，保持接触行计数的可加单位。无接触行时为0；contacts 缺失时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "sum",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量是单条鱼接收到的受惊接触行数，观察单位是鱼-step，属于微观局部信号暴露。按 run-step 对接收鱼求和，保留接触行的可加计数单位并得到每步总接触暴露；该汇总仍来自逐鱼接触记录，不把 contacts 解释为完整社会图或介观社区。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "fish_direct_startle",
+      "name": "直接受惊指示",
+      "scale": "micro",
+      "phenomenon_id": "startle_wave",
+      "description": "微观：标识鱼在本步行动中是否采取直接受惊类型，是直接响应鲨鱼感知的个体行为，不是群体受惊比例。",
+      "mathematical_definition": "按 run_id=r 与 step=t 分组，对每条 role='fish' 的鱼 i，若 fright 缺失则缺失，否则 y_i,t=1[fright_i,t=1]。初始 step 0 的记录若 fright=0，则输出0。",
+      "observation_unit": "fish-step",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "fright"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "非鱼行或 fright 缺失时原始鱼-step缺失；0与1均按观测保留；按 run-step 求均值只使用 fright 可匹配的鱼，若没有有效鱼则分析值缺失；不跨运行插补。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有非缺失 fright 的鱼 i 的 y_i,t=1[fright_i,t=1] 的算术平均，得到该步采取直接受惊行动的鱼比例，保持[0,1]尺度。无有效鱼时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量记录单条鱼本步是否直接受惊，观察单位是鱼-step，属于微观个体行为。对可观测鱼取均值得到每 run-step 的直接受惊比例，保持[0,1]比例尺度；不把缺失 fright 当作未受惊。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "fish_social_startle",
+      "name": "社会性受惊指示",
+      "scale": "micro",
+      "phenomenon_id": "startle_wave",
+      "description": "微观：标识鱼在本步行动中是否采取社会性受惊类型，是受惊信号在个体层面发生的行动，不是群体传播总量。",
+      "mathematical_definition": "按 run_id=r 与 step=t 分组，对每条 role='fish' 的鱼 i，若 fright 缺失则缺失，否则 y_i,t=1[fright_i,t=2]。初始 step 0 的记录若 fright=0，则输出0。",
+      "observation_unit": "fish-step",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "fright"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "非鱼行或 fright 缺失时原始鱼-step缺失；按 run-step 求均值只使用 fright 可匹配的鱼，若没有有效鱼则分析值缺失；不跨运行插补。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有非缺失 fright 的鱼 i 的 y_i,t=1[fright_i,t=2] 的算术平均，得到该步采取社会性受惊行动的鱼比例，保持[0,1]尺度。无有效鱼时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量记录单条鱼本步是否社会性受惊，观察单位是鱼-step，属于微观个体行为。对可观测鱼取均值得到每 run-step 的社会性受惊比例，保持[0,1]比例尺度；不把缺失 fright 当作未受惊。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "fish_targeted",
+      "name": "被鲨鱼选为目标",
+      "scale": "micro",
+      "phenomenon_id": "collective_evasion_turn",
+      "description": "微观：标识某条鱼是否在同一步被任一鲨鱼的 target_id 选中，刻画个体被追逐暴露；它不描述全群规避转向。",
+      "mathematical_definition": "按 run_id=r 与 step=t 分组，对每条 role='fish' 的鱼 i，z_i,t=1 若存在同一 r,t 中 role='shark' 且 target_id=i 的行，否则 z_i,t=0。若该鱼行缺失则缺失；无鲨鱼时输出0。",
+      "observation_unit": "fish-step",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "target_id"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "鱼行缺失时原始鱼-step缺失；无鲨鱼或无目标时该鱼 z_i,t=0；按 run-step 求均值只使用具有有效 z_i,t 的鱼，若没有有效鱼则分析值缺失；不跨运行合并。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有有效 z_i,t 的鱼 i 的 z_i,t=1[∃ shark s: target_id_s,t=i] 的算术平均，得到该步被任一鲨鱼选为目标的鱼比例，保持[0,1]尺度。无有效鱼时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量标识单条鱼是否被鲨鱼选中，观察单位是鱼-step，属于微观被追逐暴露。对可观测鱼取均值得到每 run-step 的目标鱼比例，保持[0,1]比例尺度；不描述全群规避转向。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "fish_abs_turn_step",
+      "name": "个体单步绝对转向",
+      "scale": "micro",
+      "phenomenon_id": "collective_evasion_turn",
+      "description": "微观：度量单条鱼相邻采样步之间的朝向改变绝对值，刻画个体转向响应；不直接代表群体转向一致性。",
+      "mathematical_definition": "按 run_id 与 agent_id 分组，将 role='fish' 的记录按 step 升序。对 step=t，若 t=0、同鱼在 t-1 无记录或任一 heading 缺失，则缺失；否则 Δ_i,t=atan2(sin(θ_i,t-θ_i,t-1), cos(θ_i,t-θ_i,t-1))，输出 |Δ_i,t|，单位为弧度/采样步。",
+      "observation_unit": "fish-step",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "heading"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "agent",
+        "entity_keys": [
+          "run_id",
+          "agent_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 1,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "首个观测步、前一步缺失或 heading 缺失时原始鱼-step缺失；仅用当前及过去一步，不跨运行；按 run-step 求均值只使用具有有效 |Δ_i,t| 的鱼，若没有有效鱼则分析值缺失。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有有效 |Δ_i,t| 的鱼 i 的 |Δ_i,t| 的算术平均，得到该步平均个体绝对转向；|Δ_i,t|=|atan2(sin(θ_i,t-θ_i,t-1), cos(θ_i,t-θ_i,t-1))|，保持弧度/采样步单位。无有效鱼时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量在单条鱼相邻两步的朝向上定义，观察单位是鱼-step，属于微观转向响应。对可观测鱼取均值得到每 run-step 的平均绝对转向，保留弧度/采样步单位；不直接代表群体转向一致性。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "spatial_comp_size",
+      "name": "空间连通分量规模",
+      "scale": "meso",
+      "phenomenon_id": "school_fission",
+      "description": "介观：先由同一步鱼位置构造邻近图连通分量，再测量每个分量的鱼数，刻画可能分裂出的空间子群规模。",
+      "mathematical_definition": "对每个 run_id=r 与 step=t，令 R_link=config['analysis_spatial_link_radius']，默认1.0模型距离单位。以所有 role='fish' 的鱼为顶点，若 i≠j 且欧氏距离≤R_link 则建无向边；求连通分量，允许孤立点形成单点分量。对分量 C，令 component_id 为该分量内最小 agent_id，输出 n_C=|C|。无鱼时不产生分量记录；单位：鱼数。",
+      "observation_unit": "run-step spatial component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "component_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无鱼时不产生分量记录；孤立鱼作为 size=1 分量保留；不跨 run 或 step 连接。按 run-step 求均值时只使用已观测分量，若无分量则分析值缺失。",
+        "analysis_definition": "对每个 run_id-step，计算所有已构造空间连通分量 C 的 n_C=|C| 的算术平均，得到该步平均空间分量规模；C 由同 run-step 鱼位置按 R_link 构造，component_id=min(agent_id in C)，保持鱼数单位。无分量时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量是单个空间连通分量的鱼数，观察单位是派生分量，属于介观子群规模。对已观测分量取均值得到每 run-step 的平均分量规模，保留鱼数单位；不把无鱼或缺失分量补成0，也不跨时间连接分量。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "spatial_comp_polarization",
+      "name": "空间分量朝向极化",
+      "scale": "meso",
+      "phenomenon_id": "directional_polarization",
+      "description": "介观：在每个空间连通分量内部计算平均朝向的合成长度，刻画子群内部的局部方向协调，而非全局极化。",
+      "mathematical_definition": "用 spatial_comp_size 的同一构造：R_link=config['analysis_spatial_link_radius'] 默认1.0，得到每个 run-step 的空间连通分量 C，component_id=min agent_id。对 C，令 n_C=|C|；若 n_C<2 或任一成员 heading 缺失则缺失；否则 u_i=(cos θ_i, sin θ_i)，p_C=||(1/n_C)Σ_{i∈C}u_i||，取值[0,1]。",
+      "observation_unit": "run-step spatial component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y",
+          "heading"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "component_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "分量少于2条鱼或任一成员 heading 缺失时该分量-step缺失；孤立点不伪造朝向一致性；不跨 run/step 连接。按 run-step 求均值时只使用具有有效 p_C 的分量，若无有效分量则分析值缺失。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有有效 p_C 的空间连通分量 C 的 p_C 的算术平均，得到该步平均分量朝向极化；p_C=||(1/n_C)Σ_{i∈C}u_i||，保持[0,1]尺度。无有效分量时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量在单个空间连通分量内部计算平均朝向合成长度，观察单位是派生群体，属于介观局部协调。对有效分量取均值得到每 run-step 的平均分量极化，保持[0,1]尺度；不把单点分量当作极化0。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "spatial_comp_elongation",
+      "name": "空间分量伸长比",
+      "scale": "meso",
+      "phenomenon_id": "global_stretching",
+      "description": "介观：测量每个空间连通分量的位置协方差主轴拉伸比，刻画子群局部拉长，不等同于全群整体拉伸。",
+      "mathematical_definition": "按 R_link=config['analysis_spatial_link_radius'] 默认1.0 构造每个 run-step 的空间连通分量 C。若 n_C<3 则缺失；否则 pbar=(1/n_C)Σ p_i，M=(1/n_C)Σ(p_i-pbar)(p_i-pbar)^T，取特征值 λ1≥λ2≥0，令 ε=config['analysis_shape_epsilon'] 默认1e-6模型距离平方，输出 e_C=sqrt((λ1+ε)/(λ2+ε))，无量纲。",
+      "observation_unit": "run-step spatial component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "component_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "分量少于3条鱼时该分量-step缺失；ε仅用于避免除零；不跨 run/step 连接。按 run-step 求均值时只使用具有有效 e_C 的分量，若无有效分量则分析值缺失。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有有效 e_C 的空间连通分量 C 的 e_C 的算术平均，得到该步平均分量伸长比；e_C=sqrt((λ1+ε)/(λ2+ε))，保持无量纲比值尺度。无有效分量时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量在单个空间连通分量的成员位置上计算位置协方差主轴拉伸比，观察单位是派生群体，属于介观局部形状。对有效分量取均值得到每 run-step 的平均分量伸长，保持无量纲比值；不把过小分量补成1或无穷。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "spatial_comp_spacing_cv",
+      "name": "分量内部最近邻间距变异",
+      "scale": "meso",
+      "phenomenon_id": "density_redistribution",
+      "description": "介观：在每个空间连通分量内部计算成员最近邻距离的变异系数，刻画子群内部的稀疏与拥挤差异。",
+      "mathematical_definition": "按 R_link=config['analysis_spatial_link_radius'] 默认1.0 构造空间连通分量 C。若 n_C<2 则缺失；否则对每个 i∈C，令 d_i^C=min_{j∈C,j≠i} 欧氏距离，dbar=(1/n_C)Σ d_i^C，sd=sqrt((1/n_C)Σ(d_i^C-dbar)^2)；若 dbar=0 则缺失，否则输出 cv_C=sd/dbar，无量纲。",
+      "observation_unit": "run-step spatial component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "component_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "分量少于2条鱼或平均最近邻距离为0时该分量-step缺失；不插补，不跨运行。按 run-step 求均值时只使用具有有效 cv_C 的分量，若无有效分量则分析值缺失。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有有效 cv_C 的空间连通分量 C 的 cv_C 的算术平均，得到该步平均分量内部最近邻间距变异；cv_C=sd(d_i^C)/mean(d_i^C)，保持无量纲尺度。无有效分量时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量在单个空间连通分量内部汇总成员最近邻距离的变异系数，观察单位是派生群体，属于介观密度结构。对有效分量取均值得到每 run-step 的平均分量间距变异，保持无量纲尺度；不把单点分量补成0。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "spatial_comp_startled_frac",
+      "name": "空间分量受惊行动比例",
+      "scale": "meso",
+      "phenomenon_id": "startle_wave",
+      "description": "介观：在每个空间连通分量内部统计处于受惊行动状态的成员比例，刻画子群层面的受惊覆盖。",
+      "mathematical_definition": "按 R_link=config['analysis_spatial_link_radius'] 默认1.0 构造空间连通分量 C。对 C 中每条鱼 i，若 fright_i 缺失则整体缺失；否则 s_C=(1/n_C)Σ_{i∈C}1[fright_i>0]，其中 fright=1或2均计为受惊行动。取值[0,1]。",
+      "observation_unit": "run-step spatial component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "fright"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "component_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "分量内任一 fright 缺失时该分量-step缺失；无鱼不产生分量；不跨 run/step 连接。按 run-step 求均值时只使用具有有效 s_C 的分量，若无有效分量则分析值缺失。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有有效 s_C 的空间连通分量 C 的 s_C 的算术平均，得到该步平均分量受惊行动比例；s_C=(1/|C|)Σ_{i∈C}1[fright_i>0]，保持[0,1]尺度。无有效分量时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量在单个空间连通分量内部统计受惊行动成员比例，观察单位是派生群体，属于介观受惊覆盖。对有效分量取均值得到每 run-step 的平均分量受惊比例，保持[0,1]尺度；该值不是全系统受惊比例，也不把缺失 fright 当作未受惊。"
+      },
+      "implementation_status": "unavailable",
+      "failure_reason": "03_code_spatial_comp_startled_frac failed: Unsupported numeric attribute: lower. Raw responses: [local path omitted]"
+    },
+    {
+      "node_id": "spatial_comp_shark_centroid_dist",
+      "name": "空间分量质心到最近鲨鱼距离",
+      "scale": "meso",
+      "phenomenon_id": "collective_evasion_turn",
+      "description": "介观：用每个空间连通分量的质心位置到最近鲨鱼的距离表示子群面临的群体级威胁接近度。",
+      "mathematical_definition": "按 R_link=config['analysis_spatial_link_radius'] 默认1.0 构造空间连通分量 C。令质心 (xbar_C,ybar_C)=(1/n_C)Σ_{i∈C}(x_i,y_i)。若同一 run_id,step 无 role='shark' 记录则缺失；否则 d_C=min_{s∈S} sqrt((xbar_C-x_s)^2+(ybar_C-y_s)^2)，距离并列时按最小 shark agent_id 取一个；单位模型距离。",
+      "observation_unit": "run-step spatial component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "component_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无鲨鱼时该分量-step缺失；无鱼不产生分量；不跨 run/step 连接。按 run-step 求均值时只使用具有有效 d_C 的分量，若无有效分量则分析值缺失。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有有效 d_C 的空间连通分量 C 的 d_C 的算术平均，得到该步平均分量质心到最近鲨鱼距离；d_C=min_s ||centroid(C)-p_s||，保持模型距离单位。无有效分量时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量在单个空间连通分量质心与最近鲨鱼之间定义，观察单位是派生群体，属于介观威胁接近度。对有效分量取均值得到每 run-step 的平均分量威胁距离，保留距离单位；不把无鲨鱼当作距离0。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "spatial_comp_pair_continuity",
+      "name": "空间分量对连续性",
+      "scale": "meso",
+      "phenomenon_id": "fragmentation_reformation",
+      "description": "介观：对每个当前空间连通分量，计算其内部鱼对中有多大比例在上一采样步已同属一个分量，用于刻画碎裂后重组或合并的成员连续性。",
+      "mathematical_definition": "对 run_id=r、step=t>0，用 R_link=config['analysis_spatial_link_radius'] 默认1.0 分别构造 step t 与 t-1 的空间连通分量。对当前分量 C，令 P_cur={{i,j}: i<j, i,j∈C}；P_prev={{i,j}∈P_cur: i与j在step t-1属于同一空间连通分量}。若 |C|<2、t=0 或 t-1 无记录则缺失；否则输出 cont_C=|P_prev|/|P_cur|，取值[0,1]。仅按 agent_id 共属关系匹配，不假设持续群体ID。",
+      "observation_unit": "run-step spatial component",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "component_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 1,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "t=0、上一采样步缺失或当前分量为单点时该分量-step缺失；跨时间仅使用 t-1，不跨运行。按 run-step 求均值时只使用具有有效 cont_C 的当前分量，若无有效分量则分析值缺失。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有有效 cont_C 的当前空间连通分量 C 的 cont_C 的算术平均，得到该步平均分量对连续性；cont_C=当前分量内已在上一 step 同属一分量的鱼对数/当前分量内鱼对数，保持[0,1]尺度。无有效分量时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量在派生的当前空间分量及其成员对上测量，观察单位是分量，属于介观碎裂后重组连续性。对有效当前分量取均值得到每 run-step 的平均分量对连续性，保持[0,1]尺度；缺失时间点不补为0。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "alarm_contact_comp_size",
+      "name": "受惊接触连通分量规模",
+      "scale": "meso",
+      "phenomenon_id": "startle_wave",
+      "description": "介观：由同一步 contacts 中的受惊接触边构造传播接触分量，并测量每个接触分量包含的鱼数；这是记录到的报警接触社区，不是完整社会邻域。",
+      "mathematical_definition": "对每个 run_id=r 与 step=t，取 contacts 中 event_type='alarm_contact' 的行。以所有出现过的 agent_id 与 partner_id 为顶点，每行建立无向边 {agent_id,partner_id}（重复边合并，自环保留为单点）。求连通分量，component_id=该分量内最小 agent_id，输出 n_C=分量内不同顶点数。若该run-step无alarm_contact行，则不产生接触分量记录；单位：鱼数。",
+      "observation_unit": "run-step alarm-contact component",
+      "time_coordinate": "step",
+      "required_data": {
+        "contacts": [
+          "run_id",
+          "step",
+          "event_type",
+          "agent_id",
+          "partner_id"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "component_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无 alarm_contact 行时无接触分量记录；不把未出现在 contacts 中的鱼补为孤立分量；不跨 run/step 连边。按 run-step 求均值时只使用已观测接触分量，若无分量则分析值缺失。",
+        "analysis_definition": "对每个 run_id-step，计算所有已构造 alarm_contact 接触分量 C 的 n_C=|C| 的算术平均，得到该步平均受惊接触分量规模；C 由同 run-step alarm_contact 无向边构造，component_id=min(agent_id in C)，保持鱼数单位。无接触分量时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量是单个受惊接触连通分量的顶点数，观察单位是派生接触分量，属于介观传播接触结构。对已观测接触分量取均值得到每 run-step 的平均接触分量规模，保留鱼数单位；不把 contacts 解释为完整社会邻域。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "alarm_contact_comp_social_yield",
+      "name": "受惊接触分量社会性受惊产出",
+      "scale": "meso",
+      "phenomenon_id": "startle_wave",
+      "description": "介观：在每个受惊接触分量内统计接收者中同一步采取社会性受惊行动的比例，刻画接触分量层面的传播转化率。",
+      "mathematical_definition": "用 alarm_contact_comp_size 的同一构造得到每个 run-step 的接触分量 C。令 R_C 为 C 内所有作为 agent_id 出现的不同接收者集合。将 R_C 与同 run_id、step 的 agent_states（role='fish'）按 agent_id 匹配；只保留 fright 可匹配的接收者 R_C*。若 R_C* 为空则缺失；否则 y_i=1[fright_i=2]，输出 yield_C=(1/|R_C*|)Σ_{i∈R_C*}y_i，取值[0,1]。未匹配的接收者不进入分母。",
+      "observation_unit": "run-step alarm-contact component",
+      "time_coordinate": "step",
+      "required_data": {
+        "contacts": [
+          "run_id",
+          "step",
+          "event_type",
+          "agent_id",
+          "partner_id"
+        ],
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "fright"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "derived_group",
+        "entity_keys": [
+          "run_id",
+          "step",
+          "component_id"
+        ],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无接触分量或无匹配接收者时该分量-step缺失；只统计能按 run_id/step/agent_id 匹配的接收者；不跨运行。按 run-step 求均值时只使用具有有效 yield_C 的接触分量，若无有效分量则分析值缺失。",
+        "analysis_definition": "对每个 run_id-step，计算所有具有有效 yield_C 的 alarm_contact 接触分量 C 的 yield_C 的算术平均，得到该步平均接触分量社会性受惊产出；yield_C=社会性受惊接收者数/可匹配接收者数，保持[0,1]尺度。无有效分量时缺失。",
+        "mapping": {
+          "kind": "entity_aggregate",
+          "aggregation": "mean",
+          "aggregation_missing": "observed",
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "原始量在单个受惊接触连通分量的可匹配接收者集合上计算社会性受惊转化比例，观察单位是派生分量，属于介观传播转化。对有效接触分量取均值得到每 run-step 的平均分量转化率，保持[0,1]尺度；未匹配接收者不进入分母，也不跨运行补全。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "effective_spatial_comp_count",
+      "name": "有效空间分量数",
+      "scale": "macro",
+      "phenomenon_id": "school_fission",
+      "description": "宏观：用空间连通分量规模的熵指数计算全群的有效分量数，反映分裂碎片数量与规模均衡度；它不是原始分量计数。",
+      "mathematical_definition": "按 run_id=r 与 step=t，用 R_link=config['analysis_spatial_link_radius'] 默认1.0 构造所有鱼的空间连通分量 C_k，n_k=|C_k|，N=Σ_k n_k。若 N=0 则缺失；否则 p_k=n_k/N，H=-Σ_{k:p_k>0}p_k ln p_k，输出 E=exp(H)。若全群一个分量则E=1，若全为单点分量则E=N；单位：有效分量数。",
+      "observation_unit": "run-step fish population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无鱼时缺失；单分量输出1；不跨运行合并，不把空集当作0分量。",
+        "analysis_definition": "E=exp(-Σ p_k ln p_k)，p_k为空间连通分量鱼数占比。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "在run-step的全鱼空间分量规模分布上汇总，观察单位是系统，因此为宏观。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "global_position_elongation",
+      "name": "全局位置伸长比",
+      "scale": "macro",
+      "phenomenon_id": "global_stretching",
+      "description": "宏观：以全鱼位置协方差主轴比度量整个鱼群的空间伸长，刻画群体整体被拉长的系统状态。",
+      "mathematical_definition": "按 run_id=r 与 step=t，取所有 role='fish' 的位置。若 N<3 则缺失；否则 pbar=(1/N)Σp_i，M=(1/N)Σ(p_i-pbar)(p_i-pbar)^T，取特征值 λ1≥λ2≥0，令 ε=config['analysis_shape_epsilon'] 默认1e-6模型距离平方，输出 E_global=sqrt((λ1+ε)/(λ2+ε))，无量纲。",
+      "observation_unit": "run-step fish population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "鱼数少于3时缺失；不填充，不跨运行合并；ε仅避免除零。",
+        "analysis_definition": "E_global=sqrt((λ1+ε)/(λ2+ε))，λ1,λ2为全鱼位置协方差特征值。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "形状特征在全部鱼的集合上计算，观察单位是系统，因此为宏观。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "global_rms_radius",
+      "name": "全局均方根半径",
+      "scale": "macro",
+      "phenomenon_id": "density_contraction_expansion",
+      "description": "宏观：度量全鱼到质心的均方根距离，表示群体整体空间扩展或收缩的系统状态。",
+      "mathematical_definition": "按 run_id=r 与 step=t，取所有 role='fish' 的位置。若 N=0 则缺失；否则 pbar=(1/N)Σp_i，输出 R_rms=sqrt((1/N)Σ||p_i-pbar||^2)，单位模型距离。",
+      "observation_unit": "run-step fish population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无鱼时缺失；不跨运行合并；不把缺失半径设为0。",
+        "analysis_definition": "R_rms=sqrt((1/N)Σ||p_i-pbar||^2)。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "空间扩展量在全体鱼上汇总，观察单位是系统，因此为宏观。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "global_nn_distance_cv",
+      "name": "全局最近邻距离变异系数",
+      "scale": "macro",
+      "phenomenon_id": "density_redistribution",
+      "description": "宏观：汇总全鱼最近同类距离的变异系数，刻画系统层面高密度簇与低密度间隙并存的程度。",
+      "mathematical_definition": "按 run_id=r 与 step=t，对每条 fish i 计算 d_i=min_{j≠i, role='fish'} 欧氏距离。若 N<3 则缺失；否则 dbar=(1/N)Σd_i，sd=sqrt((1/N)Σ(d_i-dbar)^2)；若 dbar=0 则缺失，否则输出 CV=sd/dbar，无量纲。",
+      "observation_unit": "run-step fish population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "鱼数少于3或平均最近邻距离为0时缺失；不跨运行合并。",
+        "analysis_definition": "CV=sd(d_i)/mean(d_i)，d_i为鱼到最近其他鱼的距离。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "变异系数在全体鱼的最近邻距离分布上汇总，观察单位是系统，因此为宏观。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "singleton_comp_fraction",
+      "name": "单点空间分量比例",
+      "scale": "macro",
+      "phenomenon_id": "outlier_detachment",
+      "description": "宏观：统计空间连通分量中单点分量占全鱼的比例，表示系统层面离群或孤立个体的相对数量。",
+      "mathematical_definition": "按 run_id=r 与 step=t，用 R_link=config['analysis_spatial_link_radius'] 默认1.0 构造空间连通分量 C_k。若鱼数 N=0 则缺失；否则输出 s_t=(Σ_k 1[n_k=1])/N，其中 n_k=|C_k|；由于单点分量各含1鱼，该值等于单点分量内鱼数/N，取值[0,1]。",
+      "observation_unit": "run-step fish population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无鱼时缺失；无单点分量时输出0；不跨运行合并。",
+        "analysis_definition": "s_t=单点空间分量数/N。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "比例在run-step全部分量及全部鱼上汇总，观察单位是系统，因此为宏观。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "social_startle_share",
+      "name": "社会性受惊占受惊行动比例",
+      "scale": "macro",
+      "phenomenon_id": "startle_wave",
+      "description": "宏观：在系统受惊行动中区分社会性受惊所占比例，刻画受惊传播相对于直接受惊的构成。",
+      "mathematical_definition": "按 run_id=r 与 step=t，令 A={role='fish' 且 fright>0} 为受惊行动鱼集合。若 A 为空则缺失；否则 q_t=(1/|A|)Σ_{i∈A}1[fright_i=2]，取值[0,1]。",
+      "observation_unit": "run-step fish population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "fright"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "受惊行动集合为空时缺失；不跨运行合并；分母只含fright>0的鱼。",
+        "analysis_definition": "q_t=社会性受惊鱼数/受惊行动鱼数。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "比例在全体受惊行动鱼上汇总，观察单位是系统，因此为宏观；不同于全鱼受惊比例。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "mean_remaining_startled",
+      "name": "受惊者平均剩余受惊步数",
+      "scale": "macro",
+      "phenomenon_id": "delayed_recovery",
+      "description": "宏观：在仍处于受惊行动的鱼中平均其剩余受惊步数，刻画系统受惊余波的持续长度。",
+      "mathematical_definition": "按 run_id=r 与 step=t，令 A={role='fish' 且 fright>0}。若 A 为空则缺失；若 A 中任一即可用 remaining 缺失则缺失；否则输出 mean_remaining_t=(1/|A|)Σ_{i∈A}remaining_i，单位：离散步。remaining 为该步运动及递减完成后的剩余步数。",
+      "observation_unit": "run-step fish population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "fright",
+          "remaining"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无受惊行动鱼时缺失；受惊鱼remaining缺失时缺失；不把普通鱼计入分母。",
+        "analysis_definition": "mean_remaining_t=mean(remaining | fright>0)。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "平均值在全系统受惊行动鱼上汇总，观察单位是系统，因此为宏观。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "escape_heading_alignment",
+      "name": "逃逸方向与朝向对齐度",
+      "scale": "macro",
+      "phenomenon_id": "collective_evasion_turn",
+      "description": "宏观：计算全鱼朝向与背离最近鲨鱼方向之间余弦对齐的系统平均值，刻画群体整体规避转向取向。",
+      "mathematical_definition": "按 run_id=r 与 step=t，对每条 fish i 选最近鲨鱼 s_i（距离并列按最小 shark agent_id）。若鲨鱼集合为空则缺失。令 v_i=(x_i-x_si,y_i-y_si)；若 ||v_i||=0 则跳过该鱼。令 α_i=atan2(v_iy,v_ix)，a_i=cos(heading_i-α_i)。输出 A_t=mean_i a_i，仅对方向有定义的鱼取平均；若无可用鱼则缺失。取值[-1,1]。",
+      "observation_unit": "run-step fish population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y",
+          "heading"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无鲨鱼或无可用鱼时缺失；与鲨鱼位置完全重合的鱼不定义方向并排除；不跨运行。",
+        "analysis_definition": "A_t=mean_i cos(heading_i-angle(p_i-p_nearest_shark))。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "对齐度均值在全体鱼与最近鲨鱼构成的方向场上汇总，观察单位是系统，因此为宏观。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "local_alignment_sd",
+      "name": "局部对齐度离散度",
+      "scale": "macro",
+      "phenomenon_id": "directional_polarization",
+      "description": "宏观：汇总每条鱼k近邻局部对齐度的系统标准差，刻画局部方向秩序的空间异质性，而不是全局平均极化。",
+      "mathematical_definition": "令 k=config['analysis_knn_k'] 默认8。按 run_id=r 与 step=t，对每条 fish i 用 fish_knn_alignment 的定义计算 a_i：取其他鱼中最近 n_i=min(k,N-1) 条，a_i=||(1/n_i)Σ u_j||；若无邻居则 a_i 缺失。令 A 为有定义的 a_i 集合；若 |A|<2 则缺失；否则输出 sd_A=sqrt((1/|A|)Σ_{i∈A}(a_i-mean(a))^2)，无量纲。",
+      "observation_unit": "run-step fish population",
+      "time_coordinate": "step",
+      "required_data": {
+        "agent_states": [
+          "run_id",
+          "step",
+          "agent_id",
+          "role",
+          "x",
+          "y",
+          "heading"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "有定义的局部对齐度少于2个时缺失；无邻居的鱼不进入统计；不跨运行合并。",
+        "analysis_definition": "sd_i(a_i)，a_i为k近邻平均朝向合成长度，k默认8。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "该离散度在全体鱼的局部对齐度分布上汇总，观察单位是系统，因此为宏观；它不是单个焦点的邻域指标。"
+      },
+      "implementation_status": "available"
+    },
+    {
+      "node_id": "alarm_contact_rate",
+      "name": "单位鱼受惊接触率",
+      "scale": "macro",
+      "phenomenon_id": "startle_wave",
+      "description": "宏观：统计每一步每条鱼平均对应的受惊接触行数，刻画系统层面报警互动的强度。",
+      "mathematical_definition": "按 run_id=r 与 step=t，令 N 为 role='fish' 的行数，C 为 contacts 中 event_type='alarm_contact' 的行数。若 N=0 则缺失；否则输出 rate_t=C/N，单位：接触行/鱼-step。无接触行时输出0；同一接收者多个来源按行计数。",
+      "observation_unit": "run-step fish population",
+      "time_coordinate": "step",
+      "required_data": {
+        "contacts": [
+          "run_id",
+          "step",
+          "event_type"
+        ],
+        "agent_states": [
+          "run_id",
+          "step",
+          "role"
+        ]
+      },
+      "analysis_contract": {
+        "version": "observation-analysis/1.0",
+        "observation_unit": "system",
+        "entity_keys": [],
+        "time_coordinate": "step",
+        "sampling_interval_steps": 1,
+        "temporal_window_steps": 0,
+        "output_features": [
+          "value"
+        ],
+        "output_dimension": 1,
+        "analysis_dimension": 1,
+        "missing_policy": "无鱼时缺失；无接触行输出0；不跨运行合并，不把contacts视为完整社会边。",
+        "analysis_definition": "rate_t=alarm_contact行数/鱼数。",
+        "mapping": {
+          "kind": "identity",
+          "aggregation": null,
+          "aggregation_missing": null,
+          "features": [
+            "value"
+          ],
+          "entity_ids": [],
+          "entity_id": null
+        },
+        "mechanism_scale_rationale": "接触率在run-step全系统鱼数与接触行数上汇总，观察单位是系统，因此为宏观。"
+      },
+      "implementation_status": "available"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "fish_nn_shark_dist->fish_direct_startle",
+      "source": "fish_nn_shark_dist",
+      "target": "fish_direct_startle",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "鱼到最近鲨鱼的平均距离越小，下一步越可能落入直接感知范围并触发直接受惊，提高直接受惊比例。"
+    },
+    {
+      "edge_id": "fish_nn_shark_dist->fish_targeted",
+      "source": "fish_nn_shark_dist",
+      "target": "fish_targeted",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "鲨鱼每步追逐感知范围内最近的鱼，平均最近鲨鱼距离较低时，更多鱼可能在下步进入可被选为目标的邻近区域。"
+    },
+    {
+      "edge_id": "fish_targeted->fish_nn_shark_dist",
+      "source": "fish_targeted",
+      "target": "fish_nn_shark_dist",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "被追逐目标会吸引鲨鱼靠近和追逐，可能使被追逐个体及其邻近鱼在下步到最近鲨鱼的平均距离下降。"
+    },
+    {
+      "edge_id": "fish_direct_startle->fish_nn_shark_dist",
+      "source": "fish_direct_startle",
+      "target": "fish_nn_shark_dist",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "直接受惊的鱼背离最近鲨鱼逃离，可能增大下一步鱼到最近鲨鱼的平均距离。"
+    },
+    {
+      "edge_id": "fish_direct_startle->fish_abs_turn_step",
+      "source": "fish_direct_startle",
+      "target": "fish_abs_turn_step",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "直接受惊会触发逃逸转向，使下一步个体平均绝对转向增大。"
+    },
+    {
+      "edge_id": "fish_social_startle->fish_abs_turn_step",
+      "source": "fish_social_startle",
+      "target": "fish_abs_turn_step",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "社会性受惊同样引起逃逸转向，使下一步个体平均绝对转向增大。"
+    },
+    {
+      "edge_id": "fish_nn_fish_dist->fish_abs_turn_step",
+      "source": "fish_nn_fish_dist",
+      "target": "fish_abs_turn_step",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "最近同类距离较小时，鱼更可能进入排斥区并优先避让转向，从而增大下一步平均绝对转向。"
+    },
+    {
+      "edge_id": "fish_direct_startle->fish_social_startle",
+      "source": "fish_direct_startle",
+      "target": "fish_social_startle",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "直接受惊个体成为局部受惊信号源，邻近未受惊鱼在下步可能发生社会性受惊。"
+    },
+    {
+      "edge_id": "fish_direct_startle->fish_alarm_contact_degree",
+      "source": "fish_direct_startle",
+      "target": "fish_alarm_contact_degree",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "直接受惊个体作为报警源，可能增加邻近鱼下一步收到的报警接触行数。"
+    },
+    {
+      "edge_id": "fish_alarm_contact_degree->fish_social_startle",
+      "source": "fish_alarm_contact_degree",
+      "target": "fish_social_startle",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "单位鱼收到的报警接触行数越多，下一步社会性受惊概率越高。"
+    },
+    {
+      "edge_id": "fish_social_startle->fish_alarm_contact_degree",
+      "source": "fish_social_startle",
+      "target": "fish_alarm_contact_degree",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "社会性受惊个体在下步可继续作为报警源，增加其他鱼的报警接触入度。"
+    },
+    {
+      "edge_id": "alarm_contact_rate->fish_social_startle",
+      "source": "alarm_contact_rate",
+      "target": "fish_social_startle",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "系统层面单位鱼报警接触率越高，下一步鱼通过受惊同伴发生社会性受惊的机会越大。"
+    },
+    {
+      "edge_id": "fish_social_startle->alarm_contact_rate",
+      "source": "fish_social_startle",
+      "target": "alarm_contact_rate",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "更多社会性受惊个体产生报警信号，可能提高下一步单位鱼报警接触率。"
+    },
+    {
+      "edge_id": "fish_direct_startle->startled_fraction",
+      "source": "fish_direct_startle",
+      "target": "startled_fraction",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "直接受惊会持续若干步，使下一步总体受惊比例保持或升高。"
+    },
+    {
+      "edge_id": "fish_social_startle->startled_fraction",
+      "source": "fish_social_startle",
+      "target": "startled_fraction",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "社会性受惊会持续若干步，同样延续总体受惊比例。"
+    },
+    {
+      "edge_id": "mean_remaining_startled->startled_fraction",
+      "source": "mean_remaining_startled",
+      "target": "startled_fraction",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "受惊者平均剩余受惊步数越长，下一步仍有受惊状态的比例越高。"
+    },
+    {
+      "edge_id": "fish_social_startle->social_startle_share",
+      "source": "fish_social_startle",
+      "target": "social_startle_share",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "社会性受惊比例增加会提高受惊行动中社会性来源的构成占比。"
+    },
+    {
+      "edge_id": "alarm_contact_comp_social_yield->social_startle_share",
+      "source": "alarm_contact_comp_social_yield",
+      "target": "social_startle_share",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "受惊接触分量内社会性受惊转化率越高，下一步系统受惊行动中社会性受惊占比可能提高。"
+    },
+    {
+      "edge_id": "fish_social_startle->alarm_contact_comp_social_yield",
+      "source": "fish_social_startle",
+      "target": "alarm_contact_comp_social_yield",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "更多社会性受惊个体延续到下一步，会提高接触分量内可匹配接收者的社会性受惊产出。"
+    },
+    {
+      "edge_id": "fish_nn_shark_dist->escape_heading_alignment",
+      "source": "fish_nn_shark_dist",
+      "target": "escape_heading_alignment",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "最近鲨鱼距离越小，越可能激发背离鲨鱼的逃逸朝向，提高下一步逃亡方向与最近鲨鱼反向的一致度。"
+    },
+    {
+      "edge_id": "fish_direct_startle->escape_heading_alignment",
+      "source": "fish_direct_startle",
+      "target": "escape_heading_alignment",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "直接受惊使鱼转向背离最近鲨鱼，提高下一步朝向与逃逸方向的一致度。"
+    },
+    {
+      "edge_id": "fish_social_startle->escape_heading_alignment",
+      "source": "fish_social_startle",
+      "target": "escape_heading_alignment",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "社会性受惊沿受惊同伴朝向逃逸，可能提高整体逃逸方向对齐度。"
+    },
+    {
+      "edge_id": "spatial_comp_shark_centroid_dist->escape_heading_alignment",
+      "source": "spatial_comp_shark_centroid_dist",
+      "target": "escape_heading_alignment",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "空间分量质心越接近鲨鱼，其成员越可能采取背离鲨鱼的逃逸转向，提高全群逃逸方向对齐度。"
+    },
+    {
+      "edge_id": "escape_heading_alignment->fish_nn_shark_dist",
+      "source": "escape_heading_alignment",
+      "target": "fish_nn_shark_dist",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "全群逃逸方向更一致时，鱼群整体远离鲨鱼，可能增大下一步鱼到最近鲨鱼的平均距离。"
+    },
+    {
+      "edge_id": "escape_heading_alignment->spatial_comp_shark_centroid_dist",
+      "source": "escape_heading_alignment",
+      "target": "spatial_comp_shark_centroid_dist",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "一致的逃逸朝向推动空间分量质心远离鲨鱼，可能增大分量质心到最近鲨鱼的距离。"
+    },
+    {
+      "edge_id": "fish_knn_alignment->global_polarization",
+      "source": "fish_knn_alignment",
+      "target": "global_polarization",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "局部k近邻朝向一致度提高，通过个体对齐社会交互累积，可能提高下一步全群平均朝向合成长度。"
+    },
+    {
+      "edge_id": "fish_knn_alignment->spatial_comp_polarization",
+      "source": "fish_knn_alignment",
+      "target": "spatial_comp_polarization",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "局部邻域对齐增强会提高下一步空间分量内部朝向协调程度。"
+    },
+    {
+      "edge_id": "spatial_comp_polarization->global_polarization",
+      "source": "spatial_comp_polarization",
+      "target": "global_polarization",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "空间分量内部先形成同向运动块，可减少跨分量随机抵消，可能提高下一步全局平均朝向合成长度。"
+    },
+    {
+      "edge_id": "escape_heading_alignment->global_polarization",
+      "source": "escape_heading_alignment",
+      "target": "global_polarization",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "共同逃逸方向使个体朝向趋同，可能提高下一步全局极化。"
+    },
+    {
+      "edge_id": "escape_heading_alignment->spatial_comp_polarization",
+      "source": "escape_heading_alignment",
+      "target": "spatial_comp_polarization",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "共同逃逸方向压缩空间分量内部朝向差异，可能提高下一步局部极化。"
+    },
+    {
+      "edge_id": "escape_heading_alignment->fish_knn_alignment",
+      "source": "escape_heading_alignment",
+      "target": "fish_knn_alignment",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "共同逃逸方向增加邻域内朝向相似性，可能提高下一步局部k近邻朝向一致度。"
+    },
+    {
+      "edge_id": "escape_heading_alignment->local_alignment_sd",
+      "source": "escape_heading_alignment",
+      "target": "local_alignment_sd",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "共同逃逸方向使不同局部邻域的朝向一致度趋同，可能降低下一步局部对齐度的空间离散度。"
+    },
+    {
+      "edge_id": "fish_nn_fish_dist->global_rms_radius",
+      "source": "fish_nn_fish_dist",
+      "target": "global_rms_radius",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "最近同类距离过小会触发排斥区避让，推动鱼群向外扩展，可能增大下一步全局均方根半径。"
+    },
+    {
+      "edge_id": "global_rms_radius->fish_nn_fish_dist",
+      "source": "global_rms_radius",
+      "target": "fish_nn_fish_dist",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "全局空间扩展降低局部密度，可能使下一步最近同类距离增大。"
+    },
+    {
+      "edge_id": "fish_nn_fish_dist->spatial_comp_size",
+      "source": "fish_nn_fish_dist",
+      "target": "spatial_comp_size",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "较小的最近同类距离有利于在空间连接半径内保持连通，使下一步空间分量平均规模增大。"
+    },
+    {
+      "edge_id": "fish_nn_fish_dist->spatial_comp_pair_continuity",
+      "source": "fish_nn_fish_dist",
+      "target": "spatial_comp_pair_continuity",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "较小的局部间距使已有鱼对更易继续同属一个空间分量，提高下一步分量对连续性。"
+    },
+    {
+      "edge_id": "fish_nn_fish_dist->singleton_comp_fraction",
+      "source": "fish_nn_fish_dist",
+      "target": "singleton_comp_fraction",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "局部近邻距离增大意味着鱼更易脱离连通分量，可能提高下一步单点空间分量比例。"
+    },
+    {
+      "edge_id": "spatial_comp_spacing_cv->spatial_comp_pair_continuity",
+      "source": "spatial_comp_spacing_cv",
+      "target": "spatial_comp_pair_continuity",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "分量内部最近邻间距变异越大，成员间连接越不稳定，可能降低下一步分量对连续性。"
+    },
+    {
+      "edge_id": "spatial_comp_pair_continuity->cluster_count",
+      "source": "spatial_comp_pair_continuity",
+      "target": "cluster_count",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "分量对连续性越高，原有连通结构越易保持，可能减少下一步空间连通分量数。"
+    },
+    {
+      "edge_id": "spatial_comp_pair_continuity->effective_spatial_comp_count",
+      "source": "spatial_comp_pair_continuity",
+      "target": "effective_spatial_comp_count",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "高连续性抑制进一步碎裂和新碎片产生，可能降低下一步有效空间分量数。"
+    },
+    {
+      "edge_id": "spatial_comp_pair_continuity->singleton_comp_fraction",
+      "source": "spatial_comp_pair_continuity",
+      "target": "singleton_comp_fraction",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "连续性高意味着成员更少脱离分量，可能降低下一步单点空间分量比例。"
+    },
+    {
+      "edge_id": "spatial_comp_elongation->global_position_elongation",
+      "source": "spatial_comp_elongation",
+      "target": "global_position_elongation",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "局部空间分量沿主轴拉长，多个分量同向拉伸时可能提高下一步全群位置伸长比。"
+    },
+    {
+      "edge_id": "global_position_elongation->singleton_comp_fraction",
+      "source": "global_position_elongation",
+      "target": "singleton_comp_fraction",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "全群拉伸会拉大局部间距并撕裂连接，可能增加下一步单点空间分量比例。"
+    },
+    {
+      "edge_id": "global_rms_radius->singleton_comp_fraction",
+      "source": "global_rms_radius",
+      "target": "singleton_comp_fraction",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "全局扩展降低密度和邻接概率，可能增加下一步孤立个体比例。"
+    },
+    {
+      "edge_id": "global_nn_distance_cv->singleton_comp_fraction",
+      "source": "global_nn_distance_cv",
+      "target": "singleton_comp_fraction",
+      "scale_direction": "intra_scale",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "最近邻距离变异大表示存在稀疏间隙，下一步更易出现单点空间分量。"
+    },
+    {
+      "edge_id": "spatial_comp_spacing_cv->global_nn_distance_cv",
+      "source": "spatial_comp_spacing_cv",
+      "target": "global_nn_distance_cv",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "分量内部间距变异会延续并汇总到全群，可能提高下一步全局最近邻距离变异系数。"
+    },
+    {
+      "edge_id": "spatial_comp_shark_centroid_dist->startled_fraction",
+      "source": "spatial_comp_shark_centroid_dist",
+      "target": "startled_fraction",
+      "scale_direction": "bottom_up",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "空间分量质心越接近鲨鱼，其成员越可能进入直接感知范围，可能提高下一步总体受惊比例。"
+    },
+    {
+      "edge_id": "global_rms_radius->spatial_comp_pair_continuity",
+      "source": "global_rms_radius",
+      "target": "spatial_comp_pair_continuity",
+      "scale_direction": "top_down",
+      "relation_type": "semantic_candidate",
+      "lag": 1,
+      "semantic_rationale": "全局扩展拉大成员间距，降低已有鱼对继续保持同属一个空间分量的概率。"
+    }
+  ]
+}

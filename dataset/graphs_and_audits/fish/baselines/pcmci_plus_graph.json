@@ -1,0 +1,149 @@
+{
+  "edges": [
+    {
+      "source": "global_polarization",
+      "target": "raw_mean_vy",
+      "lag": 0,
+      "weight": 0.026480833925356006,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_fright",
+      "target": "startled_fraction",
+      "lag": 1,
+      "weight": 0.10498249705210974,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_fright",
+      "target": "startled_fraction",
+      "lag": 2,
+      "weight": 0.026797967849686598,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_fright",
+      "target": "startled_fraction",
+      "lag": 3,
+      "weight": 0.07217230223261754,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_fright",
+      "target": "startled_fraction",
+      "lag": 4,
+      "weight": 0.029782279586250238,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_remaining",
+      "target": "raw_mean_fright",
+      "lag": 0,
+      "weight": 0.2527691433185181,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_remaining",
+      "target": "raw_mean_fright",
+      "lag": 1,
+      "weight": 0.08996586571472658,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_remaining",
+      "target": "raw_mean_fright",
+      "lag": 3,
+      "weight": 0.04787922308431632,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_remaining",
+      "target": "raw_mean_fright",
+      "lag": 4,
+      "weight": 0.03553599606213277,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_remaining",
+      "target": "startled_fraction",
+      "lag": 0,
+      "weight": 0.2408846654519865,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_remaining",
+      "target": "startled_fraction",
+      "lag": 1,
+      "weight": 0.059232616443688386,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_vy",
+      "target": "raw_mean_heading",
+      "lag": 1,
+      "weight": 0.06877395148313173,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_mean_vy",
+      "target": "raw_mean_vx",
+      "lag": 1,
+      "weight": 0.026342130275526447,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_sd_x",
+      "target": "global_polarization",
+      "lag": 2,
+      "weight": 0.03812086535952423,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_sd_x",
+      "target": "global_polarization",
+      "lag": 3,
+      "weight": 0.026836215384100064,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_sd_y",
+      "target": "raw_mean_vx",
+      "lag": 2,
+      "weight": 0.025845854232828838,
+      "relation_type": "directed"
+    },
+    {
+      "source": "raw_sd_y",
+      "target": "startled_fraction",
+      "lag": 1,
+      "weight": 0.026161245846225686,
+      "relation_type": "directed"
+    },
+    {
+      "source": "startled_fraction",
+      "target": "global_polarization",
+      "lag": 1,
+      "weight": 0.028752931549421414,
+      "relation_type": "directed"
+    },
+    {
+      "source": "startled_fraction",
+      "target": "raw_mean_fright",
+      "lag": 1,
+      "weight": 0.07563781879014089,
+      "relation_type": "directed"
+    },
+    {
+      "source": "startled_fraction",
+      "target": "raw_mean_fright",
+      "lag": 4,
+      "weight": 0.08056760481206279,
+      "relation_type": "directed"
+    }
+  ],
+  "backend": "tigramite_pcmciplus_parcorr",
+  "unoriented_contemporaneous_pairs": 4,
+  "atoms": [],
+  "joint": [],
+  "Noise_Scale": 1.0
+}

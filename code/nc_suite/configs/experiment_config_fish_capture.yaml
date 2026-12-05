@@ -1,0 +1,7 @@
+base_experiment: nc_suite/configs/experiment_config.yaml
+models: [fish]
+results_dir: nc_suite/results/fish_capture_cooldown
+fish:
+  config_path: configs/fish_capture.yaml
+  scenario_path: scenarios/v2/fish.md
+  schema_path: stage1_graph_generation/inputs/v2/fish_log_headers.json

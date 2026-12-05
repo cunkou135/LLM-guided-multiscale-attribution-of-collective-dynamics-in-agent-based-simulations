@@ -1,0 +1,12 @@
+.venv/
+.covasim-venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.env
+.env.*
+code/nc_suite/configs/llm_api.yaml
+code/nc_suite/results/
+run_outputs/
+exp/exp1_synthetic_expanded/
